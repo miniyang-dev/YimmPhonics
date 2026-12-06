@@ -31,53 +31,61 @@ export default function Shop({ avatar, onBack }: { avatar: string; onBack: () =>
   };
 
   return (
-    <div className="screen">
+    <div className="screen menu shop">
       <header className="topbar">
         <button className="round" onClick={onBack} aria-label="回首頁">
           🏠
         </button>
-        <div className="coins" aria-label={`金幣 ${coins}`}>
-          🪙 {coins}
+        <div className="page-title">
+          <span className="emoji">🛍️</span>
+          <Zhuyin text="商店" zhuyin="ㄕㄤ ㄉㄧㄢˋ" />
         </div>
       </header>
 
-      <div className="shop-preview">
-        <Character avatar={avatar} size="min(26vw, 120px)" />
-      </div>
+      <div className="shop-body">
+        <aside className="shop-me">
+          <Character avatar={avatar} size="var(--shop-char)" />
+          <div className="coins" aria-label={`金幣 ${coins}`}>
+            🪙 {coins}
+          </div>
+        </aside>
 
-      <div className="shop-tabs" role="tablist">
-        {SLOTS.map((s) => (
-          <button
-            key={s.slot}
-            role="tab"
-            aria-selected={slot === s.slot}
-            className={'shop-tab' + (slot === s.slot ? ' on' : '')}
-            onClick={() => setSlot(s.slot)}
-          >
-            <span className="emoji">{s.icon}</span>
-            <Zhuyin text={s.zh} zhuyin={s.zhuyin} />
-          </button>
-        ))}
-      </div>
+        <div className="shop-main">
+          <div className="shop-tabs" role="tablist">
+            {SLOTS.map((s) => (
+              <button
+                key={s.slot}
+                role="tab"
+                aria-selected={slot === s.slot}
+                className={'shop-tab' + (slot === s.slot ? ' on' : '')}
+                onClick={() => setSlot(s.slot)}
+              >
+                <span className="emoji">{s.icon}</span>
+                <Zhuyin text={s.zh} zhuyin={s.zhuyin} />
+              </button>
+            ))}
+          </div>
 
-      <div className="shop-grid">
-        {SHOP.filter((i) => i.slot === slot).map((item) => {
-          const has = owned.includes(item.id);
-          const on = wearing[item.slot] === item.id;
-          return (
-            <button
-              key={item.id}
-              className={'shop-item' + (on ? ' on' : '') + (shaking === item.id ? ' shake' : '')}
-              onClick={() => tap(item)}
-              aria-label={`${item.emoji} ${has ? (on ? '穿著，點一下脫掉' : '已經有了，點一下穿上') : `${item.price} 金幣`}`}
-            >
-              <span className={'shop-emoji' + (item.slot === 'bg' ? ' char ' + item.id : '')}>{item.emoji}</span>
-              <span className={'shop-price' + (!has && coins < item.price ? ' poor' : '')}>
-                {has ? (on ? '✓' : '👕') : `🪙 ${item.price}`}
-              </span>
-            </button>
-          );
-        })}
+          <div className="shop-grid">
+            {SHOP.filter((i) => i.slot === slot).map((item) => {
+              const has = owned.includes(item.id);
+              const on = wearing[item.slot] === item.id;
+              return (
+                <button
+                  key={item.id}
+                  className={'shop-item' + (on ? ' on' : '') + (shaking === item.id ? ' shake' : '')}
+                  onClick={() => tap(item)}
+                  aria-label={`${item.emoji} ${has ? (on ? '穿著，點一下脫掉' : '已經有了，點一下穿上') : `${item.price} 金幣`}`}
+                >
+                  <span className={'shop-emoji' + (item.slot === 'bg' ? ' char ' + item.id : '')}>{item.emoji}</span>
+                  <span className={'shop-price' + (!has && coins < item.price ? ' poor' : '')}>
+                    {has ? (on ? '✓' : '👕') : `🪙 ${item.price}`}
+                  </span>
+                </button>
+              );
+            })}
+          </div>
+        </div>
       </div>
     </div>
   );

@@ -1,4 +1,5 @@
 import { useEffect, useRef, useState } from 'react';
+import Character from '../Character';
 import { letters, levels, promptClip, showOf } from '../data';
 import { playSeq, setVolume } from '../lib/audio';
 import { loadPhotoCredits, photoCount, type PhotoCredit } from '../lib/photos';
@@ -59,8 +60,8 @@ export default function Profiles({ onPick }: { onPick: (avatar: string) => void 
       </header>
       <div className="avatars grow">
         {kids.map((a) => (
-          <button key={a} className="avatar" onClick={() => onPick(a)} aria-label={`頭像 ${a}`}>
-            <span className="emoji">{a}</span>
+          <button key={a} className="avatar kid" onClick={() => onPick(a)} aria-label={`頭像 ${a}`}>
+            <Character avatar={a} size="var(--kid-char)" />
             <span className="avatar-stars">⭐ {totalStars(a)}</span>
           </button>
         ))}

@@ -331,6 +331,9 @@ function Hub({
   return (
     <div className="screen home">
       <aside className="home-me">
+        <button className="round home-back" onClick={onSwitch} aria-label="回上一頁：選小朋友">
+          <span className="back-arrow" aria-hidden="true" />
+        </button>
         <button className="home-char" onClick={() => setPicking(true)} aria-label="換動物或換人">
           <Character avatar={avatar} size="var(--home-char)" />
         </button>
@@ -455,15 +458,20 @@ function PhonicsUnits({
 }) {
   const stars = getProfile(avatar).stars;
   const passed = (unit: number) => levels.filter((l) => l.unit === unit).every((l) => stars[l.id] > 0);
+  // 下一個要玩的單元：第一個還沒全過的
+  const nextUnit = units.find((u) => !passed(u));
   return (
-    <div className="screen">
+    <div className="screen menu k-phonics">
       <header className="topbar">
         <button className="round" onClick={onBack} aria-label="回首頁">
           🏠
         </button>
-        <span className="mode-icon">🔤</span>
+        <div className="page-title">
+          <span className="emoji">🔤</span>
+          <Zhuyin text="發音" zhuyin="ㄈㄚ ㄧㄣ" />
+        </div>
       </header>
-      <div className="units">
+      <div className="units tray">
         {units.map((unit, i) => {
           const mine = levels.filter((l) => l.unit === unit);
           const locked = i > 0 && !passed(units[i - 1]);
@@ -472,7 +480,7 @@ function PhonicsUnits({
           return (
             <button
               key={unit}
-              className={'unit-btn' + (locked ? ' locked' : '') + (passed(unit) ? ' passed' : '')}
+              className={'unit-btn' + (locked ? ' locked' : '') + (passed(unit) ? ' passed' : '') + (unit === nextUnit ? ' next' : '')}
               disabled={locked}
               onClick={() => onOpen(unit)}
               aria-label={`第 ${unit} 單元`}
@@ -503,22 +511,28 @@ function PhonicsLevels({
 }) {
   const profile = getProfile(avatar);
   const mine = levels.filter((l) => l.unit === unit);
+  // 下一關：第一個還沒拿到星星的
+  const nextLevel = mine.find((l) => !(profile.stars[l.id] > 0))?.id;
   return (
-    <div className="screen">
+    <div className="screen menu k-phonics">
       <header className="topbar">
         <button className="round" onClick={onBack} aria-label="回單元選單">
-          ◀
+          <span className="back-arrow" aria-hidden="true" />
         </button>
-        <span className="mode-icon">🔤 {unit}</span>
+        <div className="page-title">
+          <span className="emoji">🔤</span>
+          <Zhuyin text="發音" zhuyin="ㄈㄚ ㄧㄣ" />
+          <span className="page-chip">{unit}</span>
+        </div>
       </header>
-      <div className={'levels' + (mine.length > 4 ? ' many' : '')}>
+      <div className={'levels tray' + (mine.length > 4 ? ' many' : '')}>
         {mine.map((level, i) => {
           const stars = profile.stars[level.id] ?? 0;
           const locked = i > 0 && !(profile.stars[mine[i - 1].id] > 0);
           return (
             <button
               key={level.id}
-              className={'level-btn' + (locked ? ' locked' : '')}
+              className={'level-btn' + (locked ? ' locked' : '') + (level.id === nextLevel ? ' next' : '')}
               disabled={locked}
               onClick={() => onStart(level)}
               aria-label={`第 ${i + 1} 關`}

@@ -1,3 +1,4 @@
+import Zhuyin from '../Zhuyin';
 import { useEffect, useState } from 'react';
 import { getProfile, type VocabMode } from '../lib/storage';
 import { SET_SIZE, loadVocab, setCount, type VocabWord } from '../lib/vocab';
@@ -34,11 +35,19 @@ export default function VocabSets({
   const current = page ?? Math.floor(next / PAGE);
 
   return (
-    <div className="screen">
+    <div className={'screen menu k-' + mode}>
       <header className="topbar">
         <button className="round" onClick={onBack} aria-label="回首頁">
           🏠
         </button>
+        <div className="page-title">
+          <span className="emoji">{mode === 'listen' ? '👂' : '📖'}</span>
+          {mode === 'listen' ? (
+            <Zhuyin text="聽音選字" zhuyin="ㄊㄧㄥ ㄧㄣ ㄒㄩㄢˇ ㄗˋ" />
+          ) : (
+            <Zhuyin text="單字" zhuyin="ㄉㄢ ㄗˋ" />
+          )}
+        </div>
         <div className="pager">
           <button className="round" disabled={current === 0} onClick={() => setPage(current - 1)} aria-label="上一頁">
             ◀
@@ -50,9 +59,8 @@ export default function VocabSets({
             ▶
           </button>
         </div>
-        <span className="mode-icon">{mode === 'listen' ? '👂' : '📖'}</span>
       </header>
-      <div className="sets">
+      <div className="sets tray">
         {Array.from({ length: Math.min(PAGE, sets - current * PAGE) }, (_, k) => {
           const set = current * PAGE + k;
           const got = stars[set] ?? 0;
