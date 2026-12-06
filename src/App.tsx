@@ -282,20 +282,14 @@ export default function App() {
   }
 }
 
-/** 今日任務的三種練習（圖示和首頁的入口一樣，小朋友看得出要去按哪一個） */
-const QUEST_STEPS: { kind: QuestKind; icon: string; zh: string; zhuyin: string }[] = [
-  { kind: 'phonics', icon: '🔤', zh: '發音', zhuyin: 'ㄈㄚ ㄧㄣ' },
-  { kind: 'listen', icon: '👂', zh: '聽音選字', zhuyin: 'ㄊㄧㄥ ㄧㄣ ㄒㄩㄢˇ ㄗˋ' },
-  { kind: 'cards', icon: '📖', zh: '單字', zhuyin: 'ㄉㄢ ㄗˋ' },
-];
-const MODES: { icon: string; zh: string; zhuyin: string; screen: Screen }[] = [
-  { icon: '🔤', zh: '發音', zhuyin: 'ㄈㄚ ㄧㄣ', screen: { name: 'phonics' } },
-  { icon: '👂', zh: '聽音選字', zhuyin: 'ㄊㄧㄥ ㄧㄣ ㄒㄩㄢˇ ㄗˋ', screen: { name: 'vocabSets', mode: 'listen' } },
-  { icon: '📖', zh: '單字', zhuyin: 'ㄉㄢ ㄗˋ', screen: { name: 'vocabSets', mode: 'cards' } },
-  { icon: '🛍️', zh: '商店', zhuyin: 'ㄕㄤ ㄉㄧㄢˋ', screen: { name: 'shop' } },
+/** 三種練習：首頁的三張大卡，也是今日任務的三關（各過一關才能開寶箱） */
+const PLAYS: { kind: QuestKind; icon: string; zh: string; zhuyin: string; screen: Screen }[] = [
+  { kind: 'phonics', icon: '🔤', zh: '發音', zhuyin: 'ㄈㄚ ㄧㄣ', screen: { name: 'phonics' } },
+  { kind: 'listen', icon: '👂', zh: '聽音選字', zhuyin: 'ㄊㄧㄥ ㄧㄣ ㄒㄩㄢˇ ㄗˋ', screen: { name: 'vocabSets', mode: 'listen' } },
+  { kind: 'cards', icon: '📖', zh: '單字', zhuyin: 'ㄉㄢ ㄗˋ', screen: { name: 'vocabSets', mode: 'cards' } },
 ];
 
-/** 首頁：自己的角色、金幣與星星，還有四個入口 */
+/** 首頁：一邊是「我」（角色、金幣、星星、商店），一邊是「今天要做的事」（三種練習與加強練習） */
 function Hub({
   avatar,
   onSwitch,
@@ -323,7 +317,10 @@ function Hub({
   const daily = getDaily(avatar);
   // 今日任務：發音、聽音選字、單字各過一關
   const questDone = isQuestDone(daily.done);
-  const todo = QUEST_STEPS.filter((s) => !daily.done.includes(s.kind));
+  const left = PLAYS.filter((p) => !daily.done.includes(p.kind));
+  // 還沒過的第一關：卡片上會有提示，小朋友不用想先玩哪個
+  const next = left[0]?.kind;
+  const chestReady = questDone && !daily.claimed;
   const openChest = () => {
     const r = claimChest(avatar, CHEST_GIFTS);
     if (r) {
@@ -332,72 +329,74 @@ function Hub({
     }
   };
   return (
-    <div className="screen">
-      <header className="topbar">
-        <div className="coins" aria-label={`金幣 ${coins}`}>
-          🪙 {coins}
+    <div className="screen home">
+      <aside className="home-me">
+        <button className="home-char" onClick={() => setPicking(true)} aria-label="換動物或換人">
+          <Character avatar={avatar} size="var(--home-char)" />
+        </button>
+        <div className="home-wallet">
+          <div className="coins" aria-label={`金幣 ${coins}`}>
+            🪙 {coins}
+          </div>
+          <div className="total-stars" aria-label={`星星 ${totalStars(avatar)}`}>
+            ⭐ {totalStars(avatar)}
+          </div>
         </div>
-        <div className="total-stars">⭐ {totalStars(avatar)}</div>
-        <HoldButton inline onHold={() => setSettings(true)} />
-      </header>
-      <div className="hub">
-        <button className="hub-char" onClick={() => setPicking(true)} aria-label="換動物或換人">
-          <Character avatar={avatar} size="min(24vw, 11vh, 120px)" />
+        <button className="home-shop" onClick={() => onOpen({ name: 'shop' })}>
+          <span className="emoji">🛍️</span>
+          <Zhuyin text="商店" zhuyin="ㄕㄤ ㄉㄧㄢˋ" />
         </button>
-        <button
-          className={'quest' + (questDone && !daily.claimed ? ' ready' : '') + (daily.claimed ? ' claimed' : '')}
-          disabled={!questDone || daily.claimed}
-          onClick={openChest}
-          aria-label={
-            daily.claimed
-              ? '今天的寶箱已經開過了'
-              : questDone
-                ? '打開今天的寶箱'
-                : `今天的任務：發音、聽音選字、單字各過一關，還差 ${todo.map((s) => s.zh).join('、')}`
-          }
-        >
+      </aside>
+      <main className="home-today">
+        <header className="home-head">
           <Zhuyin text="今日任務" zhuyin="ㄐㄧㄣ ㄖˋ ㄖㄣˋ ㄨˋ" />
-          <span className="quest-dots">
-            {QUEST_STEPS.map((s) => (
-              <span key={s.kind} className={'quest-step emoji' + (daily.done.includes(s.kind) ? ' on' : '')}>
-                {s.icon}
-              </span>
+          <button
+            className={'chest-track' + (chestReady ? ' ready' : '') + (daily.claimed ? ' claimed' : '')}
+            disabled={!chestReady}
+            onClick={openChest}
+            aria-label={
+              daily.claimed
+                ? '今天的寶箱已經開過了'
+                : questDone
+                  ? '打開今天的寶箱'
+                  : `今天的任務：發音、聽音選字、單字各過一關，還差 ${left.map((p) => p.zh).join('、')}`
+            }
+          >
+            {PLAYS.map((p) => (
+              <span key={p.kind} className={'chest-seg' + (daily.done.includes(p.kind) ? ' on' : '')} />
             ))}
-          </span>
-          <span className="quest-chest">{daily.claimed ? '✅' : '🎁'}</span>
-        </button>
-        {!questDone && (
-          <div className="quest-hint">
-            <Zhuyin text="還要過" zhuyin="ㄏㄞˊ ㄧㄠˋ ㄍㄨㄛˋ" />
-            {todo.map((s) => (
-              <span key={s.kind} className="quest-todo emoji" title={s.zh}>
-                {s.icon}
-              </span>
-            ))}
-            <Zhuyin text="開寶箱" zhuyin="ㄎㄞ ㄅㄠˇ ㄒㄧㄤ" />
-          </div>
-        )}
-        {questDone && !daily.claimed && (
-          <div className="quest-hint">
-            <Zhuyin text="點寶箱打開" zhuyin="ㄉㄧㄢˇ ㄅㄠˇ ㄒㄧㄤ ㄉㄚˇ ㄎㄞ" />
-          </div>
-        )}
-        <div className={'hub-modes' + (specialCount > 0 ? ' more' : '')}>
-          {MODES.map((m) => (
-            <button key={m.zh} className="hub-mode" onClick={() => onOpen(m.screen)}>
-              <span className="emoji">{m.icon}</span>
-              <Zhuyin text={m.zh} zhuyin={m.zhuyin} />
-            </button>
-          ))}
+            <span className="chest-box emoji">{daily.claimed ? '✅' : '🎁'}</span>
+          </button>
+          <HoldButton inline onHold={() => setSettings(true)} />
+        </header>
+        <div className="home-plays">
+          {PLAYS.map((p) => {
+            const done = daily.done.includes(p.kind);
+            const state = done ? ' done' : p.kind === next ? ' next' : '';
+            return (
+              <button
+                key={p.kind}
+                className={`play-card k-${p.kind}${state}`}
+                onClick={() => onOpen(p.screen)}
+                aria-label={p.zh + (done ? '（今天過關了）' : p.kind === next ? '（下一關）' : '')}
+              >
+                <span className="emoji">{p.icon}</span>
+                <Zhuyin text={p.zh} zhuyin={p.zhuyin} />
+                {state && <span className="play-mark" aria-hidden="true" />}
+              </button>
+            );
+          })}
+        </div>
+        <div className={'home-extra' + (specialCount > 0 ? '' : ' single')}>
           {specialCount > 0 && (
-            <button className="hub-mode review special" onClick={onSpecial} aria-label={`安親班練習：練習指定的 ${specialCount} 個字`}>
+            <button className="extra-card special" onClick={onSpecial} aria-label={`安親班練習：練習指定的 ${specialCount} 個字`}>
               <span className="emoji">🌟</span>
               <Zhuyin text="安親班練習" zhuyin="ㄢ ㄑㄧㄣ ㄅㄢ ㄌㄧㄢˋ ㄒㄧˊ" />
               <span className="review-count">{specialCount}</span>
             </button>
           )}
           <button
-            className={'hub-mode review' + (wrongCount === 0 ? ' empty' : '')}
+            className={'extra-card' + (wrongCount === 0 ? ' empty' : '')}
             disabled={wrongCount === 0}
             onClick={onReview}
             aria-label={wrongCount > 0 ? `錯字本：複習錯過的字，還有 ${wrongCount} 個` : '錯字本：現在沒有錯過的字'}
@@ -407,7 +406,7 @@ function Hub({
             <span className="review-count">{wrongCount > 0 ? wrongCount : '✓'}</span>
           </button>
         </div>
-      </div>
+      </main>
       {reward && (
         <div className="sheet-backdrop" onClick={() => setReward(null)}>
           <button className="chest-reward" aria-label="收下">
