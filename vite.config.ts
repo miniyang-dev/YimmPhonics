@@ -74,5 +74,7 @@ function progressFile(): Plugin {
 export default defineConfig({
   base: './',
   plugins: [react(), progressFile()],
-  server: { port: 5183 },
+  // host: true 讓同一個 Wi-Fi 的平板、手機也連得到這台電腦（http://這台電腦的IP:5183）
+  server: { port: 5183, host: true },
+  preview: { host: true },
 });

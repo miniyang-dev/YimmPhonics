@@ -34,8 +34,26 @@ export function setVolume(v: number) {
 }
 
 // 瀏覽器要在使用者手勢裡才肯出聲：第一次觸碰時把 AudioContext 叫醒
+let speechUnlocked = false;
 if (typeof document !== 'undefined') {
-  document.addEventListener('pointerdown', () => void audio(), { passive: true });
+  document.addEventListener(
+    'pointerdown',
+    () => {
+      void audio();
+      // iPad／iPhone：語音合成也要在手勢裡先講過一次（空的也算），之後自動念題目才會出聲
+      if (!speechUnlocked && 'speechSynthesis' in window) {
+        speechUnlocked = true;
+        try {
+          const u = new SpeechSynthesisUtterance(' ');
+          u.volume = 0;
+          speechSynthesis.speak(u);
+        } catch {
+          // 不支援就算了
+        }
+      }
+    },
+    { passive: true },
+  );
 }
 
 function loadBuffer(file: string): Promise<AudioBuffer | null> {

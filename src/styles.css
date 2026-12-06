@@ -31,7 +31,19 @@ body {
   overscroll-behavior: none;
   user-select: none;
   -webkit-user-select: none;
+  /* iPad／iPhone：長按不要跳出「拷貝／儲存影像」的選單 */
+  -webkit-touch-callout: none;
   touch-action: manipulation;
+}
+/* 圖片不能被長按拖走或另存（iPad 長按圖片會把圖「拿起來」，按鈕就收不到長按了）；按鈕裡的圖一律讓按鈕自己接觸控 */
+img {
+  -webkit-touch-callout: none;
+  -webkit-user-drag: none;
+  user-select: none;
+  -webkit-user-select: none;
+}
+button img {
+  pointer-events: none;
 }
 
 button {
@@ -71,8 +83,7 @@ button {
   margin: -0.1865em 0;
   vertical-align: -0.24em;
   flex: none;
-  user-select: none;
-  -webkit-user-drag: none;
+  pointer-events: none;
 }
 
 /* ---------- 上方列 ---------- */
@@ -2520,4 +2531,11 @@ img.char-body {
 }
 .hint.ok {
   color: #1f7a45;
+}
+/* 家長設定裡要打字的欄位：留著長按貼上的選單 */
+.sheet textarea,
+.sheet input {
+  -webkit-touch-callout: default;
+  user-select: text;
+  -webkit-user-select: text;
 }
