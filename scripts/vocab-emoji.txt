@@ -35,3 +35,4 @@ hello=👋 hi=👋 bye=👋 goodbye=👋 please=🙏 thank=🙏 yes=✅ no=❌
 money=💰 world=🌍 music=🎵 game=🎮 hospital=🏥 doctor=🧑‍⚕️ police=👮 letter=✉️ garden=🌻 television=📺
 radio=📻 kitchen=🍳 hotel=🏨 church=⛪ bank=🏦 city=🏙️ road=🛣️ wall=🧱 stone=🪨 glass=🥛 light=💡
 oil=🛢️ card=🃏 shop=🏪 machine=⚙️ sport=⚽ plant=🪴 film=🎬 news=📰 king=🤴 queen=👸 gift=🎁
+yacht=⛵ yarn=🧶 koala=🐨

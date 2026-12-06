@@ -54,3 +54,5 @@ see=看見 go=去 come=來 like=喜歡 love=愛 want=想要 have=有 give=給 ta
 ride=騎 cry=哭 laugh=笑 smile=微笑 hug=擁抱 kick=踢 catch=接住 throw=丟 push=推 pull=拉 clap=拍手
 # 招呼
 hello=哈囉 hi=嗨 bye=再見 goodbye=再見 please=請 thank=謝謝 sorry=對不起 yes=是的 no=不 name=名字
+# 安親班補充（詞庫原本沒有的字）
+yacht=帆船 yarn=毛線球 zipper=拉鍊 koala=無尾熊

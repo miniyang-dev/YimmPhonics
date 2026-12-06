@@ -48,12 +48,12 @@
 - 最前面約 340 個字是 `scripts/vocab-kids.txt` 手寫的兒童常用字與中文。
 - 處理：`scripts/build-vocab.mjs`（opencc-js 簡轉繁、pinyin-pro 轉注音，都只在產生資料時使用）。
 - 5000 個字的中文都逐字校對過（`scripts/vocab-fixes.txt`，約 1800 筆修正；人名、縮寫等另外列在 `scripts/vocab-block.txt` 排除）。多義字只留一個小朋友最常遇到的意思。
-- 單字卡上的圖：有照片的字（636 個）用照片，其餘用系統 emoji（`scripts/vocab-emoji.txt`），都沒有的就只有文字。
+- 單字卡上的圖：有照片的字（639 個）用照片，其餘用系統 emoji（`scripts/vocab-emoji.txt`），都沒有的就只有文字。
 - 單字發音目前用裝置內建的語音合成。
 
 ## 圖片
 
-單字照片共 636 張（`public/images/words/`），都是可自由使用授權的照片（公眾領域、CC0、CC BY、CC BY-SA；只有 GFDL 授權的沒有收），來源有四個：
+單字照片共 639 張（`public/images/words/`），都是可自由使用授權的照片（公眾領域、CC0、CC BY、CC BY-SA；只有 GFDL 授權的沒有收），來源有四個：
 
 - 英文維基百科對應條目的主圖（圖檔在 Wikimedia Commons，縮成寬 480px）。
 - 中文維基百科：用單字的中文意思查條目主圖，補上英文一字多義查不到的字（一樣是 Wikimedia Commons 的圖）。
