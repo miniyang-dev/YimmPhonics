@@ -629,3 +629,310 @@ button {
 .zy-light {
   line-height: 0.6;
 }
+
+/* ---------- 角色（頭像＋帽子＋手上拿的＋背景） ---------- */
+.char {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 1.7em;
+  height: 1.7em;
+  border-radius: 50%;
+  background: #fff;
+  line-height: 1;
+}
+.char-body {
+  margin-top: 0.16em;
+}
+.char-hat {
+  position: absolute;
+  top: -0.26em;
+  left: 50%;
+  transform: translateX(-50%) rotate(-8deg);
+  font-size: 0.62em;
+}
+.char-item {
+  position: absolute;
+  right: -0.2em;
+  bottom: -0.04em;
+  font-size: 0.56em;
+}
+.char.bg-sun {
+  background: radial-gradient(circle at 50% 40%, #fff7c2, #ffd23f);
+}
+.char.bg-grass {
+  background: linear-gradient(#d9f7c4, #7ed957);
+}
+.char.bg-pink {
+  background: linear-gradient(#ffe3ee, #ff9ec4);
+}
+.char.bg-sea {
+  background: linear-gradient(#c9f1ff, #4fb8f0);
+}
+.char.bg-night {
+  background: radial-gradient(circle at 30% 25%, #6a6fd1, #1f2459);
+}
+.char.bg-rainbow {
+  background: conic-gradient(#ff8a80, #ffd180, #ffff8d, #b9f6ca, #80d8ff, #b388ff, #ff8a80);
+}
+
+/* ---------- 首頁 ---------- */
+.coins {
+  background: var(--card);
+  border-radius: 999px;
+  padding: 10px 20px;
+  font-size: 26px;
+  font-weight: 700;
+  box-shadow: var(--shadow);
+}
+.mode-icon {
+  margin-left: auto;
+  font-size: 40px;
+}
+.hub {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: space-evenly;
+  min-height: 0;
+}
+.hub-char {
+  background: none;
+  padding: 20px;
+}
+.hub-char:active {
+  transform: scale(0.96);
+}
+.hub-modes {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 18px;
+  width: min(100%, 520px);
+}
+.hub-mode {
+  min-height: 150px;
+  border-radius: 32px;
+  background: var(--card);
+  box-shadow: var(--shadow);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  font-size: min(15vw, 64px);
+  padding: 14px 8px;
+}
+.hub-mode:active {
+  transform: translateY(4px);
+}
+.hub-mode .zhuyin {
+  font-size: min(6.4vw, 30px);
+}
+
+/* ---------- 選單字組 ---------- */
+.pager {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  margin: 0 auto;
+}
+.pager-num {
+  font-size: 22px;
+  font-weight: 700;
+  min-width: 4.5em;
+  text-align: center;
+  font-variant-numeric: tabular-nums;
+}
+.round:disabled {
+  opacity: 0.35;
+  box-shadow: none;
+}
+.sets {
+  flex: 1;
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 14px;
+  align-content: center;
+  width: min(100%, 560px);
+  margin: 0 auto;
+}
+.set-btn {
+  border-radius: 24px;
+  background: var(--card);
+  box-shadow: var(--shadow);
+  padding: 12px 6px 10px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 2px;
+  min-height: 104px;
+}
+.set-btn:active {
+  transform: translateY(4px);
+}
+.set-btn.next {
+  outline: 5px solid var(--sun);
+}
+.set-num {
+  font-size: 26px;
+  font-weight: 800;
+}
+.set-word {
+  font-size: 18px;
+  opacity: 0.7;
+  max-width: 100%;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+.level-stars.small {
+  font-size: 18px;
+}
+
+/* ---------- 單字卡與選擇題 ---------- */
+.vocab-card {
+  position: relative;
+  min-width: min(70vw, 360px);
+  max-width: 92vw;
+  padding: 28px 28px 22px;
+  border-radius: 36px;
+  background: var(--card);
+  box-shadow: var(--shadow);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 18px;
+}
+.vocab-card.small {
+  padding: 20px 28px;
+}
+.vocab-word {
+  font-size: min(15vw, 76px);
+  overflow-wrap: anywhere;
+  text-align: center;
+}
+.vocab-card .zhuyin {
+  font-size: min(10vw, 48px);
+}
+.choices {
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+  width: min(100%, 440px);
+}
+.choice {
+  min-height: 84px;
+  border-radius: 24px;
+  background: var(--card);
+  box-shadow: var(--shadow);
+  font-size: min(9vw, 44px);
+  padding: 10px 16px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+.choice:active {
+  transform: translateY(4px);
+}
+.choice.shake {
+  animation: shake 0.45s;
+}
+.choice.right {
+  background: #eafff0;
+  outline: 5px solid var(--leaf);
+}
+.choice.fade {
+  opacity: 0.3;
+}
+.choice .zhuyin {
+  font-size: min(8.5vw, 40px);
+}
+.dot.learn.done {
+  background: var(--sky-deep);
+}
+
+/* ---------- 商店 ---------- */
+.shop-preview {
+  display: flex;
+  justify-content: center;
+  padding: 26px 0 18px;
+}
+.shop-tabs {
+  display: flex;
+  justify-content: center;
+  gap: 10px;
+  margin-bottom: 14px;
+}
+.shop-tab {
+  border-radius: 20px;
+  background: rgba(255, 255, 255, 0.55);
+  padding: 8px 14px;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  font-size: 30px;
+  min-height: 64px;
+}
+.shop-tab.on {
+  background: var(--card);
+  box-shadow: var(--shadow);
+}
+.shop-tab .zhuyin {
+  font-size: 22px;
+}
+.shop-grid {
+  flex: 1;
+  min-height: 0;
+  overflow-y: auto;
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(104px, 1fr));
+  gap: 12px;
+  align-content: start;
+  width: min(100%, 560px);
+  margin: 0 auto;
+  padding: 6px 6px 16px;
+}
+.shop-item {
+  border-radius: 22px;
+  background: var(--card);
+  box-shadow: var(--shadow);
+  padding: 12px 6px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 6px;
+}
+.shop-item.on {
+  outline: 5px solid var(--leaf);
+  background: #eafff0;
+}
+.shop-item.shake {
+  animation: shake 0.45s;
+}
+.shop-emoji {
+  font-size: 46px;
+  line-height: 1.1;
+}
+.shop-emoji.char {
+  font-size: 34px;
+}
+.shop-price {
+  font-size: 18px;
+  font-weight: 700;
+}
+.shop-price.poor {
+  opacity: 0.45;
+}
+.result-coins {
+  font-size: 40px;
+  font-weight: 800;
+  animation: star-in 0.5s 1s both cubic-bezier(0.2, 1.6, 0.4, 1);
+}
+.vocab-ipa {
+  font-family: 'Segoe UI', 'Noto Sans', Arial, sans-serif;
+  font-size: min(6vw, 28px);
+  opacity: 0.6;
+  margin-top: -10px;
+}

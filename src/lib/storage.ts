@@ -1,9 +1,20 @@
 // 進度與設定存在裝置上（localStorage）。小朋友用頭像區分，有幾個由家長在設定裡增減。
 
 export type SoundStat = { seen: number; correct: number };
+export type VocabMode = 'listen' | 'cards';
+export type Slot = 'hat' | 'item' | 'bg';
 export type Profile = {
+  /** 發音關卡的星星 */
   stars: Record<string, number>;
   sounds: Record<string, SoundStat>;
+  /** 練習賺到、還沒花掉的金幣 */
+  coins?: number;
+  /** 商店買過的東西（id） */
+  owned?: string[];
+  /** 現在穿戴的：每個位置一個 id */
+  wearing?: Partial<Record<Slot, string>>;
+  /** 單字模式各組的星星：模式 → 第幾組 → 星星數 */
+  vocab?: Partial<Record<VocabMode, Record<string, number>>>;
 };
 type Store = { profiles: Record<string, Profile>; volume?: number };
 
@@ -44,6 +55,13 @@ export function removeProfile(avatar: string) {
   delete s.profiles[avatar];
   save(s);
 }
+/** 小朋友換動物：進度搬到新頭像，順序不變 */
+export function renameProfile(from: string, to: string) {
+  const s = load();
+  if (!s.profiles[from] || s.profiles[to]) return;
+  s.profiles = Object.fromEntries(Object.entries(s.profiles).map(([k, v]) => [k === from ? to : k, v]));
+  save(s);
+}
 
 export function getVolume(): number {
   return load().volume ?? 1;
@@ -57,8 +75,11 @@ export function saveVolume(v: number) {
 export function getProfile(avatar: string): Profile {
   return load().profiles[avatar] ?? { stars: {}, sounds: {} };
 }
+/** 所有模式加起來的星星 */
 export function totalStars(avatar: string): number {
-  return Object.values(getProfile(avatar).stars).reduce((a, b) => a + b, 0);
+  const p = getProfile(avatar);
+  const sum = (r: Record<string, number> | undefined) => Object.values(r ?? {}).reduce((a, b) => a + b, 0);
+  return sum(p.stars) + sum(p.vocab?.listen) + sum(p.vocab?.cards);
 }
 function update(avatar: string, fn: (p: Profile) => void) {
   const s = load();
@@ -79,11 +100,36 @@ export function recordStars(avatar: string, levelId: string, stars: number) {
     p.stars[levelId] = Math.max(p.stars[levelId] ?? 0, stars);
   });
 }
+export function recordVocabStars(avatar: string, mode: VocabMode, set: number, stars: number) {
+  update(avatar, (p) => {
+    const v = (p.vocab ??= {});
+    const m = (v[mode] ??= {});
+    m[set] = Math.max(m[set] ?? 0, stars);
+  });
+}
 
-/** 小朋友換動物：進度搬到新頭像，順序不變 */
-export function renameProfile(from: string, to: string) {
-  const s = load();
-  if (!s.profiles[from] || s.profiles[to]) return;
-  s.profiles = Object.fromEntries(Object.entries(s.profiles).map(([k, v]) => [k === from ? to : k, v]));
-  save(s);
+export function addCoins(avatar: string, n: number) {
+  update(avatar, (p) => {
+    p.coins = (p.coins ?? 0) + n;
+  });
+}
+/** 買東西：金幣夠才扣款，回傳有沒有買成 */
+export function buyItem(avatar: string, id: string, price: number): boolean {
+  let ok = false;
+  update(avatar, (p) => {
+    if ((p.coins ?? 0) < price || p.owned?.includes(id)) return;
+    p.coins = (p.coins ?? 0) - price;
+    p.owned = [...(p.owned ?? []), id];
+    ok = true;
+  });
+  return ok;
+}
+/** 穿上或脫下（id 給 undefined 就是脫下） */
+export function wearItem(avatar: string, slot: Slot, id: string | undefined) {
+  update(avatar, (p) => {
+    const w = { ...(p.wearing ?? {}) };
+    if (id) w[slot] = id;
+    else delete w[slot];
+    p.wearing = w;
+  });
 }
