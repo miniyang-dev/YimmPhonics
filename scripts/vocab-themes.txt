@@ -1,0 +1,127 @@
+# 主題包：把學校基本字（vocab-school.txt）依主題分成一包一包，每包 6～10 個字，一包玩一輪。
+# 「@ 代號 | 圖 | 名稱」開一包；代號是存星星用的，定了就不要改。順序就是選單上的順序：先具體看得到的，後面才是抽象的小字。
+# 字要在詞庫裡。寫「March=三月」表示在這一包用這個中文（詞庫的意思在這個主題不合適時用；這種字不配照片、也不進錯字本）。
+# build-vocab 會檢查：字在不在詞庫、有沒有重複、學校基本字有沒有漏排。
+
+@ numbers | 🔢 | 數字
+one two three four five six seven eight nine ten
+@ colors | 🎨 | 顏色
+red blue green yellow black white pink purple brown gray
+@ family | 👪 | 家人
+father mother brother sister grandfather grandmother baby son boy girl
+@ body | 👀 | 身體
+head hair face eye ear nose mouth hand leg foot
+@ farm | 🐷 | 農場
+cat dog bird fish pig cow duck hen horse sheep
+@ zoo | 🦁 | 動物園
+tiger lion monkey elephant zebra snake frog turtle bear rabbit
+@ fruit | 🍎 | 水果
+apple banana orange lemon fruit grape pear peach strawberry watermelon
+@ food | 🍚 | 食物
+rice bread egg meat noodle soup cake candy cookie pie
+@ stationery | ✏️ | 文具
+book pen pencil ruler eraser paper marker glue notebook bag
+@ home | 🏠 | 我的家
+house home room door window bed table lamp clock key
+@ clothes | 👕 | 衣服
+hat coat jacket shirt skirt dress pants shorts shoe socks
+@ weather | ☀️ | 天氣
+sun rain wind snow cloud sunny rainy windy cloudy snowy
+@ school | 🏫 | 學校
+school teacher student class desk chair homework test lesson library
+@ small-animals | 🐝 | 小動物
+bee ant bug butterfly spider mouse rat goat puppy chicken
+@ meals | 🍔 | 三餐
+hamburger sandwich pizza salad ham pork butter breakfast lunch dinner
+@ drinks | 🥛 | 飲料
+milk water juice tea coffee ice drink eat cup glass=玻璃杯
+@ toys | 🪁 | 玩具
+toy ball doll kite robot game piano song music picture
+@ body2 | 🦷 | 身體二
+neck knee lip arm finger tooth body heart
+@ week | 📅 | 星期
+Monday Tuesday Wednesday Thursday Friday Saturday Sunday week today day=一天
+@ teens | 🔟 | 數字二
+eleven twelve thirteen fourteen fifteen sixteen seventeen eighteen nineteen twenty
+@ seasons | 🍂 | 季節
+spring summer fall=秋天 winter hot cold warm cool weather sky
+@ nature | 🌳 | 大自然
+tree flower grass rose lake pond hill moon star fire
+@ transport | 🚌 | 交通
+car bus train taxi bicycle boat ship airplane drive ride
+@ places | 🏪 | 地方
+park zoo farm bank market store shop supermarket church office
+@ sports | ⚽ | 運動
+baseball basketball soccer swim run jump kick jog hike dance
+@ feelings | 😊 | 心情
+happy sad angry hungry sick sorry lucky brave lazy busy
+@ big-small | 🐘 | 大和小
+big small long short tall fat thin old young new
+@ moves | 🚶 | 動一動
+go come walk sit stand sleep wash read write draw
+@ jobs | 👩‍⚕️ | 工作
+doctor nurse farmer driver singer writer police mailman cook=廚師 player
+@ rooms | 🛁 | 家裡
+bedroom bathroom kitchen bath shower mop pot bowl dish fan
+@ things | 🎁 | 東西
+fork spoon knife plate bottle box basket bell card gift
+@ time | 🌙 | 一天
+morning afternoon evening night noon time now then late next
+@ months1 | 🌸 | 月份一
+January February March=三月 April May=五月 June year date
+@ months2 | 🎄 | 月份二
+July August September October November December birthday Christmas
+@ big-numbers | 💯 | 大數字
+thirty forty fifty sixty seventy eighty ninety hundred thousand zero
+@ people | 🧑 | 人
+man woman child kid friend guy king queen name fool
+@ senses | 👂 | 看和聽
+look see listen say talk sing play cry kiss help
+@ hands | ✋ | 動動手
+open close push pull cut dig catch hit hold climb
+@ opposites | ⚖️ | 相反詞
+good bad fast slow high low easy hard clean dirty
+@ nice | 🌟 | 好棒
+cute pretty ugly funny nice great friendly careful yummy fun
+@ city | 🏙️ | 城市
+city road gym bookstore garden place center land area Taiwan
+@ you-me | 🙋 | 你我他
+I you he she it we they this that these
+@ questions | ❓ | 問問題
+what who whose when where why how yes no not
+@ where | 📍 | 在哪裡
+in on under up down out outside over front back=後面
+@ shopping | 🛒 | 買東西
+buy pay give get take put make use need want
+@ thinking | 💭 | 想一想
+like love know think feel learn teach study ask answer
+@ doing | 🏃 | 做做看
+wait meet call join try start stop let follow build
+@ doing2 | 🎬 | 試試看
+fly paint=畫圖 plant camp check wear show shine pass point=指
+@ school2 | 📓 | 學校二
+math art quiz workbook page word letter=字母 note number story
+@ things2 | 🗺️ | 東西二
+map mask photo ring tool money dollar oil gas=瓦斯 glasses
+@ things3 | 📰 | 東西三
+watch file mail news movie joke job plan size line
+@ hello | 👋 | 打招呼
+hello goodbye please thank dear party joy dream idea
+@ how-many | 🧮 | 多和少
+all any some many much more both every only half
+@ sure | ✅ | 對不對
+full dry deep far near wrong right true sure ready
+@ small-words | 🔗 | 小字一
+a the and but or so if of to for
+@ small-words2 | 🧩 | 小字二
+at by from into as too also very really just
+@ small-words3 | 🧷 | 小字三
+here there again maybe well can must do have
+@ living | 🌱 | 生活
+be live hurt die break=打破 act=表演 care mind miss work
+@ more1 | 📦 | 其他一
+air bat bottom case end level part power thing those
+@ more2 | 🧺 | 其他二
+third mad unhappy clear large little left off
+@ more3 | 🐾 | 其他三
+animal pet food god mud cap free color

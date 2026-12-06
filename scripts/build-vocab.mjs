@@ -34,7 +34,15 @@ const KIDS = readFileSync(join(here, 'vocab-kids.txt'), 'utf8')
   .split(/\s+/)
   .filter(Boolean)
   .map((pair) => pair.split('='));
-const kidWords = new Set(KIDS.map(([w]) => w));
+// 詞頻排不進 5000、但學校會教的字（人工寫的中文）：接在 5000 字的最後面，前面的組別才不會移位
+const EXTRA = readFileSync(join(here, 'vocab-extra.txt'), 'utf8')
+  .split('\n')
+  .filter((l) => !l.trim().startsWith('#'))
+  .join(' ')
+  .split(/\s+/)
+  .filter(Boolean)
+  .map((pair) => pair.split('='));
+const kidWords = new Set([...KIDS, ...EXTRA].map(([w]) => w));
 
 /** 讀「英文=內容」格式的清單（vocab-fixes.txt、vocab-emoji.txt） */
 function readPairs(name) {
@@ -303,7 +311,76 @@ for (const c of candidates) {
   words.push(withEmoji([c.word, c.phonetic, zh, zy]));
 }
 
-console.log(`基礎字 ${kidCount} 個 + 詞頻候選 ${candidates.length} 字 → 收錄 ${words.length} 字，略過 ${skipped.length} 字（取不到中文或注音）`);
+let extraCount = 0;
+for (const [word, zh] of EXTRA) {
+  const key = word.toLowerCase();
+  const zy = zhuyinOf(zh);
+  if (seen.has(key) || !zy) {
+    console.log(seen.has(key) ? `（補充字 ${word} 詞庫已經有了，可以從 vocab-extra.txt 拿掉）` : `補充字 ${word} 取不到注音`);
+    continue;
+  }
+  seen.add(key);
+  words.push(withEmoji([word, phoneticOf.get(word) ?? '', zh, zy]));
+  extraCount++;
+}
+
+// ---------- 主題包 ----------
+// vocab-themes.txt：「@ 代號 | 圖 | 名稱」開一包，下面列字。字要在詞庫裡；
+// 寫「March=三月」表示這一包裡用這個中文（詞庫的意思在這個主題不合適時用）。
+const themes = [];
+const themeProblems = [];
+{
+  const have = new Map(words.map((w) => [w[0].toLowerCase(), w]));
+  const used = new Map();
+  let cur = null;
+  for (const raw of readFileSync(join(here, 'vocab-themes.txt'), 'utf8').split('\n')) {
+    const line = raw.trim();
+    if (!line || line.startsWith('#')) continue;
+    if (line.startsWith('@')) {
+      const [id, emoji, zh] = line.slice(1).split('|').map((s) => s.trim());
+      const zy = zhuyinOf(zh.replace(/[^\p{Script=Han}]/gu, ''));
+      if (!zy) themeProblems.push(`主題 ${id} 的名稱取不到注音`);
+      cur = { id, emoji, zh, zhuyin: zy ?? '', words: [] };
+      themes.push(cur);
+      continue;
+    }
+    for (const pair of line.split(/\s+/)) {
+      const [word, zh] = pair.split('=');
+      const key = word.toLowerCase();
+      if (!have.has(key)) {
+        themeProblems.push(`${cur.id}: ${word} 不在詞庫裡`);
+        continue;
+      }
+      if (used.has(key)) themeProblems.push(`${word} 重複出現在 ${used.get(key)} 和 ${cur.id}`);
+      used.set(key, cur.id);
+      if (zh) {
+        const zy = zhuyinOf(zh);
+        if (!zy) themeProblems.push(`${cur.id}: ${word}=${zh} 取不到注音`);
+        cur.words.push([word, zh, zy ?? '']);
+      } else cur.words.push(have.get(key)[0]);
+    }
+  }
+  for (const t of themes) {
+    if (t.words.length < 6 || t.words.length > 10) themeProblems.push(`主題 ${t.id} 有 ${t.words.length} 個字（要 6～10 個）`);
+    const zhs = t.words.map((w) => (Array.isArray(w) ? w[1] : have.get(w.toLowerCase())[2]));
+    if (new Set(zhs).size < Math.min(3, zhs.length)) themeProblems.push(`主題 ${t.id} 的中文意思太少種，出不了三個選項`);
+  }
+  // 學校基本字有沒有都排進主題包
+  const school = readFileSync(join(here, 'vocab-school.txt'), 'utf8')
+    .split('\n')
+    .filter((l) => !l.trim().startsWith('#'))
+    .join(' ')
+    .split(/\s+/)
+    .filter(Boolean);
+  const notInVocab = school.filter((w) => !have.has(w.toLowerCase()));
+  const notInTheme = school.filter((w) => have.has(w.toLowerCase()) && !used.has(w.toLowerCase()));
+  console.log(`主題包 ${themes.length} 包、共 ${used.size} 個字；學校基本字 ${school.length} 個`);
+  if (notInVocab.length) console.log(`  學校基本字不在詞庫（${notInVocab.length}）：`, notInVocab.join(' '));
+  if (notInTheme.length) console.log(`  學校基本字還沒排進主題包（${notInTheme.length}）：`, notInTheme.join(' '));
+  for (const p of themeProblems) console.log('  ⚠ ' + p);
+}
+
+console.log(`基礎字 ${kidCount} 個 + 詞頻候選 ${candidates.length} 字 + 補充 ${extraCount} 字 → 收錄 ${words.length} 字，略過 ${skipped.length} 字（取不到中文或注音）`);
 console.log('略過的前 40 個：', skipped.slice(0, 40).join(' '));
 if (report) {
   // 每 83 個抽一個，共約 60 個，方便人工抽查
@@ -314,6 +391,8 @@ if (report) {
     kidCount +
     ',\n"words": [\n' +
     words.map((w) => JSON.stringify(w)).join(',\n') +
+    '\n],\n"themes": [\n' +
+    themes.map((t) => JSON.stringify(t)).join(',\n') +
     '\n]\n}\n';
   writeFileSync(outFile, json);
   console.log('已寫入', outFile, (json.length / 1024).toFixed(0) + ' KB');

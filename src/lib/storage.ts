@@ -135,7 +135,7 @@ export function recordStars(avatar: string, levelId: string, stars: number) {
     p.stars[levelId] = Math.max(p.stars[levelId] ?? 0, stars);
   });
 }
-export function recordVocabStars(avatar: string, mode: VocabMode, set: number, stars: number) {
+export function recordVocabStars(avatar: string, mode: VocabMode, set: number | string, stars: number) {
   update(avatar, (p) => {
     const v = (p.vocab ??= {});
     const m = (v[mode] ??= {});

@@ -1,38 +1,52 @@
 import Zhuyin from '../Zhuyin';
 import { useEffect, useState } from 'react';
 import { getProfile, type VocabMode } from '../lib/storage';
-import { SET_SIZE, loadVocab, setCount, type VocabWord } from '../lib/vocab';
+import { SET_SIZE, loadThemes, loadVocab, setCount, themeKey, type Theme, type VocabWord } from '../lib/vocab';
 
 const PAGE = 12;
+/** 「主題」是學校基本字分成的一包一包；「全部」是 5000 字照常用度排的編號組 */
+export type VocabTab = 'themes' | 'all';
 
-/** 選要練哪一組單字：每組 10 個字，一頁 12 組，預設翻到還沒練過的那一頁 */
+/** 選要練哪些單字：先選主題包或編號組，一頁 12 個，預設翻到還沒練過的那一頁 */
 export default function VocabSets({
   avatar,
   mode,
+  tab: startTab,
   onBack,
   onStart,
+  onTheme,
 }: {
   avatar: string;
   mode: VocabMode;
+  tab?: VocabTab;
   onBack: () => void;
   onStart: (set: number) => void;
+  onTheme: (id: string) => void;
 }) {
-  const [all, setAll] = useState<VocabWord[] | null>(null);
+  const [data, setData] = useState<{ all: VocabWord[]; themes: Theme[] } | null>(null);
   const stars = getProfile(avatar).vocab?.[mode] ?? {};
+  const [tab, setTab] = useState<VocabTab>(startTab ?? 'themes');
   const [page, setPage] = useState<number | null>(null);
 
   useEffect(() => {
-    void loadVocab().then(setAll);
+    void Promise.all([loadVocab(), loadThemes()]).then(([all, themes]) => setData({ all, themes }));
   }, []);
 
-  if (!all) return <div className="screen center">⏳</div>;
+  if (!data) return <div className="screen center">⏳</div>;
+  const { all, themes } = data;
 
-  const sets = setCount(all.length);
-  const pages = Math.ceil(sets / PAGE);
-  // 第一個還沒拿到星星的組
+  const showThemes = tab === 'themes' && themes.length > 0;
+  const total = showThemes ? themes.length : setCount(all.length);
+  const got = (i: number) => stars[showThemes ? themeKey(themes[i].id) : i] ?? 0;
+  const pages = Math.ceil(total / PAGE);
+  // 第一個還沒拿到星星的
   let next = 0;
-  while (next < sets - 1 && stars[next] > 0) next++;
-  const current = page ?? Math.floor(next / PAGE);
+  while (next < total - 1 && got(next) > 0) next++;
+  const current = Math.min(page ?? Math.floor(next / PAGE), pages - 1);
+  const switchTab = (t: VocabTab) => {
+    setTab(t);
+    setPage(null);
+  };
 
   return (
     <div className={'screen menu k-' + mode}>
@@ -48,6 +62,16 @@ export default function VocabSets({
             <Zhuyin text="單字" zhuyin="ㄉㄢ ㄗˋ" />
           )}
         </div>
+        {themes.length > 0 && (
+          <div className="seg" role="tablist" aria-label="要練哪一種">
+            <button role="tab" aria-selected={showThemes} className={showThemes ? 'on' : ''} onClick={() => switchTab('themes')}>
+              <Zhuyin text="主題" zhuyin="ㄓㄨˇ ㄊㄧˊ" />
+            </button>
+            <button role="tab" aria-selected={!showThemes} className={showThemes ? '' : 'on'} onClick={() => switchTab('all')}>
+              <Zhuyin text="全部" zhuyin="ㄑㄩㄢˊ ㄅㄨˋ" />
+            </button>
+          </div>
+        )}
         <div className="pager">
           <button className="round" disabled={current === 0} onClick={() => setPage(current - 1)} aria-label="上一頁">
             ◀
@@ -60,22 +84,31 @@ export default function VocabSets({
           </button>
         </div>
       </header>
-      <div className="sets tray">
-        {Array.from({ length: Math.min(PAGE, sets - current * PAGE) }, (_, k) => {
-          const set = current * PAGE + k;
-          const got = stars[set] ?? 0;
+      <div className={'sets tray' + (showThemes ? ' themes' : '')}>
+        {Array.from({ length: Math.min(PAGE, total - current * PAGE) }, (_, k) => {
+          const i = current * PAGE + k;
+          const theme = showThemes ? themes[i] : null;
           return (
             <button
-              key={set}
-              className={'set-btn' + (set === next ? ' next' : '')}
-              onClick={() => onStart(set)}
-              aria-label={`第 ${set + 1} 組`}
+              key={theme ? theme.id : i}
+              className={'set-btn' + (theme ? ' theme-btn' + (theme.zh.length >= 4 ? ' long' : '') : '') + (i === next ? ' next' : '')}
+              onClick={() => (theme ? onTheme(theme.id) : onStart(i))}
+              aria-label={theme ? `${theme.zh}，${theme.words.length} 個字` : `第 ${i + 1} 組`}
             >
-              <span className="set-num">{set + 1}</span>
-              <span className="set-word letter">{all[set * SET_SIZE].word}</span>
+              {theme ? (
+                <>
+                  <span className="theme-icon emoji">{theme.emoji}</span>
+                  <Zhuyin text={theme.zh} zhuyin={theme.zhuyin} />
+                </>
+              ) : (
+                <>
+                  <span className="set-num">{i + 1}</span>
+                  <span className="set-word letter">{all[i * SET_SIZE].word}</span>
+                </>
+              )}
               <span className="level-stars small">
                 {[1, 2, 3].map((n) => (
-                  <span key={n} className={n <= got ? 'star on' : 'star'}>
+                  <span key={n} className={n <= got(i) ? 'star on' : 'star'}>
                     ★
                   </span>
                 ))}

@@ -2385,3 +2385,94 @@ button {
     animation: none;
   }
 }
+
+/* ---------- 單字選單：主題／全部 的切換，和主題包的卡片 ---------- */
+.seg {
+  display: flex;
+  padding: 4px;
+  border-radius: 999px;
+  background: rgba(255, 255, 255, 0.55);
+  gap: 4px;
+}
+.seg button {
+  min-height: 52px;
+  padding: 4px 18px;
+  border-radius: 999px;
+  background: none;
+  color: inherit;
+  font-size: 24px;
+  opacity: 0.7;
+}
+.seg button .zhuyin {
+  font-size: 22px;
+}
+.seg button.on {
+  background: var(--ink);
+  color: #fff;
+  opacity: 1;
+}
+.menu .theme-btn {
+  background: var(--card);
+  justify-content: center;
+  gap: 2px;
+  padding: 10px 4px 8px;
+  min-height: 132px;
+}
+.theme-icon {
+  font-size: 40px;
+  line-height: 1.1;
+}
+.theme-btn .zhuyin {
+  font-size: min(4.6vw, 22px);
+  white-space: nowrap;
+}
+@media (min-width: 720px) {
+  .menu .theme-btn {
+    min-height: min(150px, 20vh);
+  }
+  .theme-icon {
+    font-size: min(52px, 7vh);
+  }
+  .theme-btn .zhuyin {
+    font-size: 24px;
+  }
+}
+@media (max-width: 599px) {
+  .seg button {
+    min-height: 48px;
+    padding: 2px 14px;
+    font-size: 20px;
+  }
+  .seg button .zhuyin {
+    font-size: 19px;
+  }
+  .menu .pager {
+    margin: 0 auto;
+  }
+}
+.seg button.on * {
+  color: #fff;
+}
+.menu .sets.themes {
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+}
+@media (min-width: 720px) {
+  .menu .sets.themes {
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+  }
+}
+@media (max-width: 599px) {
+  .menu .theme-btn {
+    min-height: 112px;
+    padding: 8px 2px 6px;
+  }
+  .theme-icon {
+    font-size: 34px;
+  }
+  .theme-btn .zhuyin {
+    font-size: 4vw;
+  }
+  .theme-btn.long .zhuyin {
+    font-size: 3.4vw;
+  }
+}

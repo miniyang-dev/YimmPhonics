@@ -1,0 +1,6 @@
+# 學校會教、但詞頻排不進 5000 的字：人工寫的中文（台灣用語）。
+# 這些字接在詞庫最後面（不放進 vocab-kids.txt），前面各組的編號和小朋友的星星才不會移位。
+# 格式：英文=中文，用空白或換行隔開。
+airplane=飛機 August=八月 bookstore=書店 color=顏色 glasses=眼鏡 glue=膠水 hike=健行 jog=慢跑 mailman=郵差
+math=數學 mop=拖把 puppy=小狗 queen=皇后 quiz=小考 rose=玫瑰 snowy=下雪的 socks=襪子 spider=蜘蛛 Taiwan=台灣
+workbook=習作 yummy=好吃的

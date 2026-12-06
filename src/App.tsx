@@ -30,11 +30,22 @@ import {
   type ChestReward,
   type VocabMode,
 } from './lib/storage';
-import { SET_SIZE, loadVocab, setCount, shuffle, vocabStars, wordsOfSet, type VocabWord } from './lib/vocab';
+import {
+  SET_SIZE,
+  loadThemes,
+  loadVocab,
+  setCount,
+  shuffle,
+  themeKey,
+  vocabStars,
+  wordsOfSet,
+  type Theme,
+  type VocabWord,
+} from './lib/vocab';
 import Profiles, { HoldButton, ParentSettings } from './screens/Profiles';
 import Shop from './screens/Shop';
 import VocabRun, { type VocabItem } from './screens/VocabRun';
-import VocabSets from './screens/VocabSets';
+import VocabSets, { type VocabTab } from './screens/VocabSets';
 import { buildSpecialRound, parseSpecial, resolveSpecial } from './lib/special';
 
 setVolume(getVolume());
@@ -51,8 +62,9 @@ type Screen =
   | { name: 'hub' }
   | { name: 'phonics'; unit?: number }
   | { name: 'level'; level: Level; run: number }
-  | { name: 'vocabSets'; mode: VocabMode }
+  | { name: 'vocabSets'; mode: VocabMode; tab?: VocabTab }
   | { name: 'vocabRun'; mode: VocabMode; set: number; run: number }
+  | { name: 'themeRun'; mode: VocabMode; themes: Theme[]; at: number; run: number }
   | { name: 'review'; items: VocabItem[]; run: number }
   | { name: 'special'; learn: VocabWord[]; items: VocabItem[]; known: Set<string>; run: number }
   | { name: 'shop' }
@@ -75,6 +87,16 @@ export default function App() {
     void loadVocab().then((all) => {
       setVocab(all);
       setScreen({ name: 'vocabRun', mode, set, run: ++run.current });
+    });
+  };
+
+  /** 玩一個主題包 */
+  const startTheme = (mode: VocabMode, id: string) => {
+    void Promise.all([loadVocab(), loadThemes()]).then(([all, themes]) => {
+      const at = themes.findIndex((t) => t.id === id);
+      if (at < 0) return;
+      setVocab(all);
+      setScreen({ name: 'themeRun', mode, themes, at, run: ++run.current });
     });
   };
 
@@ -161,7 +183,16 @@ export default function App() {
     case 'shop':
       return <Shop avatar={avatar} onBack={hub} />;
     case 'vocabSets':
-      return <VocabSets avatar={avatar} mode={screen.mode} onBack={hub} onStart={(set) => startSet(screen.mode, set)} />;
+      return (
+        <VocabSets
+          avatar={avatar}
+          mode={screen.mode}
+          tab={screen.tab}
+          onBack={hub}
+          onStart={(set) => startSet(screen.mode, set)}
+          onTheme={(id) => startTheme(screen.mode, id)}
+        />
+      );
     case 'level': {
       const { level } = screen;
       const next = levels[levels.findIndex((l) => l.id === level.id) + 1];
@@ -199,7 +230,7 @@ export default function App() {
           learn={mode === 'cards' ? words : undefined}
           // 聽音選字的選項從「學到這裡為止的字」裡找長得像的；單字題的選項用同一組的字
           items={words.map((target) => ({ target, mode, pool: mode === 'listen' ? listenPool(vocab, set) : words }))}
-          onExit={() => go({ name: 'vocabSets', mode })}
+          onExit={() => go({ name: 'vocabSets', mode, tab: 'all' })}
           onWrong={(item) => recordVocabWrong(avatar, item.target.word, item.mode)}
           onRight={(item, firstTry) => firstTry && clearVocabWrong(avatar, item.target.word)}
           onFinish={(firstTry, total) => {
@@ -211,9 +242,44 @@ export default function App() {
               name: 'result',
               stars,
               coins,
-              back: { name: 'vocabSets', mode },
+              back: { name: 'vocabSets', mode, tab: 'all' },
               replay: () => startSet(mode, set),
               next: hasNext ? () => startSet(mode, set + 1) : undefined,
+            });
+          }}
+        />
+      );
+    }
+    case 'themeRun': {
+      const { mode, themes, at } = screen;
+      if (!vocab) return <div className="screen center">⏳</div>;
+      const theme = themes[at];
+      const words = theme.words;
+      const next = themes[at + 1];
+      // 聽音選字的選項：這一包的字加上最常用的字，從裡面找長得像的
+      const mine = new Set(words.map((w) => w.word.toLowerCase()));
+      const pool = mode === 'listen' ? [...words, ...vocab.slice(0, 600).filter((w) => !mine.has(w.word.toLowerCase()))] : words;
+      return (
+        <VocabRun
+          key={screen.run}
+          learn={mode === 'cards' ? words : undefined}
+          items={words.map((target) => ({ target, mode, pool }))}
+          onExit={() => go({ name: 'vocabSets', mode, tab: 'themes' })}
+          // 這一包另外指定中文的字（May=五月）詞庫裡是別的意思，不進錯字本
+          onWrong={(item) => !item.target.plain && recordVocabWrong(avatar, item.target.word, item.mode)}
+          onRight={(item, firstTry) => firstTry && clearVocabWrong(avatar, item.target.word)}
+          onFinish={(firstTry, total) => {
+            const stars = vocabStars(firstTry, total);
+            const coins = coinsFor(firstTry, total);
+            recordVocabStars(avatar, mode, themeKey(theme.id), stars);
+            finishRound(coins, mode);
+            setScreen({
+              name: 'result',
+              stars,
+              coins,
+              back: { name: 'vocabSets', mode, tab: 'themes' },
+              replay: () => startTheme(mode, theme.id),
+              next: next ? () => startTheme(mode, next.id) : undefined,
             });
           }}
         />

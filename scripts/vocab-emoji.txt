@@ -36,3 +36,5 @@ money=💰 world=🌍 music=🎵 game=🎮 hospital=🏥 doctor=🧑‍⚕️ po
 radio=📻 kitchen=🍳 hotel=🏨 church=⛪ bank=🏦 city=🏙️ road=🛣️ wall=🧱 stone=🪨 glass=🥛 light=💡
 oil=🛢️ card=🃏 shop=🏪 machine=⚙️ sport=⚽ plant=🪴 film=🎬 news=📰 king=🤴 queen=👸 gift=🎁
 yacht=⛵ yarn=🧶 koala=🐨
+# 學校基本字補充
+airplane=✈️ glasses=👓 puppy=🐶 queen=👸 rose=🌹 socks=🧦 spider=🕷️ bookstore=📚 mailman=📮 hike=🥾 jog=🏃 mop=🧹 yummy=😋 snowy=🌨️ color=🎨 math=➕

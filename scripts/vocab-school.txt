@@ -1,0 +1,47 @@
+# 學校基本字（第一級 600 字）：教育部國中小英語基本 1200 字裡，國小先學的那一半。
+# 依據：十二年國教英語文領綱附錄的參考字彙表；分級對照東隆國小公布的「英語單字表第一級 600 字」
+# （該表只印中文和詞性讓學生填英文，這裡的英文是依字母順序與中文對回來的）。
+# 片語與縮寫（a.m.、hot dog、ice cream、Mr.、T-shirt…）詞庫收不進來，這裡先不列。
+# 用途：build-vocab 會檢查這些字都在詞庫裡，並在 vocab.json 標出來；主題包（vocab-themes.txt）從這裡挑字。
+a act afternoon again air airplane all also and angry animal answer ant any apple April area art as ask at August
+baby back bad bag banana bank baseball basket basketball bat bath bathroom be bed bedroom bee bell bicycle big bird
+birthday black blue boat body book bookstore both bottom bowl box boy brave bread break breakfast brother brown bug
+build bus busy but butter butterfly buy by
+cake call camp can candy cap car card care careful case cat catch center chair check chicken child Christmas church
+city class clean clear climb clock close cloud cloudy coat coffee cold color come cook cookie cool cow cry cup cut cute
+dance date day dear December deep desk die dig dinner dirty dish do doctor dog doll dollar door down draw dream dress
+drink drive driver dry duck
+ear easy eat egg eight eighteen eighty elephant eleven end evening every eye
+face fall fan far farm farmer fast fat father February feel fifteen fifty file fire fish five flower fly follow food
+foot fool for fork forty four fourteen free Friday friend friendly frog from front fruit full fun funny
+game garden gas get gift girl give glass glasses glue go goat god good goodbye grandfather grandmother grass gray
+great green guy gym
+hair half ham hamburger hand happy hard hat have he head hello help hen here high hike hill hit hold home homework
+horse hot house how hundred hungry hurt
+I ice idea if in into it
+jacket January job jog join joke joy juice July jump June just
+key kick kid kill king kiss kitchen kite knee know
+lake lamp land large late lazy learn left leg lemon lesson let level letter library like line lion lip listen little
+live long look love low lucky lunch
+mad mail mailman make man many map March marker market mask math may May maybe meat meet milk mind miss Monday money
+monkey moon mop more morning mother mouse mouth movie much mud music must
+name near neck need new news next nice night nine nineteen ninety no noodle noon nose not note notebook November now
+number nurse
+October of off office oil old on one only open or orange out outside over
+page paint pants paper park part party pass pay pen pencil pet photo piano picture pie pig pink pizza place plan
+plant play player please point police pond pork power pot pretty pull puppy purple push put
+queen quiz
+rain rainy rat read ready really red rice ride right ring road robot room rose ruler run
+sad salad sandwich Saturday say school see September seven seventeen seventy she sheep shine ship shirt shoe shop
+short shorts show shower sick sing singer sister sit six sixteen sixty size skirt sky sleep slow small snake snow
+snowy so soccer socks some son song sorry soup spider spring stand star start stop store story student study summer
+sun Sunday sunny supermarket sure swim
+table Taiwan take talk tall taxi tea teach teacher ten test thank that the then there these they thin thing think
+third thirteen thirty this those thousand three Thursday tiger time to today too tool toy train tree true try
+Tuesday turtle twelve twenty two
+ugly under unhappy up use
+very
+wait walk want warm wash watch water we wear weather Wednesday week well what when where white who whose why wind
+window windy winter woman word work workbook write writer wrong
+year yellow yes you young yummy
+zebra zero zoo

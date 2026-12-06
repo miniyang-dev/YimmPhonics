@@ -13,13 +13,37 @@ export type VocabWord = {
 /** 一組幾個字 */
 export const SET_SIZE = 10;
 
-let cache: Promise<VocabWord[]> | null = null;
-export function loadVocab(): Promise<VocabWord[]> {
-  cache ??= import('../data/vocab.json').then((m) =>
-    (m.default.words as string[][]).map(([word, ipa, zh, zhuyin, emoji]) => ({ word, ipa, zh, zhuyin, emoji })),
-  );
+/** 主題包：學校基本字依主題分成一包一包（scripts/vocab-themes.txt），一包玩一輪 */
+export type Theme = { id: string; emoji: string; zh: string; zhuyin: string; words: VocabWord[] };
+type RawTheme = { id: string; emoji: string; zh: string; zhuyin: string; words: (string | string[])[] };
+
+let cache: Promise<{ all: VocabWord[]; themes: Theme[] }> | null = null;
+function load() {
+  cache ??= import('../data/vocab.json').then((m) => {
+    const all = (m.default.words as string[][]).map(([word, ipa, zh, zhuyin, emoji]) => ({ word, ipa, zh, zhuyin, emoji }));
+    const index = new Map(all.map((w) => [w.word.toLowerCase(), w]));
+    const themes = ((m.default as { themes?: RawTheme[] }).themes ?? []).map((t) => ({
+      ...t,
+      words: t.words.flatMap((e): VocabWord[] => {
+        const [word, zh, zhuyin] = typeof e === 'string' ? [e] : e;
+        const base = index.get(word.toLowerCase());
+        if (!base) return [];
+        // 這一包另外指定了中文（May=五月）：照片和圖是配原本意思的，所以不顯示
+        return [zh ? { ...base, word, zh, zhuyin, emoji: undefined, plain: true } : base];
+      }),
+    }));
+    return { all, themes };
+  });
   return cache;
 }
+export function loadVocab(): Promise<VocabWord[]> {
+  return load().then((d) => d.all);
+}
+export function loadThemes(): Promise<Theme[]> {
+  return load().then((d) => d.themes);
+}
+/** 主題包的星星存在哪個欄位（跟編號的組別放在同一張表，用前綴分開） */
+export const themeKey = (id: string) => 't:' + id;
 
 export function setCount(total: number): number {
   return Math.ceil(total / SET_SIZE);
