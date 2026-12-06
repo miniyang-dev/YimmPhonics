@@ -1,4 +1,5 @@
 import { useEffect, useMemo, useRef, useState } from 'react';
+import Emoji from './Emoji';
 import Character from './Character';
 import Zhuyin from './Zhuyin';
 import { letters, levels, promptClip, showOf, units, type Level } from './data';
@@ -221,7 +222,7 @@ export default function App() {
     }
     case 'vocabRun': {
       const { mode, set } = screen;
-      if (!vocab) return <div className="screen center">⏳</div>;
+      if (!vocab) return <div className="screen center"><Emoji e="⏳" /></div>;
       const hasNext = set + 1 < setCount(vocab.length);
       const words = wordsOfSet(vocab, set);
       return (
@@ -252,7 +253,7 @@ export default function App() {
     }
     case 'themeRun': {
       const { mode, themes, at } = screen;
-      if (!vocab) return <div className="screen center">⏳</div>;
+      if (!vocab) return <div className="screen center"><Emoji e="⏳" /></div>;
       const theme = themes[at];
       const words = theme.words;
       const next = themes[at + 1];
@@ -406,14 +407,14 @@ function Hub({
         </button>
         <div className="home-wallet">
           <div className="coins" aria-label={`金幣 ${coins}`}>
-            🪙 {coins}
+            <Emoji e="🪙" /> {coins}
           </div>
           <div className="total-stars" aria-label={`星星 ${totalStars(avatar)}`}>
-            ⭐ {totalStars(avatar)}
+            <Emoji e="⭐" /> {totalStars(avatar)}
           </div>
         </div>
         <button className="home-shop" onClick={() => onOpen({ name: 'shop' })}>
-          <span className="emoji">🛍️</span>
+          <span className="emoji"><Emoji e="🛍️" /></span>
           <Zhuyin text="商店" zhuyin="ㄕㄤ ㄉㄧㄢˋ" />
         </button>
       </aside>
@@ -435,7 +436,7 @@ function Hub({
             {PLAYS.map((p) => (
               <span key={p.kind} className={'chest-seg' + (daily.done.includes(p.kind) ? ' on' : '')} />
             ))}
-            <span className="chest-box emoji">{daily.claimed ? '✅' : '🎁'}</span>
+            <span className="chest-box emoji"><Emoji e={daily.claimed ? '✅' : '🎁'} /></span>
           </button>
           <HoldButton inline onHold={() => setSettings(true)} />
         </header>
@@ -450,7 +451,7 @@ function Hub({
                 onClick={() => onOpen(p.screen)}
                 aria-label={p.zh + (done ? '（今天過關了）' : p.kind === next ? '（下一關）' : '')}
               >
-                <span className="emoji">{p.icon}</span>
+                <span className="emoji"><Emoji e={p.icon} /></span>
                 <Zhuyin text={p.zh} zhuyin={p.zhuyin} />
                 {state && <span className="play-mark" aria-hidden="true" />}
               </button>
@@ -460,7 +461,7 @@ function Hub({
         <div className={'home-extra' + (specialCount > 0 ? '' : ' single')}>
           {specialCount > 0 && (
             <button className="extra-card special" onClick={onSpecial} aria-label={`安親班練習：練習指定的 ${specialCount} 個字`}>
-              <span className="emoji">🌟</span>
+              <span className="emoji"><Emoji e="🌟" /></span>
               <Zhuyin text="安親班練習" zhuyin="ㄢ ㄑㄧㄣ ㄅㄢ ㄌㄧㄢˋ ㄒㄧˊ" />
               <span className="review-count">{specialCount}</span>
             </button>
@@ -471,7 +472,7 @@ function Hub({
             onClick={onReview}
             aria-label={wrongCount > 0 ? `錯字本：複習錯過的字，還有 ${wrongCount} 個` : '錯字本：現在沒有錯過的字'}
           >
-            <span className="emoji">📕</span>
+            <span className="emoji"><Emoji e="📕" /></span>
             <Zhuyin text="錯字本" zhuyin="ㄘㄨㄛˋ ㄗˋ ㄅㄣˇ" />
             <span className="review-count">{wrongCount > 0 ? wrongCount : '✓'}</span>
           </button>
@@ -480,9 +481,15 @@ function Hub({
       {reward && (
         <div className="sheet-backdrop" onClick={() => setReward(null)}>
           <button className="chest-reward" aria-label="收下">
-            <span className="chest-open">🎁</span>
+            <span className="chest-open"><Emoji e="🎁" /></span>
             <span className="chest-prize">
-              {'coins' in reward ? `+${reward.coins} 🪙` : (shopItem(reward.item)?.emoji ?? '🎀')}
+              {'coins' in reward ? (
+                <>
+                  +{reward.coins} <Emoji e="🪙" />
+                </>
+              ) : (
+                <Emoji e={shopItem(reward.item)?.emoji ?? '🎀'} />
+              )}
             </span>
           </button>
         </div>
@@ -531,10 +538,10 @@ function PhonicsUnits({
     <div className="screen menu k-phonics">
       <header className="topbar">
         <button className="round" onClick={onBack} aria-label="回首頁">
-          🏠
+          <Emoji e="🏠" />
         </button>
         <div className="page-title">
-          <span className="emoji">🔤</span>
+          <span className="emoji"><Emoji e="🔤" /></span>
           <Zhuyin text="發音" zhuyin="ㄈㄚ ㄧㄣ" />
         </div>
       </header>
@@ -552,10 +559,10 @@ function PhonicsUnits({
               onClick={() => onOpen(unit)}
               aria-label={`第 ${unit} 單元`}
             >
-              <span className="unit-num">{locked ? '🔒' : unit}</span>
+              <span className="unit-num">{locked ? <Emoji e="🔒" /> : unit}</span>
               <span className="unit-letters letter">{shown.join(' ')}</span>
               <span className="unit-stars">
-                ⭐ {got}/{mine.length * 3}
+                <Emoji e="⭐" /> {got}/{mine.length * 3}
               </span>
             </button>
           );
@@ -587,7 +594,7 @@ function PhonicsLevels({
           <span className="back-arrow" aria-hidden="true" />
         </button>
         <div className="page-title">
-          <span className="emoji">🔤</span>
+          <span className="emoji"><Emoji e="🔤" /></span>
           <Zhuyin text="發音" zhuyin="ㄈㄚ ㄧㄣ" />
           <span className="page-chip">{unit}</span>
         </div>
@@ -604,7 +611,7 @@ function PhonicsLevels({
               onClick={() => onStart(level)}
               aria-label={`第 ${i + 1} 關`}
             >
-              <span className={'letter len' + showOf(level.hero).length}>{locked ? '🔒' : showOf(level.hero)}</span>
+              <span className={'letter len' + showOf(level.hero).length}>{locked ? <Emoji e="🔒" /> : showOf(level.hero)}</span>
               <span className="level-stars">
                 {[1, 2, 3].map((n) => (
                   <span key={n} className={n <= stars ? 'star on' : 'star'}>
@@ -650,7 +657,7 @@ function AnimalPicker({
         </div>
         <div className="animal-actions">
           <button className="round" onClick={onSwitch} aria-label="換人">
-            👥
+            <Emoji e="👥" />
           </button>
           <button className="round primary" onClick={onClose} aria-label="關閉">
             ✓
@@ -689,7 +696,7 @@ function LevelScreen({
     <div className="screen play k-phonics">
       <header className="topbar">
         <button className="round" onClick={onExit} aria-label="離開">
-          🏠
+          <Emoji e="🏠" />
         </button>
         <div className="dots">
           {questions.map((_, i) => (
@@ -697,7 +704,7 @@ function LevelScreen({
           ))}
         </div>
         <span className="play-kind emoji" aria-hidden="true">
-          🔤
+          <Emoji e="🔤" />
         </span>
       </header>
       {q.kind === 'bubbles' ? (
@@ -747,16 +754,16 @@ function Result({
             ))}
           </div>
           <div className="result-coins" aria-label={`得到 ${coins} 個金幣`}>
-            +{coins} 🪙
+            +{coins} <Emoji e="🪙" />
           </div>
-          {rest && <div className="rest">🌙</div>}
+          {rest && <div className="rest"><Emoji e="🌙" /></div>}
           <div className="result-actions">
             <button className="round large" onClick={rest ? onHome : onBack} aria-label={rest ? '回首頁' : '回選單'}>
-              🏠
+              <Emoji e="🏠" />
             </button>
             {!rest && onReplay && (
               <button className="round large" onClick={onReplay} aria-label="再玩一次">
-                🔁
+                <Emoji e="🔁" />
               </button>
             )}
             {!rest && onNext && (

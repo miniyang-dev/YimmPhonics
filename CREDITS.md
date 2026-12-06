@@ -63,3 +63,8 @@
 每張的作者、授權與來源頁列在 `src/data/photo-credits.json`，遊戲裡在「家長設定 → 照片來源」可以看到。挑選流程：`scripts/fetch-photos.mjs` 查詢後逐筆篩選（只留具體、看得到、適合小朋友的東西），下載後再人工逐張看過。沒有從 Google 圖片等一般搜尋結果取圖，因為那些多半有著作權。
 
 其餘圖片與頭像用系統 emoji。
+
+## 表情符號圖
+
+畫面上的動物、裝飾和圖示使用 [Fluent Emoji](https://github.com/microsoft/fluentui-emoji)（Microsoft Corporation，MIT License），
+由 `scripts/build-emoji.mjs` 從 `@iconify-json/fluent-emoji` 取出用到的圖，放在 `public/emoji/`。

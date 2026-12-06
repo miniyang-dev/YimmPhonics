@@ -1,4 +1,5 @@
 import Zhuyin from '../Zhuyin';
+import Emoji from '../Emoji';
 import { useEffect, useState } from 'react';
 import { getProfile, type VocabMode } from '../lib/storage';
 import { SET_SIZE, loadThemes, loadVocab, setCount, themeKey, type Theme, type VocabWord } from '../lib/vocab';
@@ -32,7 +33,7 @@ export default function VocabSets({
     void Promise.all([loadVocab(), loadThemes()]).then(([all, themes]) => setData({ all, themes }));
   }, []);
 
-  if (!data) return <div className="screen center">⏳</div>;
+  if (!data) return <div className="screen center"><Emoji e="⏳" /></div>;
   const { all, themes } = data;
 
   const showThemes = tab === 'themes' && themes.length > 0;
@@ -52,10 +53,10 @@ export default function VocabSets({
     <div className={'screen menu k-' + mode}>
       <header className="topbar">
         <button className="round" onClick={onBack} aria-label="回首頁">
-          🏠
+          <Emoji e="🏠" />
         </button>
         <div className="page-title">
-          <span className="emoji">{mode === 'listen' ? '👂' : '📖'}</span>
+          <span className="emoji"><Emoji e={mode === 'listen' ? '👂' : '📖'} /></span>
           {mode === 'listen' ? (
             <Zhuyin text="聽音選字" zhuyin="ㄊㄧㄥ ㄧㄣ ㄒㄩㄢˇ ㄗˋ" />
           ) : (
@@ -97,7 +98,7 @@ export default function VocabSets({
             >
               {theme ? (
                 <>
-                  <span className="theme-icon emoji">{theme.emoji}</span>
+                  <span className="theme-icon emoji"><Emoji e={theme.emoji} /></span>
                   <Zhuyin text={theme.zh} zhuyin={theme.zhuyin} />
                 </>
               ) : (

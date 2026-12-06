@@ -1,4 +1,5 @@
 import type { CSSProperties } from 'react';
+import Emoji from './Emoji';
 import { shopItem } from './lib/shop';
 import { getProfile } from './lib/storage';
 
@@ -73,16 +74,16 @@ export default function Character({ avatar, size }: { avatar: string; size: numb
   return (
     <span className={'char' + (wearing.bg ? ' ' + wearing.bg : '')} style={{ fontSize: size }}>
       <span className="char-ground" />
-      {pal && <span className="char-pal">{pal.emoji}</span>}
+      {pal && <Emoji className="char-pal" e={pal.emoji} />}
       <span className="char-figure">
-        <span className="char-body">{avatar}</span>
+        <Emoji className="char-body" e={avatar} />
         {hat && (
           <span className="char-hat" style={hatStyle}>
-            {hat.emoji}
+            <Emoji e={hat.emoji} />
           </span>
         )}
       </span>
-      {item && <span className="char-item">{item.emoji}</span>}
+      {item && <Emoji className="char-item" e={item.emoji} />}
     </span>
   );
 }

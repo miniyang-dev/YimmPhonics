@@ -1,4 +1,5 @@
 import { useEffect, useRef, useState } from 'react';
+import Emoji from '../Emoji';
 import { letterClip, praiseClip, promptClip, showOf, wordClip, type Word } from '../data';
 import { chime, playSeq } from '../lib/audio';
 import { photoOf } from '../lib/photos';
@@ -121,10 +122,10 @@ export default function Blocks({ word, tray, hint, intro, onAttempt, onDone }: P
         {photoOf(word.word) ? (
           <img className="picture-photo" src={photoOf(word.word)} alt="" draggable={false} />
         ) : (
-          <span className="emoji">{word.image}</span>
+          <span className="emoji"><Emoji e={word.image} /></span>
         )}
         <Zhuyin text={word.zh} zhuyin={word.zhuyin} />
-        <span className="picture-speaker">🔊</span>
+        <span className="picture-speaker"><Emoji e="🔊" /></span>
       </button>
 
       <div className={'slots n' + tiles.length + (solved ? ' solved' : '')}>

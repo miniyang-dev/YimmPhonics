@@ -1,4 +1,5 @@
 import { useState } from 'react';
+import Emoji from '../Emoji';
 import Character from '../Character';
 import Zhuyin from '../Zhuyin';
 import { chime } from '../lib/audio';
@@ -34,10 +35,10 @@ export default function Shop({ avatar, onBack }: { avatar: string; onBack: () =>
     <div className="screen menu shop">
       <header className="topbar">
         <button className="round" onClick={onBack} aria-label="回首頁">
-          🏠
+          <Emoji e="🏠" />
         </button>
         <div className="page-title">
-          <span className="emoji">🛍️</span>
+          <span className="emoji"><Emoji e="🛍️" /></span>
           <Zhuyin text="商店" zhuyin="ㄕㄤ ㄉㄧㄢˋ" />
         </div>
       </header>
@@ -46,7 +47,7 @@ export default function Shop({ avatar, onBack }: { avatar: string; onBack: () =>
         <aside className="shop-me">
           <Character avatar={avatar} size="var(--shop-char)" />
           <div className="coins" aria-label={`金幣 ${coins}`}>
-            🪙 {coins}
+            <Emoji e="🪙" /> {coins}
           </div>
         </aside>
 
@@ -60,7 +61,7 @@ export default function Shop({ avatar, onBack }: { avatar: string; onBack: () =>
                 className={'shop-tab' + (slot === s.slot ? ' on' : '')}
                 onClick={() => setSlot(s.slot)}
               >
-                <span className="emoji">{s.icon}</span>
+                <span className="emoji"><Emoji e={s.icon} /></span>
                 <Zhuyin text={s.zh} zhuyin={s.zhuyin} />
               </button>
             ))}
@@ -77,9 +78,21 @@ export default function Shop({ avatar, onBack }: { avatar: string; onBack: () =>
                   onClick={() => tap(item)}
                   aria-label={`${item.emoji} ${has ? (on ? '穿著，點一下脫掉' : '已經有了，點一下穿上') : `${item.price} 金幣`}`}
                 >
-                  <span className={'shop-emoji' + (item.slot === 'bg' ? ' char ' + item.id : '')}>{item.emoji}</span>
+                  <span className={'shop-emoji' + (item.slot === 'bg' ? ' char ' + item.id : '')}>
+                    <Emoji e={item.emoji} />
+                  </span>
                   <span className={'shop-price' + (!has && coins < item.price ? ' poor' : '')}>
-                    {has ? (on ? '✓' : '👕') : `🪙 ${item.price}`}
+                    {has ? (
+                      on ? (
+                        '✓'
+                      ) : (
+                        <Emoji e="👕" />
+                      )
+                    ) : (
+                      <>
+                        <Emoji e="🪙" /> {item.price}
+                      </>
+                    )}
                   </span>
                 </button>
               );

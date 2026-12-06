@@ -62,6 +62,18 @@ button {
 .emoji {
   line-height: 1;
 }
+/* 表情符號的圖（Emoji.tsx）。大小和位置照 Windows 字型裡的樣子：圖比字級大一點（1.373em），
+   但只佔 1em 高，這樣原本用字型排好的版面不用動，換到別的平台也長得一樣。 */
+.emo {
+  display: inline-block;
+  width: 1.373em;
+  height: 1.373em;
+  margin: -0.1865em 0;
+  vertical-align: -0.24em;
+  flex: none;
+  user-select: none;
+  -webkit-user-drag: none;
+}
 
 /* ---------- 上方列 ---------- */
 .topbar {
@@ -2341,6 +2353,15 @@ button {
   line-height: 1.2em;
   text-align: center;
   filter: drop-shadow(0 0.025em 0.02em rgba(35, 57, 91, 0.18));
+}
+img.char-body {
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  width: 1.373em;
+  height: 1.373em;
+  margin: 0;
+  transform: translate(-50%, -49%);
 }
 .char-hat {
   position: absolute;

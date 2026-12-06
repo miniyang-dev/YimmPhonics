@@ -1,4 +1,5 @@
 import { useEffect, useMemo, useRef, useState } from 'react';
+import Emoji from '../Emoji';
 import { praiseClip } from '../data';
 import Zhuyin from '../Zhuyin';
 import { chime, playSeq, type Clip } from '../lib/audio';
@@ -49,7 +50,7 @@ export default function VocabRun({ learn, items, onExit, onWrong, onRight, onFin
     <div className={'screen play k-' + kind}>
       <header className="topbar">
         <button className="round" onClick={onExit} aria-label="離開">
-          🏠
+          <Emoji e="🏠" />
         </button>
         <div className="dots">
           {Array.from({ length: count }, (_, i) => (
@@ -57,7 +58,7 @@ export default function VocabRun({ learn, items, onExit, onWrong, onRight, onFin
           ))}
         </div>
         <span className="play-kind emoji" aria-hidden="true">
-          {kind === 'listen' ? '👂' : '📖'}
+          <Emoji e={kind === 'listen' ? '👂' : '📖'} />
         </span>
       </header>
       {learning && learn ? (
@@ -95,12 +96,12 @@ function LearnCard({
         {word.plain ? null : photoOf(word.word) ? (
           <img className="vocab-photo" src={photoOf(word.word)} alt="" draggable={false} />
         ) : (
-          word.emoji && <span className="vocab-emoji emoji">{word.emoji}</span>
+          word.emoji && <span className="vocab-emoji emoji"><Emoji e={word.emoji} /></span>
         )}
         <span className="vocab-word letter">{word.word}</span>
         {word.ipa && <span className="vocab-ipa">/{word.ipa}/</span>}
         <Zhuyin text={word.zh} zhuyin={word.zhuyin} />
-        <span className="picture-speaker">🔊</span>
+        <span className="picture-speaker"><Emoji e="🔊" /></span>
       </button>
       <div className="result-actions">
         <button className="round large" onClick={onPrev} disabled={first} aria-label="上一個">
@@ -171,12 +172,12 @@ function Question({
     <div className="game">
       {mode === 'listen' ? (
         <button className="speaker" onClick={replay} aria-label="再聽一次">
-          🔊
+          <Emoji e="🔊" />
         </button>
       ) : (
         <button className="vocab-card small" onClick={replay} aria-label={`${target.word}，再聽一次`}>
           <span className="vocab-word letter">{target.word}</span>
-          <span className="picture-speaker">🔊</span>
+          <span className="picture-speaker"><Emoji e="🔊" /></span>
         </button>
       )}
       <div className="choices">

@@ -1,4 +1,5 @@
 import { useEffect, useRef, useState } from 'react';
+import Emoji from '../Emoji';
 import { letterClip, praiseClip, promptClip, showOf } from '../data';
 import { chime, playSeq } from '../lib/audio';
 
@@ -57,7 +58,7 @@ export default function Bubbles({ target, options, intro, onAttempt, onDone }: P
   return (
     <div className="game">
       <button className="speaker" onClick={replay} aria-label="再聽一次">
-        🔊
+        <Emoji e="🔊" />
       </button>
       <div className="bubbles">
         {options.map((letter, i) => (

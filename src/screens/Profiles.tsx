@@ -1,4 +1,5 @@
 import { useEffect, useRef, useState } from 'react';
+import Emoji from '../Emoji';
 import Character from '../Character';
 import { letters, levels, promptClip, showOf } from '../data';
 import { playSeq, setVolume } from '../lib/audio';
@@ -45,7 +46,7 @@ export default function Profiles({ onPick }: { onPick: (avatar: string) => void 
               }}
               aria-label={`選 ${a}`}
             >
-              <span className="emoji">{a}</span>
+              <span className="emoji"><Emoji e={a} /></span>
             </button>
           ))}
         </div>
@@ -62,7 +63,7 @@ export default function Profiles({ onPick }: { onPick: (avatar: string) => void 
         {kids.map((a) => (
           <button key={a} className="avatar kid" onClick={() => onPick(a)} aria-label={`頭像 ${a}`}>
             <Character avatar={a} size="var(--kid-char)" />
-            <span className="avatar-stars">⭐ {totalStars(a)}</span>
+            <span className="avatar-stars"><Emoji e="⭐" /> {totalStars(a)}</span>
           </button>
         ))}
       </div>
@@ -105,7 +106,7 @@ export function HoldButton({ onHold, inline }: { onHold: () => void; inline?: bo
       onContextMenu={(e) => e.preventDefault()}
       aria-label="家長設定（長按）"
     >
-      ⚙️
+      <Emoji e="⚙️" />
     </button>
   );
 }
@@ -144,7 +145,7 @@ export function ParentSettings({
         <section>
           <h3>音量</h3>
           <div className="volume-row">
-            <span>🔈</span>
+            <span><Emoji e="🔈" /></span>
             <input
               type="range"
               min={0}
@@ -156,7 +157,7 @@ export function ParentSettings({
               onKeyUp={() => void playSeq([promptClip('great')])}
               aria-label="音量"
             />
-            <span>🔊</span>
+            <span><Emoji e="🔊" /></span>
             <span className="volume-value">{Math.round(volume * 100)}</span>
           </div>
           <p className="hint">放開滑桿會試播一次。這是遊戲內的音量，裝置本身的音量另外調。</p>
@@ -261,12 +262,12 @@ function KidCard({ avatar, onRemove }: { avatar: string; onRemove: () => void })
   return (
     <div className="kid-card">
       <div className="kid-head">
-        <span className="emoji">{avatar}</span>
+        <span className="emoji"><Emoji e={avatar} /></span>
         <span className="kid-stars">
-          ⭐ {totalStars(avatar)}　🪙 {p.coins ?? 0}
+          <Emoji e="⭐" /> {totalStars(avatar)}　<Emoji e="🪙" /> {p.coins ?? 0}
         </span>
         <button className="kid-remove" onClick={onRemove} aria-label={`刪除 ${avatar}`}>
-          ✕
+          <Emoji e="✕" />
         </button>
       </div>
       <dl className="kid-stats">
@@ -398,7 +399,7 @@ function SpecialWords() {
         </ul>
       )}
       <p className="hint">
-        有字的時候，首頁會出現「🌟 安親班練習」，只用這幾個字出題：先看單字卡，再做聽音選字和看字選中文。一輪最多考{' '}
+        有字的時候，首頁會出現「<Emoji e="🌟" /> 安親班練習」，只用這幾個字出題：先看單字卡，再做聽音選字和看字選中文。一輪最多考{' '}
         {SPECIAL_ROUND} 個字（超過就每次隨機挑），清單最多 {SPECIAL_MAX} 個字。清空就會收起入口。
       </p>
       {noZh.length > 0 && (

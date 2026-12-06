@@ -5027,7 +5027,7 @@
 "themes": [
 {"id":"numbers","emoji":"🔢","zh":"數字","zhuyin":"ㄕㄨˋ ㄗˋ","words":["one","two","three","four","five","six","seven","eight","nine","ten"]},
 {"id":"colors","emoji":"🎨","zh":"顏色","zhuyin":"ㄧㄢˊ ㄙㄜˋ","words":["red","blue","green","yellow","black","white","pink","purple","brown","gray"]},
-{"id":"family","emoji":"👪","zh":"家人","zhuyin":"ㄐㄧㄚ ㄖㄣˊ","words":["father","mother","brother","sister","grandfather","grandmother","baby","son","boy","girl"]},
+{"id":"family","emoji":"👵","zh":"家人","zhuyin":"ㄐㄧㄚ ㄖㄣˊ","words":["father","mother","brother","sister","grandfather","grandmother","baby","son","boy","girl"]},
 {"id":"body","emoji":"👀","zh":"身體","zhuyin":"ㄕㄣ ㄊㄧˇ","words":["head","hair","face","eye","ear","nose","mouth","hand","leg","foot"]},
 {"id":"farm","emoji":"🐷","zh":"農場","zhuyin":"ㄋㄨㄥˊ ㄔㄤˇ","words":["cat","dog","bird","fish","pig","cow","duck","hen","horse","sheep"]},
 {"id":"zoo","emoji":"🦁","zh":"動物園","zhuyin":"ㄉㄨㄥˋ ㄨˋ ㄩㄢˊ","words":["tiger","lion","monkey","elephant","zebra","snake","frog","turtle","bear","rabbit"]},
