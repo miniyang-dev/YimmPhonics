@@ -329,7 +329,7 @@ function PhotoCredits() {
   return (
     <section>
       <h3>照片來源（{photoCount} 張）</h3>
-      <p className="hint">單字照片來自 Wikimedia Commons，各依原作者的授權使用（公眾領域或創用 CC），經縮小。</p>
+      <p className="hint">單字照片來自 Wikimedia Commons 與 Openverse 收錄的 Flickr 等圖庫，各依原作者的授權使用（公眾領域或創用 CC），經縮小。</p>
       {credits ? (
         <ul className="credit-list">
           {Object.entries(credits).map(([word, c]) => (

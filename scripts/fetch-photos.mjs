@@ -69,6 +69,108 @@ if (mode === 'meta') {
   writeFileSync(arg, JSON.stringify(out));
   const usable = out.filter((o) => o.file && !o.disambiguation);
   console.log(`\n有條目主圖的：${usable.length} 個字（消歧義頁 ${out.filter((o) => o.disambiguation).length}，沒有條目 ${out.filter((o) => o.missing).length}）`);
+} else if (mode === 'meta-zh') {
+  // 還沒有照片的字，改用「中文意思」去查中文維基百科的條目主圖。
+  // 英文查不到的常是一字多義（bat、straw），用中文意思查就不會歧義。
+  const vocab = JSON.parse(readFileSync(join(root, 'src', 'data', 'vocab.json'), 'utf8')).words;
+  const have = new Set(JSON.parse(readFileSync(join(root, 'src', 'data', 'photo-list.json'), 'utf8')));
+  const todo = vocab.filter((w) => !have.has(w[0]));
+  const out = [];
+  for (let i = 0; i < todo.length; i += 50) {
+    const batch = todo.slice(i, i + 50);
+    const data = await api('zh.wikipedia.org', {
+      action: 'query',
+      redirects: '1',
+      converttitles: '1',
+      prop: 'pageimages|pageprops|description',
+      piprop: 'thumbnail|name',
+      pithumbsize: String(WIDTH),
+      pilicense: 'free',
+      pilimit: '50',
+      ppprop: 'disambiguation',
+      titles: [...new Set(batch.map((w) => w[2]))].join('|'),
+    });
+    const q = data.query ?? {};
+    const hop = new Map();
+    for (const n of [...(q.normalized ?? []), ...(q.converted ?? []), ...(q.redirects ?? [])]) hop.set(n.from, n.to);
+    const pages = new Map((q.pages ?? []).map((p) => [p.title, p]));
+    for (const [word, , zh] of batch) {
+      let title = zh;
+      for (let k = 0; k < 5 && hop.has(title); k++) title = hop.get(title);
+      const p = pages.get(title);
+      if (!p || p.missing || !p.pageimage || (p.pageprops && 'disambiguation' in p.pageprops)) continue;
+      out.push({ word, zh, title, description: p.description ?? '', file: p.pageimage });
+    }
+    process.stdout.write(`\r${Math.min(i + 50, todo.length)} / ${todo.length}`);
+    await sleep(1500);
+  }
+  writeFileSync(arg, JSON.stringify(out));
+  console.log(`\n中文條目有主圖的：${out.length} 個字`);
+} else if (mode === 'ov-search') {
+  // Openverse（創用 CC 圖庫搜尋，來源多半是 Flickr）：每個字抓前幾張候選縮圖給人挑。
+  //   node scripts/fetch-photos.mjs ov-search <清單.txt：英文<TAB>搜尋詞> <候選資料夾>
+  // 候選資料夾裡會有 <英文>_<n>.jpg 和 candidates.json。匿名額度一天 1000 次查詢。
+  const PER = 5;
+  const dir = process.argv[4];
+  mkdirSync(dir, { recursive: true });
+  const metaFile = join(dir, 'candidates.json');
+  const meta = existsSync(metaFile) ? JSON.parse(readFileSync(metaFile, 'utf8')) : {};
+  const rows = readFileSync(arg, 'utf8')
+    .split('\n')
+    .map((l) => l.replace(/\r$/, '').split('\t'))
+    .filter((r) => r.length >= 2 && r[0] && r[1] && !meta[r[0]]);
+  let n = 0;
+  for (const [word, phrase] of rows) {
+    const url =
+      'https://api.openverse.org/v1/images/?' +
+      new URLSearchParams({ q: phrase, license: 'cc0,pdm,by,by-sa', category: 'photograph', mature: 'false', page_size: String(PER) });
+    const res = await fetch(url, { headers: { 'User-Agent': UA } });
+    if (res.status === 429) {
+      console.log('\n額度用完了，先停在這裡（已查的有存檔，明天可以接著跑）');
+      break;
+    }
+    if (!res.ok) continue;
+    const list = [];
+    for (const r of (await res.json()).results ?? []) {
+      try {
+        const img = await fetch(r.thumbnail, { headers: { 'User-Agent': UA } });
+        if (!img.ok) continue;
+        writeFileSync(join(dir, `${word}_${list.length}.jpg`), Buffer.from(await img.arrayBuffer()));
+        list.push({
+          author: (r.creator || '不詳').slice(0, 80),
+          license: `CC ${r.license.toUpperCase()} ${r.license_version ?? ''}`.trim().replace(/^CC (CC0|PDM)/, '$1'),
+          page: r.foreign_landing_url,
+          title: r.title,
+        });
+      } catch {
+        // 這張抓不到就跳過
+      }
+    }
+    meta[word] = list;
+    writeFileSync(metaFile, JSON.stringify(meta));
+    process.stdout.write(`\r${++n} / ${rows.length}`);
+    await sleep(1200);
+  }
+  console.log(`\n共 ${Object.keys(meta).length} 個字有候選資料`);
+} else if (mode === 'ov-pick') {
+  // 把挑好的候選收進遊戲：node scripts/fetch-photos.mjs ov-pick <挑選.txt：英文<TAB>第幾張(0 起算)> <候選資料夾>
+  const dir = process.argv[4];
+  const meta = JSON.parse(readFileSync(join(dir, 'candidates.json'), 'utf8'));
+  const outDir = join(root, 'public', 'images', 'words');
+  const creditsFile = join(root, 'src', 'data', 'photo-credits.json');
+  const credits = JSON.parse(readFileSync(creditsFile, 'utf8'));
+  let n = 0;
+  for (const line of readFileSync(arg, 'utf8').split('\n')) {
+    const [word, idx] = line.replace(/\r$/, '').split('\t');
+    const c = meta[word]?.[Number(idx)];
+    if (!c || credits[word]) continue;
+    writeFileSync(join(outDir, `${word}.jpg`), readFileSync(join(dir, `${word}_${idx}.jpg`)));
+    credits[word] = { file: c.title, author: c.author, license: c.license, page: c.page };
+    n++;
+  }
+  writeFileSync(creditsFile, JSON.stringify(credits, null, 0).replace(/},"/g, '},\n"'));
+  writeFileSync(join(root, 'src', 'data', 'photo-list.json'), JSON.stringify(Object.keys(credits).sort()));
+  console.log(`收進 ${n} 張，目前共有 ${Object.keys(credits).length} 張`);
 } else if (mode === 'download') {
   const dir = join(root, 'public', 'images', 'words');
   mkdirSync(dir, { recursive: true });
