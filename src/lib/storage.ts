@@ -21,12 +21,17 @@ export type Profile = {
   misses?: Record<string, number>;
   /** 每日小任務：哪一天、那天完成幾輪、寶箱開了沒 */
   daily?: { date: string; rounds: number; claimed?: boolean };
+  /** 最近每天完成幾輪（日期 → 輪數），只留最近 60 天，給家長看 */
+  days?: Record<string, number>;
 };
 
 /** 每天完成幾輪就可以開寶箱 */
 export const QUEST_ROUNDS = 2;
 export type ChestReward = { coins: number } | { item: string };
-type Store = { profiles: Record<string, Profile>; volume?: number };
+type Store = { profiles: Record<string, Profile>; volume?: number; restAfter?: number };
+
+/** 預設玩幾輪就請他休息 */
+export const DEFAULT_REST_AFTER = 3;
 
 const KEY = 'yimm-phonics-v1';
 export const AVATARS = ['🐰', '🐻', '🐱', '🐶', '🐼', '🦊', '🐯', '🐸', '🐵', '🐧', '🦁', '🐨', '🐷', '🐮', '🐹', '🦄', '🐙', '🐢', '🦖', '🐳'];
@@ -75,6 +80,15 @@ export function renameProfile(from: string, to: string) {
 
 export function getVolume(): number {
   return load().volume ?? 1;
+}
+/** 一次玩幾輪就請他休息；0 表示不提醒 */
+export function getRestAfter(): number {
+  return load().restAfter ?? DEFAULT_REST_AFTER;
+}
+export function saveRestAfter(n: number) {
+  const s = load();
+  s.restAfter = n;
+  save(s);
 }
 export function saveVolume(v: number) {
   const s = load();
@@ -180,6 +194,10 @@ export function addRound(avatar: string) {
     const t = today();
     if (p.daily?.date !== t) p.daily = { date: t, rounds: 0 };
     p.daily.rounds++;
+    const days = (p.days ??= {});
+    days[t] = (days[t] ?? 0) + 1;
+    const keep = Object.keys(days).sort().slice(-60);
+    p.days = Object.fromEntries(keep.map((d) => [d, days[d]]));
   });
 }
 /**

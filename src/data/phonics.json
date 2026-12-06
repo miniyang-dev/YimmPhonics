@@ -176,7 +176,19 @@
     { "word": "ear", "sounds": ["ear"], "zh": "耳朵", "zhuyin": "ㄦˇ ˙ㄉㄨㄛ", "image": "👂", "unit": 11 },
     { "word": "beard", "sounds": ["b", "ear", "d"], "zh": "鬍子", "zhuyin": "ㄏㄨˊ ˙ㄗ", "image": "🧔", "unit": 11 },
     { "word": "hear", "sounds": ["h", "ear"], "zh": "聽", "zhuyin": "ㄊㄧㄥ", "image": "🦻", "unit": 11 },
-    { "word": "year", "sounds": ["y", "ear"], "zh": "年", "zhuyin": "ㄋㄧㄢˊ", "image": "📅", "unit": 11 }
+    { "word": "year", "sounds": ["y", "ear"], "zh": "年", "zhuyin": "ㄋㄧㄢˊ", "image": "📅", "unit": 11 },
+    { "word": "cake", "sounds": ["c", "a_e", "k"], "spell": ["c", "a", "k", "e"], "says": ["c", "a_e", "k", ""], "zh": "蛋糕", "zhuyin": "ㄉㄢˋ ㄍㄠ", "image": "🎂", "unit": 11 },
+    { "word": "game", "sounds": ["g", "a_e", "m"], "spell": ["g", "a", "m", "e"], "says": ["g", "a_e", "m", ""], "zh": "遊戲", "zhuyin": "ㄧㄡˊ ㄒㄧˋ", "image": "🎮", "unit": 11 },
+    { "word": "snake", "sounds": ["s", "n", "a_e", "k"], "spell": ["s", "n", "a", "k", "e"], "says": ["s", "n", "a_e", "k", ""], "zh": "蛇", "zhuyin": "ㄕㄜˊ", "image": "🐍", "unit": 11 },
+    { "word": "bike", "sounds": ["b", "i_e", "k"], "spell": ["b", "i", "k", "e"], "says": ["b", "i_e", "k", ""], "zh": "腳踏車", "zhuyin": "ㄐㄧㄠˇ ㄊㄚˋ ㄔㄜ", "image": "🚲", "unit": 11 },
+    { "word": "kite", "sounds": ["k", "i_e", "t"], "spell": ["k", "i", "t", "e"], "says": ["k", "i_e", "t", ""], "zh": "風箏", "zhuyin": "ㄈㄥ ㄓㄥ", "image": "🪁", "unit": 11 },
+    { "word": "five", "sounds": ["f", "i_e", "v"], "spell": ["f", "i", "v", "e"], "says": ["f", "i_e", "v", ""], "zh": "五", "zhuyin": "ㄨˇ", "image": "5️⃣", "unit": 11 },
+    { "word": "nine", "sounds": ["n", "i_e", "n"], "spell": ["n", "i", "n", "e"], "says": ["n", "i_e", "n", ""], "zh": "九", "zhuyin": "ㄐㄧㄡˇ", "image": "9️⃣", "unit": 11 },
+    { "word": "nose", "sounds": ["n", "o_e", "s"], "spell": ["n", "o", "s", "e"], "says": ["n", "o_e", "s", ""], "zh": "鼻子", "zhuyin": "ㄅㄧˊ ˙ㄗ", "image": "👃", "unit": 11 },
+    { "word": "bone", "sounds": ["b", "o_e", "n"], "spell": ["b", "o", "n", "e"], "says": ["b", "o_e", "n", ""], "zh": "骨頭", "zhuyin": "ㄍㄨˇ ˙ㄊㄡ", "image": "🦴", "unit": 11 },
+    { "word": "home", "sounds": ["h", "o_e", "m"], "spell": ["h", "o", "m", "e"], "says": ["h", "o_e", "m", ""], "zh": "家", "zhuyin": "ㄐㄧㄚ", "image": "🏠", "unit": 11 },
+    { "word": "cube", "sounds": ["c", "u_e", "b"], "spell": ["c", "u", "b", "e"], "says": ["c", "u_e", "b", ""], "zh": "方塊", "zhuyin": "ㄈㄤ ㄎㄨㄞˋ", "image": "🧊", "unit": 11 },
+    { "word": "cute", "sounds": ["c", "u_e", "t"], "spell": ["c", "u", "t", "e"], "says": ["c", "u_e", "t", ""], "zh": "可愛", "zhuyin": "ㄎㄜˇ ㄞˋ", "image": "🥰", "unit": 11 }
   ],
   "prompts": {
     "bubbles": { "audio": "bubbles.wav", "text": "聽聽看，是哪一個？" },

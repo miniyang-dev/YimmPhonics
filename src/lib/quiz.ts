@@ -5,6 +5,9 @@ export type Question =
   | { kind: 'bubbles'; target: string; options: string[] }
   | { kind: 'blocks'; word: Word; tray: string[]; hint: boolean[] };
 
+/** 這個字要排的積木 */
+export const tilesOf = (w: Word): string[] => w.spell ?? w.sounds;
+
 export const QUESTIONS_PER_LEVEL = 8;
 
 function shuffle<T>(arr: T[]): T[] {
@@ -74,12 +77,15 @@ export function buildLevel(level: Level, stats: Record<string, SoundStat>): Ques
   const rank = (w: Word) => Number(w.sounds.includes(level.hero)) * 2 + Number(w.unit === level.unit);
   const pool = shuffle(words.filter((w) => w.unit <= Math.max(level.unit, 1))).sort((a, b) => rank(b) - rank(a));
   const blocks: Question[] = shuffle(pool.slice(0, half)).map((word) => {
-    const extra = level.hint ? [] : distractors(word.sounds, 1);
+    const tiles = tilesOf(word);
+    // 多的那一塊不用 a_e 這種寫法（積木是一個字母一塊，放進來只會混淆），也不能跟要念的音同音
+    const extra = level.hint ? [] : distractors([...tiles, ...word.sounds], 3).filter((l) => !l.includes('_')).slice(0, 1);
     return {
       kind: 'blocks',
       word,
-      tray: shuffle([...word.sounds, ...extra]),
-      hint: word.sounds.map((s) => level.hint || !level.known.includes(s)),
+      tray: shuffle([...tiles, ...extra]),
+      // 不發音的那一塊（字尾的 e）一律提示：這是要他看出規則，不是要他猜
+      hint: tiles.map((s, i) => level.hint || !level.known.includes(s) || word.says?.[i] === ''),
     };
   });
 

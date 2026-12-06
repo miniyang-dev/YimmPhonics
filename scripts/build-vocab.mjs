@@ -36,6 +36,24 @@ const KIDS = readFileSync(join(here, 'vocab-kids.txt'), 'utf8')
   .map((pair) => pair.split('='));
 const kidWords = new Set(KIDS.map(([w]) => w));
 
+/** 讀「英文=內容」格式的清單（vocab-fixes.txt、vocab-emoji.txt） */
+function readPairs(name) {
+  return Object.fromEntries(
+    readFileSync(join(here, name), 'utf8')
+      .split('\n')
+      .filter((l) => !l.trim().startsWith('#'))
+      .join(' ')
+      .split(/\s+/)
+      .filter(Boolean)
+      .map((pair) => pair.split('=')),
+  );
+}
+// 人工校對過的中文（蓋掉下面的 OVERRIDES 與字典解釋）
+const FIXES = readPairs('vocab-fixes.txt');
+// 單字卡上的圖
+const EMOJI = readPairs('vocab-emoji.txt');
+const withEmoji = (row) => (EMOJI[row[0]] ? [...row, EMOJI[row[0]]] : row);
+
 // 不適合國小學童的字（性、暴力、毒品、粗話、菸酒賭等）
 const BLOCK = new Set(
   `sex sexual sexually sexy sexuality rape rapist porn pornography nude naked erotic prostitute prostitution
@@ -260,21 +278,21 @@ for (const [word, zh] of KIDS) {
     continue;
   }
   seen.add(key);
-  words.push([word, phoneticOf.get(word) ?? '', zh, zy]);
+  words.push(withEmoji([word, phoneticOf.get(word) ?? '', zh, zy]));
 }
 const kidCount = words.length;
 for (const c of candidates) {
   if (words.length >= TARGET) break;
   const key = c.word.toLowerCase();
   if (seen.has(key)) continue;
-  const zh = OVERRIDES[c.word] ?? (pickGloss(c.translation) ? toTw(pickGloss(c.translation)) : null);
+  const zh = FIXES[c.word] ?? OVERRIDES[c.word] ?? (pickGloss(c.translation) ? toTw(pickGloss(c.translation)) : null);
   const zy = zh ? zhuyinOf(zh) : null;
   if (!zh || !zy) {
     skipped.push(c.word);
     continue;
   }
   seen.add(key);
-  words.push([c.word, c.phonetic, zh, zy]);
+  words.push(withEmoji([c.word, c.phonetic, zh, zy]));
 }
 
 console.log(`基礎字 ${kidCount} 個 + 詞頻候選 ${candidates.length} 字 → 收錄 ${words.length} 字，略過 ${skipped.length} 字（取不到中文或注音）`);

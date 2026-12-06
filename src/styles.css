@@ -1233,3 +1233,124 @@ button {
 .quest-hint .zhuyin {
   font-size: inherit;
 }
+
+/* ---------- 單字卡的圖、不發音的 e ---------- */
+.vocab-emoji {
+  font-size: min(22vw, 96px);
+}
+.slot.silent {
+  border-style: dotted;
+  opacity: 0.8;
+}
+.slot.silent.filled {
+  background: #f1f4f8;
+  border-color: #b9c4d2;
+}
+.slot.silent .letter {
+  opacity: 0.55;
+}
+
+/* ---------- 家長頁：休息設定、每週練習、每個音的答對率 ---------- */
+.rest-row {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+.rest-opt {
+  min-width: 64px;
+  height: 48px;
+  padding: 0 14px;
+  border-radius: 14px;
+  background: #eef6fc;
+  font-size: 16px;
+  font-weight: 700;
+  color: inherit;
+}
+.rest-opt.on {
+  background: var(--leaf);
+  color: #fff;
+}
+.week {
+  display: flex;
+  align-items: flex-end;
+  gap: 8px;
+  margin-top: 12px;
+  min-height: 78px;
+}
+.week-day {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: flex-end;
+  gap: 2px;
+  width: 26px;
+  font-size: 12px;
+}
+.week-num {
+  min-height: 15px;
+  font-weight: 700;
+}
+.week-bar {
+  width: 16px;
+  border-radius: 5px;
+  background: #cfd9e4;
+}
+.week-bar[data-on='true'] {
+  background: var(--leaf);
+}
+.week-label {
+  opacity: 0.65;
+}
+.week-sum {
+  margin-left: auto;
+  align-self: center;
+  font-size: 14px;
+  font-weight: 600;
+}
+.kid-more {
+  margin-top: 10px;
+  min-height: 44px;
+  padding: 0 14px;
+  border-radius: 12px;
+  background: #fff;
+  font-size: 15px;
+  font-weight: 600;
+  color: inherit;
+}
+.sound-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(64px, 1fr));
+  gap: 6px;
+  margin-top: 8px;
+}
+.sound-cell {
+  background: #fff;
+  border-radius: 10px;
+  padding: 6px 4px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  font-size: 14px;
+  font-weight: 700;
+  border-left: 5px solid #cfd9e4;
+}
+.sound-cell.low {
+  border-left-color: #ff7a7a;
+}
+.sound-cell.high {
+  border-left-color: var(--leaf);
+}
+.sound-cell .en {
+  font-size: 18px;
+}
+.sound-cell small {
+  font-weight: 400;
+  opacity: 0.6;
+}
+.slot.silent.filled {
+  border: 5px solid #9fb0c3;
+  opacity: 1;
+}
+.slot.silent.filled .letter {
+  opacity: 0.6;
+}

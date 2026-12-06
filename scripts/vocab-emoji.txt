@@ -1,0 +1,37 @@
+# 單字卡上的圖（emoji）。格式：英文=emoji，用空白或換行隔開。沒列的字就沒有圖。
+one=1️⃣ two=2️⃣ three=3️⃣ four=4️⃣ five=5️⃣ six=6️⃣ seven=7️⃣ eight=8️⃣ nine=9️⃣ ten=🔟
+red=🔴 blue=🔵 green=🟢 yellow=🟡 black=⚫ white=⚪ pink=🌸 purple=🟣 brown=🟤 gray=🩶
+mother=👩 father=👨 mom=👩 dad=👨 brother=👦 sister=👧 grandma=👵 grandpa=👴 baby=👶 family=👨‍👩‍👧‍👦
+uncle=🧔 aunt=👩‍🦱 son=👦 daughter=👧 boy=👦 girl=👧 man=👨 woman=👩 friend=🧑‍🤝‍🧑
+cat=🐱 dog=🐶 bird=🐦 fish=🐟 pig=🐷 cow=🐮 duck=🦆 hen=🐔 chicken=🐓 horse=🐴 sheep=🐑 goat=🐐
+rabbit=🐰 mouse=🐭 tiger=🐯 lion=🦁 bear=🐻 monkey=🐵 elephant=🐘 fox=🦊 wolf=🐺 frog=🐸
+snake=🐍 bee=🐝 ant=🐜 bug=🐛 butterfly=🦋 turtle=🐢 zebra=🦓 panda=🐼 deer=🦌 whale=🐳
+shark=🦈 animal=🐾 zoo=🦒 pet=🐕
+head=🗣️ hair=💇 face=🙂 eye=👁️ ear=👂 nose=👃 mouth=👄 tooth=🦷 hand=✋ arm=💪 leg=🦵 foot=🦶
+finger=☝️ body=🧍 knee=🦵 heart=❤️
+apple=🍎 banana=🍌 orange=🍊 grape=🍇 lemon=🍋 pear=🍐 peach=🍑 strawberry=🍓 watermelon=🍉
+fruit=🍎 rice=🍚 bread=🍞 cake=🎂 egg=🥚 milk=🥛 water=💧 juice=🧃 tea=🍵 soup=🍲 meat=🥩
+noodle=🍜 candy=🍬 cookie=🍪 ice=🧊 cream=🍦 cheese=🧀 pizza=🍕 hamburger=🍔 sandwich=🥪
+chocolate=🍫 sugar=🍬 salt=🧂 vegetable=🥦 tomato=🍅 potato=🥔 carrot=🥕 corn=🌽 food=🍽️
+breakfast=🍳 lunch=🍱 dinner=🍽️
+school=🏫 teacher=🧑‍🏫 student=🧑‍🎓 class=🏫 book=📖 pen=🖊️ pencil=✏️ eraser=🧽 ruler=📏 bag=🎒
+desk=🪑 chair=🪑 paper=📄 box=📦 map=🗺️ picture=🖼️ homework=📝 test=📝
+classroom=🏫 computer=💻
+house=🏠 home=🏡 room=🚪 door=🚪 window=🪟 bed=🛏️ lamp=💡 clock=🕒 watch=⌚ phone=📱 key=🔑
+cup=🥤 bowl=🥣 plate=🍽️ spoon=🥄 fork=🍴 knife=🔪 bottle=🍼 umbrella=☂️ toy=🧸 ball=⚽
+doll=🪆 kite=🪁 pin=📌 pan=🍳 tap=🚰
+bike=🚲 car=🚗 bus=🚌 train=🚆 boat=⛵ ship=🚢 plane=✈️ taxi=🚕 truck=🚚
+hat=🎩 cap=🧢 shirt=👔 coat=🧥 dress=👗 skirt=👗 pants=👖 shoe=👟 sock=🧦 glove=🧤
+sun=☀️ moon=🌙 star=⭐ sky=🌤️ cloud=☁️ rain=🌧️ snow=❄️ wind=🌬️ tree=🌳 flower=🌼 grass=🌱 leaf=🍃
+river=🏞️ sea=🌊 lake=🏞️ mountain=⛰️ hill=⛰️ rock=🪨 fire=🔥 park=🛝 farm=🚜 beach=🏖️
+day=🌞 night=🌃 week=📅 month=📅 year=📅 today=📅 morning=🌅 evening=🌆
+spring=🌷 summer=🏖️ autumn=🍂 winter=⛄ birthday=🎂 time=⏰ hour=⏰ minute=⏱️
+big=🐘 small=🐜 hot=🥵 cold=🥶 happy=😀 sad=😢 angry=😡 tired=😫 hungry=🤤 sick=🤒 funny=🤣
+sweet=🍭 wet=💦 fast=🐇 slow=🐢 strong=💪 cute=🥰 beautiful=🌹
+eat=🍽️ drink=🥤 sleep=😴 run=🏃 jump=🤸 walk=🚶 swim=🏊 fly=🕊️ sing=🎤 dance=💃 draw=🎨
+read=📖 write=✍️ play=🎮 cook=🧑‍🍳 wash=🧼 sit=🪑 stand=🧍 look=👀 listen=👂 see=👀
+love=❤️ give=🎁 help=🤝 buy=🛒 ride=🚴 cry=😭 laugh=😆 smile=😊 hug=🤗 kick=🦵 throw=🤾 clap=👏
+hello=👋 hi=👋 bye=👋 goodbye=👋 please=🙏 thank=🙏 yes=✅ no=❌
+money=💰 world=🌍 music=🎵 game=🎮 hospital=🏥 doctor=🧑‍⚕️ police=👮 letter=✉️ garden=🌻 television=📺
+radio=📻 kitchen=🍳 hotel=🏨 church=⛪ bank=🏦 city=🏙️ road=🛣️ wall=🧱 stone=🪨 glass=🥛 light=💡
+oil=🛢️ card=🃏 shop=🏪 machine=⚙️ sport=⚽ plant=🪴 film=🎬 news=📰 king=🤴 queen=👸 gift=🎁

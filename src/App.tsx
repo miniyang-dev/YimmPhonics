@@ -16,6 +16,7 @@ import {
   clearVocabWrong,
   getDaily,
   getProfile,
+  getRestAfter,
   getVolume,
   listProfiles,
   recordSound,
@@ -35,11 +36,11 @@ import VocabSets from './screens/VocabSets';
 
 setVolume(getVolume());
 
-/** 一次玩幾輪就請他休息（不做成停不下來的設計） */
-const ROUNDS_PER_SITTING = 3;
 /** 複習一輪最多幾個字 */
 const REVIEW_SIZE = 10;
 /** 寶箱可能送的裝飾：便宜的那些 */
+/** 聽音選字找相似字的範圍：學到這一組為止的字，再多看後面一些；至少 600 個才找得到夠像的 */
+const listenPool = (all: VocabWord[], set: number) => all.slice(0, Math.max(600, (set + 1) * SET_SIZE + 300));
 const CHEST_GIFTS = SHOP.filter((i) => i.price <= 50).map((i) => i.id);
 
 type Screen =
@@ -83,7 +84,12 @@ export default function App() {
       for (const word of shuffle(Object.keys(wrong))) {
         const i = index.get(word);
         if (i === undefined) continue;
-        items.push({ target: all[i], mode: wrong[word], pool: wordsOfSet(all, Math.floor(i / SET_SIZE)) });
+        const set = Math.floor(i / SET_SIZE);
+        items.push({
+          target: all[i],
+          mode: wrong[word],
+          pool: wrong[word] === 'listen' ? listenPool(all, set) : wordsOfSet(all, set),
+        });
         if (items.length >= REVIEW_SIZE) break;
       }
       if (items.length === 0) return;
@@ -169,7 +175,8 @@ export default function App() {
         <VocabRun
           key={screen.run}
           learn={mode === 'cards' ? words : undefined}
-          items={words.map((target) => ({ target, mode, pool: words }))}
+          // 聽音選字的選項從「學到這裡為止的字」裡找長得像的；單字題的選項用同一組的字
+          items={words.map((target) => ({ target, mode, pool: mode === 'listen' ? listenPool(vocab, set) : words }))}
           onExit={() => go({ name: 'vocabSets', mode })}
           onWrong={(item) => recordVocabWrong(avatar, item.target.word, item.mode)}
           onRight={(item, firstTry) => firstTry && clearVocabWrong(avatar, item.target.word)}
@@ -218,7 +225,8 @@ export default function App() {
         <Result
           stars={screen.stars}
           coins={screen.coins}
-          rest={played.current >= ROUNDS_PER_SITTING}
+          // 一次玩幾輪就請他休息（家長可以調；0 是不提醒）
+          rest={getRestAfter() > 0 && played.current >= getRestAfter()}
           onHome={hub}
           onBack={() => go(screen.back)}
           onReplay={screen.replay}

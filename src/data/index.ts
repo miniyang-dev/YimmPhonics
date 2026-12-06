@@ -18,8 +18,14 @@ export type Letter = {
 };
 export type Word = {
   word: string;
-  /** 拼這個字要用的積木（音的代號），一塊一個音 */
+  /** 這個字有哪些音（音的代號）。通常一個音就是一塊積木。 */
   sounds: string[];
+  /**
+   * 積木和音對不上的字（cake 這種字尾有不發音的 e）才需要：
+   * spell 是一塊一塊的積木，says 是每一塊放進去時念的音（空字串＝不出聲）。
+   */
+  spell?: string[];
+  says?: string[];
   zh: string;
   /** 中文的注音，一個字一組、用空白隔開（聲調放最後，輕聲的 ˙ 放最前） */
   zhuyin: string;

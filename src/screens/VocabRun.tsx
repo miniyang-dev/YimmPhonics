@@ -3,7 +3,7 @@ import { praiseClip } from '../data';
 import Zhuyin from '../Zhuyin';
 import { chime, playSeq, type Clip } from '../lib/audio';
 import type { VocabMode } from '../lib/storage';
-import { optionsFor, shuffle, type VocabWord } from '../lib/vocab';
+import { optionsFor, shuffle, similarOptions, type VocabWord } from '../lib/vocab';
 
 const say = (w: VocabWord): Clip => ({ text: w.word, lang: 'en-US', rate: 0.8 });
 
@@ -86,6 +86,7 @@ function LearnCard({
   return (
     <div className="game">
       <button className="vocab-card" onClick={() => void playSeq([say(word)])} aria-label={`${word.word}，再聽一次`}>
+        {word.emoji && <span className="vocab-emoji emoji">{word.emoji}</span>}
         <span className="vocab-word letter">{word.word}</span>
         {word.ipa && <span className="vocab-ipa">/{word.ipa}/</span>}
         <Zhuyin text={word.zh} zhuyin={word.zhuyin} />
@@ -113,7 +114,10 @@ function Question({
   onDone: (firstTry: boolean) => void;
 }) {
   const { target, mode, pool } = item;
-  const options = useMemo(() => optionsFor(target, pool), [target, pool]);
+  const options = useMemo(
+    () => (mode === 'listen' ? similarOptions(target, pool) : optionsFor(target, pool)),
+    [mode, target, pool],
+  );
   const [shaking, setShaking] = useState<number | null>(null);
   const [solved, setSolved] = useState(false);
   const firstTry = useRef(true);

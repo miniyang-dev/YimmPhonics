@@ -1,14 +1,16 @@
 import { useRef, useState } from 'react';
-import { levels, promptClip } from '../data';
+import { letters, levels, promptClip, showOf } from '../data';
 import { playSeq, setVolume } from '../lib/audio';
 import {
   AVATARS,
   QUEST_ROUNDS,
   addProfile,
   getProfile,
+  getRestAfter,
   getVolume,
   listProfiles,
   removeProfile,
+  saveRestAfter,
   saveVolume,
   today,
   totalStars,
@@ -112,6 +114,7 @@ function ParentSettings({
   onClose: () => void;
 }) {
   const [volume, setVol] = useState(getVolume);
+  const [restAfter, setRest] = useState(getRestAfter);
   const unused = AVATARS.filter((a) => !kids.includes(a));
 
   const changeVolume = (v: number) => {
@@ -151,6 +154,29 @@ function ParentSettings({
             <span className="volume-value">{Math.round(volume * 100)}</span>
           </div>
           <p className="hint">放開滑桿會試播一次。這是遊戲內的音量，裝置本身的音量另外調。</p>
+        </section>
+
+        <section>
+          <h3>一次玩幾輪就休息</h3>
+          <div className="rest-row" role="radiogroup" aria-label="一次玩幾輪就休息">
+            {[2, 3, 4, 5, 6, 0].map((n) => (
+              <button
+                key={n}
+                role="radio"
+                aria-checked={restAfter === n}
+                className={'rest-opt' + (restAfter === n ? ' on' : '')}
+                onClick={() => {
+                  setRest(n);
+                  saveRestAfter(n);
+                }}
+              >
+                {n === 0 ? '不提醒' : `${n} 輪`}
+              </button>
+            ))}
+          </div>
+          <p className="hint">
+            一輪是一關發音或一組單字（大約 3–5 分鐘）。玩到這個次數會出現休息畫面，回到選人畫面重新選一次就能再玩。
+          </p>
         </section>
 
         <section>
@@ -210,6 +236,18 @@ function KidCard({ avatar, onRemove }: { avatar: string; onRemove: () => void })
     .filter(([, st]) => st.seen >= 4 && st.correct / st.seen < 0.7)
     .sort((x, y) => x[1].correct / x[1].seen - y[1].correct / y[1].seen)
     .slice(0, 5);
+  const [open, setOpen] = useState(false);
+  // 最近 7 天每天練了幾輪（最右邊是今天）
+  const week = Array.from({ length: 7 }, (_, i) => {
+    const dt = new Date();
+    dt.setDate(dt.getDate() - (6 - i));
+    const key = `${dt.getFullYear()}-${String(dt.getMonth() + 1).padStart(2, '0')}-${String(dt.getDate()).padStart(2, '0')}`;
+    return { key, label: '日一二三四五六'[dt.getDay()], rounds: p.days?.[key] ?? 0 };
+  });
+  const weekMax = Math.max(1, ...week.map((d) => d.rounds));
+  const activeDays = week.filter((d) => d.rounds > 0).length;
+  // 每個練過的音的答對率，照教的順序排
+  const practiced = letters.filter((l) => (p.sounds[l.letter]?.seen ?? 0) > 0);
   return (
     <div className="kid-card">
       <div className="kid-head">
@@ -246,6 +284,38 @@ function KidCard({ avatar, onRemove }: { avatar: string; onRemove: () => void })
             : '—'}
         </dd>
       </dl>
+      <div className="week" aria-label={`最近 7 天有 ${activeDays} 天練習`}>
+        {week.map((d) => (
+          <div key={d.key} className="week-day">
+            <span className="week-num">{d.rounds || ''}</span>
+            <span className="week-bar" style={{ height: `${(d.rounds / weekMax) * 36 + (d.rounds ? 4 : 2)}px` }} data-on={d.rounds > 0} />
+            <span className="week-label">{d.label}</span>
+          </div>
+        ))}
+        <span className="week-sum">最近 7 天練了 {activeDays} 天</span>
+      </div>
+      {practiced.length > 0 && (
+        <>
+          <button className="kid-more" onClick={() => setOpen(!open)} aria-expanded={open}>
+            {open ? '收起' : `每個音的答對率（${practiced.length} 個）`}
+          </button>
+          {open && (
+            <div className="sound-grid">
+              {practiced.map((l) => {
+                const st = p.sounds[l.letter];
+                const pct = Math.round((st.correct / st.seen) * 100);
+                return (
+                  <div key={l.letter} className={'sound-cell' + (pct < 70 ? ' low' : pct >= 90 ? ' high' : '')}>
+                    <span className="en">{showOf(l.letter)}</span>
+                    <span>{pct}%</span>
+                    <small>{st.seen} 次</small>
+                  </div>
+                );
+              })}
+            </div>
+          )}
+        </>
+      )}
     </div>
   );
 }

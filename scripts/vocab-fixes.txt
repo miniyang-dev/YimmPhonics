@@ -1,0 +1,22 @@
+# 人工校對過的中文（台灣用語、小一看得懂的說法），會蓋掉字典的第一個意思。
+# 格式：英文=中文，用空白或換行隔開。# 開頭的是註解。
+# 目前校對到詞頻前 1000 個字。
+after=之後 down=向下 case=情況 away=離開 since=自從 nothing=沒有東西 second=第二 around=在周圍 low=低的
+carry=攜帶 oh=喔 within=在裡面 sense=感覺 produce=生產 behind=在後面 industry=工業 special=特別的
+practice=練習 effect=效果 upon=在上面 process=過程 general=一般的 pick=挑選 wear=穿 single=單一的
+officer=警官 space=空間 piece=一塊 major=主要的 couple=一對 common=常見的 main=主要的 along=沿著
+share=分享 film=電影 matter=事情 fine=很好的 type=種類 natural=自然的 present=禮物 support=支持
+bit=一點點 forward=向前 save=拯救 evidence=證據 feeling=感覺 drop=掉落 final=最後的 medical=醫療的
+ready=準備好的 achieve=達成 miss=想念 modern=現代的 seat=座位 race=賽跑 task=任務 popular=受歡迎的
+player=選手 total=全部的 improve=改善 protect=保護 movement=動作 surface=表面 radio=收音機
+represent=代表 weight=重量 normal=正常的 performance=表演 amount=數量 fear=害怕 basic=基本的
+particular=特別的 western=西方的 express=表達 immediately=馬上 shoulder=肩膀 huge=巨大的 argue=爭論
+mind=頭腦 cost=花費 raise=舉起 care=照顧 term=學期 human=人類 either=兩者之一 order=順序 cover=蓋住
+director=導演 view=景色 community=社區 step=腳步 energy=能量 hit=打 list=清單 wonder=想知道
+skill=技能 agreement=協議 manage=管理 economic=經濟的 better=更好的 certainly=當然 staff=員工
+dark=黑暗的 thus=因此 section=部分 seek=尋找 stage=舞臺 trouble=麻煩 truth=真相 prevent=防止
+involve=牽涉 many=很多 may=可能 something=某個東西 much=很多 really=真的 under=在下面 before=之前
+both=兩個都 yet=還沒 though=雖然 public=公共的 moment=一下子 sure=確定的 late=晚的 enough=足夠的
+whole=整個 local=當地的 field=田野 available=可以用的 someone=某個人 ground=地面 yeah=對啊
+drive=開車 personal=個人的 college=大學 soon=很快 nature=大自然 technology=科技 event=活動
+serious=嚴重的 several=幾個

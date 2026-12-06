@@ -1,6 +1,7 @@
 import { useEffect, useRef, useState } from 'react';
 import { letterClip, praiseClip, promptClip, showOf, wordClip, type Word } from '../data';
 import { chime, playSeq } from '../lib/audio';
+import { tilesOf } from '../lib/quiz';
 import Zhuyin from '../Zhuyin';
 
 type Props = {
@@ -20,7 +21,10 @@ type Drag = { id: number; startX: number; startY: number; dx: number; dy: number
  * 每放一個念一次那個音，放完整個字連起來念。放錯只晃一下、念出那一格的音。
  */
 export default function Blocks({ word, tray, hint, intro, onAttempt, onDone }: Props) {
-  const [filled, setFilled] = useState<boolean[]>(() => word.sounds.map(() => false));
+  // 通常一塊積木就是一個音；cake 這種字積木是 c-a-k-e，每塊念的音另外指定
+  const tiles = tilesOf(word);
+  const says = word.says ?? word.sounds;
+  const [filled, setFilled] = useState<boolean[]>(() => tiles.map(() => false));
   const [used, setUsed] = useState<boolean[]>(() => tray.map(() => false));
   const [drag, setDragState] = useState<Drag | null>(null);
   // 放開時要讀到最新的拖曳狀態（不能靠上一次 render 的閉包），所以另外放一份在 ref
@@ -48,18 +52,19 @@ export default function Blocks({ word, tray, hint, intro, onAttempt, onDone }: P
 
   const tryPlace = (tileId: number, slot: number) => {
     if (solved || filled[slot] || used[tileId]) return;
-    const expected = word.sounds[slot];
+    const expected = tiles[slot];
+    const sound = says[slot];
     if (tray[tileId] !== expected) {
       // 每一格只記第一次的對錯，避免亂試把答對率洗掉
-      if (!missed.current.has(slot)) onAttempt(expected, false);
+      if (!missed.current.has(slot) && sound) onAttempt(sound, false);
       missed.current.add(slot);
       firstTry.current = false;
       setShaking(tileId);
       timers.current.push(window.setTimeout(() => setShaking(null), 500));
-      void playSeq([letterClip(expected)]);
+      if (sound) void playSeq([letterClip(sound)]);
       return;
     }
-    if (!missed.current.has(slot)) onAttempt(expected, true);
+    if (!missed.current.has(slot) && sound) onAttempt(sound, true);
     const nextFilled = filled.map((f, i) => f || i === slot);
     setFilled(nextFilled);
     setUsed(used.map((u, i) => u || i === tileId));
@@ -73,8 +78,8 @@ export default function Blocks({ word, tray, hint, intro, onAttempt, onDone }: P
         if (!alive.current) return;
         timers.current.push(window.setTimeout(() => onDone(firstTry.current), 300));
       })();
-    } else {
-      void playSeq([letterClip(expected)]);
+    } else if (sound) {
+      void playSeq([letterClip(sound)]);
     }
   };
 
@@ -117,9 +122,9 @@ export default function Blocks({ word, tray, hint, intro, onAttempt, onDone }: P
         <span className="picture-speaker">🔊</span>
       </button>
 
-      <div className={'slots n' + word.sounds.length + (solved ? ' solved' : '')}>
-        {word.sounds.map((s, i) => (
-          <div key={i} className={'slot' + (filled[i] ? ' filled' : '')} data-slot={i}>
+      <div className={'slots n' + tiles.length + (solved ? ' solved' : '')}>
+        {tiles.map((s, i) => (
+          <div key={i} className={'slot' + (filled[i] ? ' filled' : '') + (says[i] === '' ? ' silent' : '')} data-slot={i}>
             <span className={'letter len' + showOf(s).length + (filled[i] ? '' : ' ghost')}>
               {filled[i] || hint[i] ? showOf(s) : ''}
             </span>
