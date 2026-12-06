@@ -186,8 +186,7 @@ function ParentSettings({
         </section>
 
         <p className="hint">
-          字母音錄音（皆為 CC BY-NC，經裁剪）：子音 — margo_heston「English Phonemes」(Freesound)；短母音 a、i —
-          Philip Neal Whitman, The Ohio State University Intercultural English Language Programs。
+          字母音錄音：margo_heston「English Phonemes」(Freesound)，CC BY-NC 4.0，經裁剪。
         </p>
 
         <button className="sheet-done" onClick={onClose}>
