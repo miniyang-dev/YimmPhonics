@@ -631,33 +631,7 @@ button {
 }
 
 /* ---------- 角色（頭像＋帽子＋手上拿的＋背景） ---------- */
-.char {
-  position: relative;
-  display: inline-flex;
-  align-items: center;
-  justify-content: center;
-  width: 1.7em;
-  height: 1.7em;
-  border-radius: 50%;
-  background: #fff;
-  line-height: 1;
-}
-.char-body {
-  margin-top: 0.16em;
-}
-.char-hat {
-  position: absolute;
-  top: -0.26em;
-  left: 50%;
-  transform: translateX(-50%) rotate(-8deg);
-  font-size: 0.62em;
-}
-.char-item {
-  position: absolute;
-  right: -0.2em;
-  bottom: -0.04em;
-  font-size: 0.56em;
-}
+
 .char.bg-sun {
   background: radial-gradient(circle at 50% 40%, #fff7c2, #ffd23f);
 }
@@ -1335,12 +1309,7 @@ button {
 }
 
 /* ---------- 商店：夥伴與更多背景 ---------- */
-.char-pal {
-  position: absolute;
-  left: -0.2em;
-  bottom: -0.04em;
-  font-size: 0.5em;
-}
+
 .char.bg-forest {
   background: linear-gradient(#bfe8c8, #2e9e5b);
 }
@@ -2326,5 +2295,93 @@ button {
     width: 84px;
     height: 84px;
     font-size: 40px;
+  }
+}
+
+/* ---------- 角色 ----------
+   一個圓形的背景，動物站在裡面；頭飾貼著這隻動物的頭頂（位置在 Character.tsx 的 HEAD、FIT），
+   手上的東西在右下、夥伴在左下。大小全部用 em，跟著外面給的字級縮放。 */
+.char {
+  position: relative;
+  display: inline-block;
+  width: 1.7em;
+  height: 1.7em;
+  border-radius: 50%;
+  background: #fff;
+  line-height: 1;
+  box-shadow:
+    inset 0 0 0 0.045em rgba(255, 255, 255, 0.85),
+    inset 0 -0.09em 0.1em rgba(35, 57, 91, 0.1),
+    0 0.035em 0 rgba(35, 57, 91, 0.16);
+}
+/* 腳下的影子，讓角色站在地上而不是飄著 */
+.char-ground {
+  position: absolute;
+  left: 50%;
+  bottom: 0.2em;
+  width: 0.86em;
+  height: 0.15em;
+  margin-left: -0.43em;
+  border-radius: 50%;
+  background: rgba(35, 57, 91, 0.16);
+}
+.char-figure {
+  position: absolute;
+  left: 50%;
+  top: 0.34em;
+  width: 1.2em;
+  height: 1.2em;
+  margin-left: -0.6em;
+  animation: char-bob 3.6s ease-in-out infinite;
+}
+.char-body {
+  display: block;
+  width: 100%;
+  height: 100%;
+  line-height: 1.2em;
+  text-align: center;
+  filter: drop-shadow(0 0.025em 0.02em rgba(35, 57, 91, 0.18));
+}
+.char-hat {
+  position: absolute;
+  left: var(--hat-x);
+  top: var(--hat-y);
+  font-size: var(--hat-size);
+  line-height: 1;
+  /* 底邊對在頭頂，再往頭裡壓一點才像戴著 */
+  transform: translate(-50%, calc(-100% + var(--hat-sink))) rotate(var(--hat-rot));
+  transform-origin: 50% 85%;
+  filter: drop-shadow(0 0.04em 0.03em rgba(35, 57, 91, 0.28));
+  pointer-events: none;
+}
+.char-item,
+.char-pal {
+  position: absolute;
+  line-height: 1;
+  filter: drop-shadow(0 0.04em 0.03em rgba(35, 57, 91, 0.25));
+}
+.char-item {
+  right: -0.14em;
+  bottom: 0.1em;
+  font-size: 0.52em;
+  transform: rotate(8deg);
+}
+.char-pal {
+  left: -0.12em;
+  bottom: 0.08em;
+  font-size: 0.44em;
+}
+@keyframes char-bob {
+  0%,
+  100% {
+    transform: translateY(0);
+  }
+  50% {
+    transform: translateY(-0.03em);
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .char-figure {
+    animation: none;
   }
 }
