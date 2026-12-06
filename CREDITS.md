@@ -48,15 +48,16 @@
 - 最前面約 340 個字是 `scripts/vocab-kids.txt` 手寫的兒童常用字與中文。
 - 處理：`scripts/build-vocab.mjs`（opencc-js 簡轉繁、pinyin-pro 轉注音，都只在產生資料時使用）。
 - 5000 個字的中文都逐字校對過（`scripts/vocab-fixes.txt`，約 1800 筆修正；人名、縮寫等另外列在 `scripts/vocab-block.txt` 排除）。多義字只留一個小朋友最常遇到的意思。
-- 單字卡上的圖：有照片的字（532 個）用照片，其餘用系統 emoji（`scripts/vocab-emoji.txt`），都沒有的就只有文字。
+- 單字卡上的圖：有照片的字（636 個）用照片，其餘用系統 emoji（`scripts/vocab-emoji.txt`），都沒有的就只有文字。
 - 單字發音目前用裝置內建的語音合成。
 
 ## 圖片
 
-單字照片共 532 張（`public/images/words/`），都是可自由使用授權的照片（公眾領域、CC0、CC BY、CC BY-SA；只有 GFDL 授權的沒有收），來源有三個：
+單字照片共 636 張（`public/images/words/`），都是可自由使用授權的照片（公眾領域、CC0、CC BY、CC BY-SA；只有 GFDL 授權的沒有收），來源有四個：
 
 - 英文維基百科對應條目的主圖（圖檔在 Wikimedia Commons，縮成寬 480px）。
 - 中文維基百科：用單字的中文意思查條目主圖，補上英文一字多義查不到的字（一樣是 Wikimedia Commons 的圖）。
+- 直接搜尋 Wikimedia Commons（優先取社群評為「優質圖片」的）：先列出還沒照片的具體名詞，每個字抓 5 張候選人工挑一張。
 - Openverse（<https://openverse.org>，創用 CC 圖庫搜尋，來源多半是 Flickr）：前兩個來源沒有合適照片的具體名詞，每個字抓 5 張候選人工挑一張。
 
 每張的作者、授權與來源頁列在 `src/data/photo-credits.json`，遊戲裡在「家長設定 → 照片來源」可以看到。挑選流程：`scripts/fetch-photos.mjs` 查詢後逐筆篩選（只留具體、看得到、適合小朋友的東西），下載後再人工逐張看過。沒有從 Google 圖片等一般搜尋結果取圖，因為那些多半有著作權。

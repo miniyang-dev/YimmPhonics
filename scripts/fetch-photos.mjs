@@ -152,6 +152,68 @@ if (mode === 'meta') {
     await sleep(1200);
   }
   console.log(`\n共 ${Object.keys(meta).length} 個字有候選資料`);
+} else if (mode === 'cm-search') {
+  // 直接搜尋 Wikimedia Commons，優先找社群評為「優質圖片」的（構圖清楚、解析度夠）。
+  //   node scripts/fetch-photos.mjs cm-search <清單.txt：英文<TAB>搜尋詞> <候選資料夾>
+  // 輸出和 ov-search 同格式，一樣用 ov-pick 收進遊戲。
+  const PER = 5;
+  const dir = process.argv[4];
+  mkdirSync(dir, { recursive: true });
+  const metaFile = join(dir, 'candidates.json');
+  const meta = existsSync(metaFile) ? JSON.parse(readFileSync(metaFile, 'utf8')) : {};
+  const rows = readFileSync(arg, 'utf8')
+    .split('\n')
+    .map((l) => l.replace(/\r$/, '').split('\t'))
+    .filter((r) => r.length >= 2 && r[0] && r[1] && !meta[r[0]]);
+  const strip = (html) => (html ?? '').replace(/<[^>]+>/g, '').replace(/\s+/g, ' ').trim().slice(0, 80);
+  const search = async (q) => {
+    const data = await api('commons.wikimedia.org', {
+      action: 'query',
+      generator: 'search',
+      gsrnamespace: '6',
+      gsrlimit: String(PER),
+      gsrsearch: q,
+      prop: 'imageinfo',
+      iiprop: 'url|extmetadata|mime',
+      iiurlwidth: String(WIDTH),
+      iiextmetadatafilter: 'LicenseShortName|Artist',
+    });
+    return (data.query?.pages ?? []).sort((a, b) => a.index - b.index);
+  };
+  let n = 0;
+  for (const [word, phrase] of rows) {
+    // P6731=Q63348069：Commons 的「優質圖片」標記
+    // 優質圖片取前 3 張，再用一般搜尋補到 5 張（優質圖片常是風景建築，一般搜尋比較貼題）
+    let pages = (await search(`${phrase} filetype:bitmap haswbstatement:P6731=Q63348069`)).slice(0, 3);
+    await sleep(600);
+    const more = await search(`${phrase} filetype:bitmap`);
+    pages = [...pages, ...more.filter((m) => !pages.some((p) => p.title === m.title))].slice(0, PER);
+    const list = [];
+    for (const p of pages) {
+      const info = p.imageinfo?.[0];
+      const license = strip(info?.extmetadata?.LicenseShortName?.value);
+      if (!info?.thumburl || !/^image\/(jpeg|png|webp)$/.test(info.mime ?? '') || !license || /^GFDL/.test(license)) continue;
+      try {
+        const img = await fetch(info.thumburl, { headers: { 'User-Agent': UA } });
+        if (!img.ok) continue;
+        writeFileSync(join(dir, `${word}_${list.length}.jpg`), Buffer.from(await img.arrayBuffer()));
+        list.push({
+          author: strip(info.extmetadata?.Artist?.value) || '不詳',
+          license,
+          page: info.descriptionurl,
+          title: p.title.replace(/^File:/, ''),
+        });
+      } catch {
+        // 這張抓不到就跳過
+      }
+      await sleep(150);
+    }
+    meta[word] = list;
+    writeFileSync(metaFile, JSON.stringify(meta));
+    process.stdout.write(`\r${++n} / ${rows.length}`);
+    await sleep(1000);
+  }
+  console.log(`\n共 ${Object.keys(meta).length} 個字有候選資料`);
 } else if (mode === 'ov-pick') {
   // 把挑好的候選收進遊戲：node scripts/fetch-photos.mjs ov-pick <挑選.txt：英文<TAB>第幾張(0 起算)> <候選資料夾>
   const dir = process.argv[4];
