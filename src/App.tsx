@@ -269,7 +269,7 @@ function Hub({
       </header>
       <div className="hub">
         <button className="hub-char" onClick={() => setPicking(true)} aria-label="換動物或換人">
-          <Character avatar={avatar} size="min(30vw, 130px)" />
+          <Character avatar={avatar} size="min(24vw, 11vh, 120px)" />
         </button>
         <button
           className={'quest' + (questDone && !daily.claimed ? ' ready' : '') + (daily.claimed ? ' claimed' : '')}
@@ -283,11 +283,13 @@ function Hub({
                 : `今天的任務：完成 ${QUEST_ROUNDS} 輪練習，已完成 ${daily.rounds} 輪`
           }
         >
-          <span className="quest-chest">{daily.claimed ? '✅' : '🎁'}</span>
-          {!daily.claimed &&
-            Array.from({ length: QUEST_ROUNDS }, (_, i) => (
+          <Zhuyin text="今日任務" zhuyin="ㄐㄧㄣ ㄖˋ ㄖㄣˋ ㄨˋ" />
+          <span className="quest-dots">
+            {Array.from({ length: QUEST_ROUNDS }, (_, i) => (
               <span key={i} className={'quest-dot' + (i < daily.rounds ? ' on' : '')} />
             ))}
+          </span>
+          <span className="quest-chest">{daily.claimed ? '✅' : '🎁'}</span>
         </button>
         <div className="hub-modes">
           {MODES.map((m) => (
@@ -296,13 +298,16 @@ function Hub({
               <Zhuyin text={m.zh} zhuyin={m.zhuyin} />
             </button>
           ))}
-          {wrongCount > 0 && (
-            <button className="hub-mode review" onClick={onReview} aria-label={`複習錯過的字，還有 ${wrongCount} 個`}>
-              <span className="emoji">📕</span>
-              <Zhuyin text="複習" zhuyin="ㄈㄨˋ ㄒㄧˊ" />
-              <span className="review-count">{wrongCount}</span>
-            </button>
-          )}
+          <button
+            className={'hub-mode review' + (wrongCount === 0 ? ' empty' : '')}
+            disabled={wrongCount === 0}
+            onClick={onReview}
+            aria-label={wrongCount > 0 ? `錯字本：複習錯過的字，還有 ${wrongCount} 個` : '錯字本：現在沒有錯過的字'}
+          >
+            <span className="emoji">📕</span>
+            <Zhuyin text="錯字本" zhuyin="ㄘㄨㄛˋ ㄗˋ ㄅㄣˇ" />
+            <span className="review-count">{wrongCount > 0 ? wrongCount : '✓'}</span>
+          </button>
         </div>
       </div>
       {reward && (

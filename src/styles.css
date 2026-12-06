@@ -941,25 +941,33 @@ button {
 .quest {
   display: flex;
   align-items: center;
-  gap: 10px;
-  padding: 8px 18px;
+  gap: 14px;
+  padding: 10px 22px;
   border-radius: 999px;
-  background: rgba(255, 255, 255, 0.6);
-  font-size: 34px;
-  min-height: 60px;
-}
-.quest.ready {
   background: var(--card);
   box-shadow: var(--shadow);
+  font-size: 40px;
+  min-height: 76px;
+  color: inherit;
+}
+.quest .zhuyin {
+  font-size: min(6vw, 28px);
+}
+.quest-dots {
+  display: flex;
+  gap: 8px;
+}
+.quest.ready {
+  outline: 5px solid var(--sun);
   animation: quest-bounce 0.9s infinite;
 }
 .quest.claimed {
-  opacity: 0.55;
-  font-size: 26px;
+  opacity: 0.7;
+  box-shadow: none;
 }
 .quest-dot {
-  width: 20px;
-  height: 20px;
+  width: 24px;
+  height: 24px;
   border-radius: 50%;
   background: rgba(0, 0, 0, 0.12);
 }
@@ -981,6 +989,13 @@ button {
   flex-direction: row;
   gap: 16px;
   font-size: min(11vw, 46px);
+}
+.hub-mode.review.empty {
+  opacity: 0.6;
+  box-shadow: none;
+}
+.hub-mode.review.empty .review-count {
+  background: var(--leaf);
 }
 .review-count {
   min-width: 1.7em;
@@ -1046,4 +1061,37 @@ button {
 }
 .kid-stats .en {
   font-family: 'Segoe UI', Arial, sans-serif;
+}
+
+/* 首頁在小螢幕上：東西多，縮一點並允許捲動 */
+.hub {
+  gap: 12px;
+  overflow-y: auto;
+  padding-bottom: 12px;
+}
+.hub-char {
+  padding: 8px 20px;
+}
+.hub-mode {
+  min-height: min(150px, 17vh);
+}
+.hub-mode.review {
+  min-height: min(84px, 11vh);
+}
+.quest {
+  max-width: 100%;
+  font-size: min(9vw, 40px);
+  gap: min(3vw, 14px);
+  padding: 8px min(4.5vw, 22px);
+  min-height: 64px;
+}
+.quest .zhuyin {
+  font-size: min(5.4vw, 28px);
+}
+.quest-dot {
+  width: min(5.5vw, 24px);
+  height: min(5.5vw, 24px);
+}
+.set-word {
+  line-height: 1.35;
 }
