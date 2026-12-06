@@ -1,0 +1,429 @@
+:root {
+  --sky: #bfe8ff;
+  --sky-deep: #8fd3ff;
+  --ink: #23395b;
+  --card: #ffffff;
+  --sun: #ffc93c;
+  --leaf: #5fcf80;
+  --coral: #ff8a65;
+  --shadow: 0 6px 0 rgba(35, 57, 91, 0.18);
+  /* 字母用單層 a 的字型（跟課本的印刷體一致）；裝置沒有時退回圓體 */
+  --letter-font: 'Andika', 'Comic Sans MS', 'Chalkboard SE', 'Comic Neue', ui-rounded, 'Arial Rounded MT Bold', sans-serif;
+}
+
+* {
+  box-sizing: border-box;
+  -webkit-tap-highlight-color: transparent;
+}
+
+html,
+body,
+#root {
+  height: 100%;
+  margin: 0;
+}
+
+body {
+  background: linear-gradient(var(--sky), #e9f8ff);
+  color: var(--ink);
+  font-family: ui-rounded, 'Noto Sans TC', 'Microsoft JhengHei', system-ui, sans-serif;
+  overflow: hidden;
+  overscroll-behavior: none;
+  user-select: none;
+  -webkit-user-select: none;
+  touch-action: manipulation;
+}
+
+button {
+  font: inherit;
+  color: inherit;
+  border: 0;
+  cursor: pointer;
+  padding: 0;
+}
+
+.screen {
+  height: 100%;
+  display: flex;
+  flex-direction: column;
+  padding: max(12px, env(safe-area-inset-top)) 16px max(16px, env(safe-area-inset-bottom));
+}
+.screen.center {
+  align-items: center;
+  justify-content: center;
+  gap: 32px;
+}
+
+.letter {
+  font-family: var(--letter-font);
+  font-weight: 700;
+  line-height: 1;
+}
+.emoji {
+  line-height: 1;
+}
+
+/* ---------- 上方列 ---------- */
+.topbar {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  min-height: 72px;
+}
+.round {
+  width: 68px;
+  height: 68px;
+  border-radius: 50%;
+  background: var(--card);
+  box-shadow: var(--shadow);
+  font-size: 34px;
+  flex: none;
+}
+.round:active {
+  transform: translateY(4px);
+  box-shadow: 0 2px 0 rgba(35, 57, 91, 0.18);
+}
+.round.large {
+  width: 96px;
+  height: 96px;
+  font-size: 46px;
+}
+.round.primary {
+  background: var(--leaf);
+  color: #fff;
+}
+.total-stars {
+  margin-left: auto;
+  background: var(--card);
+  border-radius: 999px;
+  padding: 10px 20px;
+  font-size: 26px;
+  font-weight: 700;
+  box-shadow: var(--shadow);
+}
+.dots {
+  display: flex;
+  gap: 8px;
+  margin: 0 auto;
+  padding-right: 68px;
+}
+.dot {
+  width: 18px;
+  height: 18px;
+  border-radius: 50%;
+  background: rgba(255, 255, 255, 0.7);
+}
+.dot.done {
+  background: var(--leaf);
+}
+.dot.now {
+  background: var(--sun);
+  transform: scale(1.25);
+}
+
+/* ---------- 選頭像 ---------- */
+.avatars {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 20px;
+}
+.avatar {
+  width: min(26vw, 150px);
+  aspect-ratio: 1;
+  border-radius: 28px;
+  background: var(--card);
+  box-shadow: var(--shadow);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  font-size: min(13vw, 72px);
+}
+.avatar:active {
+  transform: translateY(4px);
+}
+.avatar-stars {
+  font-size: 18px;
+  font-weight: 700;
+}
+
+/* ---------- 首頁關卡 ---------- */
+.levels {
+  flex: 1;
+  display: flex;
+  flex-wrap: wrap;
+  align-content: center;
+  justify-content: center;
+  gap: 24px;
+}
+.level-btn {
+  width: min(38vw, 170px);
+  aspect-ratio: 1;
+  border-radius: 32px;
+  background: var(--card);
+  box-shadow: var(--shadow);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  font-size: min(20vw, 92px);
+}
+.level-btn:active {
+  transform: translateY(4px);
+}
+.level-btn.locked {
+  background: rgba(255, 255, 255, 0.55);
+  box-shadow: none;
+  font-size: min(12vw, 56px);
+  cursor: default;
+}
+.level-stars {
+  font-size: 26px;
+  letter-spacing: 2px;
+}
+.star {
+  color: #d5dde8;
+}
+.star.on {
+  color: var(--sun);
+}
+.star.big {
+  font-size: min(24vw, 130px);
+}
+.star.big.on {
+  animation: star-in 0.5s both cubic-bezier(0.2, 1.6, 0.4, 1);
+}
+.result-stars {
+  display: flex;
+  gap: 8px;
+}
+.result-actions {
+  display: flex;
+  gap: 28px;
+}
+.rest {
+  font-size: 80px;
+}
+
+/* ---------- 遊戲共用 ---------- */
+.game {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: space-evenly;
+  min-height: 0;
+}
+.speaker {
+  width: 128px;
+  height: 128px;
+  border-radius: 50%;
+  background: var(--sun);
+  box-shadow: var(--shadow);
+  font-size: 60px;
+  animation: pulse 2s ease-in-out infinite;
+}
+.speaker:active {
+  transform: translateY(4px);
+}
+
+/* ---------- 聽音戳泡泡 ---------- */
+.bubbles {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: min(6vw, 40px);
+  max-width: 640px;
+}
+.bubble {
+  width: min(36vw, 150px);
+  height: min(36vw, 150px);
+  border-radius: 50%;
+  background: radial-gradient(circle at 30% 28%, #ffffff 0 12%, rgba(255, 255, 255, 0.55) 13% 40%, rgba(143, 211, 255, 0.75) 100%);
+  border: 4px solid rgba(255, 255, 255, 0.9);
+  box-shadow: 0 8px 18px rgba(35, 57, 91, 0.15);
+  font-size: min(20vw, 86px);
+  animation: float 3.2s ease-in-out infinite;
+}
+.bubble.shake {
+  animation: shake 0.45s;
+}
+.bubble.pop {
+  animation: pop 0.6s forwards;
+}
+.bubble.fade {
+  opacity: 0.25;
+  transition: opacity 0.3s;
+}
+
+/* ---------- 拼字積木 ---------- */
+.picture {
+  position: relative;
+  width: min(44vw, 200px);
+  aspect-ratio: 1;
+  border-radius: 36px;
+  background: var(--card);
+  box-shadow: var(--shadow);
+  font-size: min(26vw, 120px);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+.picture-speaker {
+  position: absolute;
+  right: -14px;
+  bottom: -14px;
+  width: 64px;
+  height: 64px;
+  border-radius: 50%;
+  background: var(--sun);
+  font-size: 30px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  box-shadow: 0 4px 0 rgba(35, 57, 91, 0.18);
+}
+.slots,
+.tray {
+  display: flex;
+  gap: 14px;
+  justify-content: center;
+}
+.slot,
+.tile {
+  width: min(22vw, 104px);
+  height: min(22vw, 104px);
+  border-radius: 22px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: min(15vw, 72px);
+}
+.slot {
+  border: 5px dashed rgba(35, 57, 91, 0.3);
+  background: rgba(255, 255, 255, 0.5);
+}
+.slot.filled {
+  border: 5px solid var(--leaf);
+  background: #eafff0;
+  animation: drop-in 0.3s;
+}
+.slots.solved .slot {
+  animation: hop 0.5s;
+}
+.slots.solved .slot:nth-child(2) {
+  animation-delay: 0.1s;
+}
+.slots.solved .slot:nth-child(3) {
+  animation-delay: 0.2s;
+}
+.letter.ghost {
+  opacity: 0.22;
+}
+.tile {
+  background: var(--coral);
+  color: #fff;
+  box-shadow: var(--shadow);
+  touch-action: none;
+  transition: transform 0.2s;
+}
+.tile.dragging {
+  transition: none;
+  z-index: 10;
+  position: relative;
+  box-shadow: 0 16px 24px rgba(35, 57, 91, 0.3);
+}
+.tile.used {
+  visibility: hidden;
+}
+.tile.shake {
+  animation: shake 0.45s;
+}
+
+/* ---------- 動畫 ---------- */
+@keyframes float {
+  0%,
+  100% {
+    transform: translateY(-8px);
+  }
+  50% {
+    transform: translateY(8px);
+  }
+}
+@keyframes shake {
+  0%,
+  100% {
+    transform: translateX(0);
+  }
+  20%,
+  60% {
+    transform: translateX(-10px);
+  }
+  40%,
+  80% {
+    transform: translateX(10px);
+  }
+}
+@keyframes pop {
+  40% {
+    transform: scale(1.3);
+    opacity: 1;
+  }
+  100% {
+    transform: scale(1.7);
+    opacity: 0;
+  }
+}
+@keyframes pulse {
+  50% {
+    transform: scale(1.06);
+  }
+}
+@keyframes drop-in {
+  from {
+    transform: scale(1.25);
+  }
+}
+@keyframes hop {
+  50% {
+    transform: translateY(-16px);
+  }
+}
+@keyframes star-in {
+  from {
+    transform: scale(0) rotate(-40deg);
+    opacity: 0;
+  }
+}
+
+@media (orientation: landscape) and (max-height: 520px) {
+  .picture {
+    width: 120px;
+    font-size: 70px;
+  }
+  .speaker {
+    width: 88px;
+    height: 88px;
+    font-size: 40px;
+  }
+  .bubble {
+    width: 110px;
+    height: 110px;
+    font-size: 60px;
+  }
+  .slot,
+  .tile {
+    width: 76px;
+    height: 76px;
+    font-size: 50px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .bubble,
+  .speaker {
+    animation: none;
+  }
+}

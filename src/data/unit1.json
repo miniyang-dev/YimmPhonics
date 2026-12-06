@@ -1,0 +1,29 @@
+{
+  "letters": [
+    { "letter": "s", "ipa": "s", "audio": "s.wav", "tts": "sss" },
+    { "letter": "a", "ipa": "æ", "audio": "a.wav", "tts": "aah" },
+    { "letter": "t", "ipa": "t", "audio": "t.wav", "tts": "t" },
+    { "letter": "p", "ipa": "p", "audio": "p.wav", "tts": "p" }
+  ],
+  "words": [
+    { "word": "at",  "sounds": ["a", "t"],      "kk": "æt",  "zh": "在",     "image": "📍", "audio": "at.wav",  "unit": 1 },
+    { "word": "sat", "sounds": ["s", "a", "t"], "kk": "sæt", "zh": "坐下",   "image": "🪑", "audio": "sat.wav", "unit": 1 },
+    { "word": "pat", "sounds": ["p", "a", "t"], "kk": "pæt", "zh": "輕拍",   "image": "🫳", "audio": "pat.wav", "unit": 1 },
+    { "word": "tap", "sounds": ["t", "a", "p"], "kk": "tæp", "zh": "水龍頭", "image": "🚰", "audio": "tap.wav", "unit": 1 },
+    { "word": "sap", "sounds": ["s", "a", "p"], "kk": "sæp", "zh": "樹液",   "image": "🌳", "audio": "sap.wav", "unit": 1 }
+  ],
+  "levels": [
+    { "id": "1-1", "unit": 1, "hero": "s", "known": ["s"],                "bubbles": 3, "hint": true },
+    { "id": "1-2", "unit": 1, "hero": "a", "known": ["s", "a"],           "bubbles": 3, "hint": true },
+    { "id": "1-3", "unit": 1, "hero": "t", "known": ["s", "a", "t"],      "bubbles": 4, "hint": false },
+    { "id": "1-4", "unit": 1, "hero": "p", "known": ["s", "a", "t", "p"], "bubbles": 4, "hint": false }
+  ],
+  "prompts": {
+    "bubbles": { "audio": "bubbles.wav", "text": "聽聽看，是哪一個？" },
+    "blocks":  { "audio": "blocks.wav",  "text": "把字母放進去，拼出這個字。" },
+    "great":   { "audio": "great.wav",   "text": "好棒！" },
+    "done":    { "audio": "done.wav",    "text": "過關了！" },
+    "rest":    { "audio": "rest.wav",    "text": "今天好棒，休息一下，明天再玩！" },
+    "who":     { "audio": "who.wav",     "text": "你是哪一個？" }
+  }
+}

@@ -1,0 +1,142 @@
+import { useEffect, useRef, useState } from 'react';
+import { letterClip, promptClip, wordClip, type Word } from '../data';
+import { chime, playSeq } from '../lib/audio';
+
+type Props = {
+  word: Word;
+  tray: string[];
+  /** 格子裡顯示淡淡的提示字母（前幾關用） */
+  hint: boolean;
+  intro: boolean;
+  onAttempt: (sound: string, correct: boolean) => void;
+  onDone: (firstTry: boolean) => void;
+};
+
+type Drag = { id: number; startX: number; startY: number; dx: number; dy: number };
+
+/**
+ * 拼字積木：看圖、聽字，把字母拖（或點）進格子。
+ * 每放一個念一次那個音，放完整個字連起來念。放錯只晃一下、念出那一格的音。
+ */
+export default function Blocks({ word, tray, hint, intro, onAttempt, onDone }: Props) {
+  const [filled, setFilled] = useState<boolean[]>(() => word.sounds.map(() => false));
+  const [used, setUsed] = useState<boolean[]>(() => tray.map(() => false));
+  const [drag, setDrag] = useState<Drag | null>(null);
+  const [shaking, setShaking] = useState<number | null>(null);
+  const [solved, setSolved] = useState(false);
+  const firstTry = useRef(true);
+  const missed = useRef(new Set<number>());
+  const alive = useRef(true);
+  const timers = useRef<number[]>([]);
+
+  useEffect(() => {
+    alive.current = true;
+    void playSeq(intro ? [promptClip('blocks'), wordClip(word)] : [wordClip(word)]);
+    const pending = timers.current;
+    return () => {
+      alive.current = false;
+      pending.forEach(clearTimeout);
+    };
+  }, [intro, word]);
+
+  const tryPlace = (tileId: number, slot: number) => {
+    if (solved || filled[slot] || used[tileId]) return;
+    const expected = word.sounds[slot];
+    if (tray[tileId] !== expected) {
+      // 每一格只記第一次的對錯，避免亂試把答對率洗掉
+      if (!missed.current.has(slot)) onAttempt(expected, false);
+      missed.current.add(slot);
+      firstTry.current = false;
+      setShaking(tileId);
+      timers.current.push(window.setTimeout(() => setShaking(null), 500));
+      void playSeq([letterClip(expected)]);
+      return;
+    }
+    if (!missed.current.has(slot)) onAttempt(expected, true);
+    const nextFilled = filled.map((f, i) => f || i === slot);
+    setFilled(nextFilled);
+    setUsed(used.map((u, i) => u || i === tileId));
+    if (nextFilled.every(Boolean)) {
+      setSolved(true);
+      void (async () => {
+        await playSeq([...word.sounds.map(letterClip), wordClip(word)], 180);
+        if (!alive.current) return;
+        chime();
+        timers.current.push(window.setTimeout(() => onDone(firstTry.current), 900));
+      })();
+    } else {
+      void playSeq([letterClip(expected)]);
+    }
+  };
+
+  const onPointerDown = (e: React.PointerEvent<HTMLButtonElement>, id: number) => {
+    if (solved || used[id]) return;
+    try {
+      e.currentTarget.setPointerCapture(e.pointerId);
+    } catch {
+      // 抓不到指標也還能用點的
+    }
+    setDrag({ id, startX: e.clientX, startY: e.clientY, dx: 0, dy: 0 });
+  };
+  const onPointerMove = (e: React.PointerEvent) => {
+    if (!drag) return;
+    setDrag({ ...drag, dx: e.clientX - drag.startX, dy: e.clientY - drag.startY });
+  };
+  const onPointerUp = (e: React.PointerEvent) => {
+    if (!drag) return;
+    const moved = Math.hypot(drag.dx, drag.dy);
+    setDrag(null);
+    if (moved < 12) {
+      // 當成「點一下」：放進第一個空格
+      const next = filled.findIndex((f) => !f);
+      if (next >= 0) tryPlace(drag.id, next);
+      return;
+    }
+    const hit = document
+      .elementsFromPoint(e.clientX, e.clientY)
+      .find((el) => el instanceof HTMLElement && el.dataset.slot !== undefined) as HTMLElement | undefined;
+    if (hit) tryPlace(drag.id, Number(hit.dataset.slot));
+  };
+
+  return (
+    <div className="game">
+      <button className="picture" onClick={() => void playSeq([wordClip(word)])} aria-label="再聽一次">
+        <span className="emoji">{word.image}</span>
+        <span className="picture-speaker">🔊</span>
+      </button>
+
+      <div className={'slots' + (solved ? ' solved' : '')}>
+        {word.sounds.map((s, i) => (
+          <div key={i} className={'slot' + (filled[i] ? ' filled' : '')} data-slot={i}>
+            <span className={'letter' + (filled[i] ? '' : ' ghost')}>{filled[i] || hint ? s : ''}</span>
+          </div>
+        ))}
+      </div>
+
+      <div className="tray">
+        {tray.map((letter, id) => {
+          const dragging = drag?.id === id;
+          return (
+            <button
+              key={id}
+              className={
+                'tile' +
+                (used[id] ? ' used' : '') +
+                (dragging ? ' dragging' : '') +
+                (shaking === id ? ' shake' : '')
+              }
+              style={dragging ? { transform: `translate(${drag.dx}px, ${drag.dy}px) scale(1.1)` } : undefined}
+              onPointerDown={(e) => onPointerDown(e, id)}
+              onPointerMove={onPointerMove}
+              onPointerUp={onPointerUp}
+              onPointerCancel={() => setDrag(null)}
+              aria-label={letter}
+            >
+              <span className="letter">{letter}</span>
+            </button>
+          );
+        })}
+      </div>
+    </div>
+  );
+}
