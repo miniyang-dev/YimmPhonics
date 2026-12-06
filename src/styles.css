@@ -936,3 +936,114 @@ button {
   opacity: 0.6;
   margin-top: -10px;
 }
+
+/* ---------- 每日小任務與複習 ---------- */
+.quest {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 8px 18px;
+  border-radius: 999px;
+  background: rgba(255, 255, 255, 0.6);
+  font-size: 34px;
+  min-height: 60px;
+}
+.quest.ready {
+  background: var(--card);
+  box-shadow: var(--shadow);
+  animation: quest-bounce 0.9s infinite;
+}
+.quest.claimed {
+  opacity: 0.55;
+  font-size: 26px;
+}
+.quest-dot {
+  width: 20px;
+  height: 20px;
+  border-radius: 50%;
+  background: rgba(0, 0, 0, 0.12);
+}
+.quest-dot.on {
+  background: var(--leaf);
+}
+@keyframes quest-bounce {
+  0%,
+  100% {
+    transform: translateY(0) scale(1);
+  }
+  50% {
+    transform: translateY(-8px) scale(1.06);
+  }
+}
+.hub-mode.review {
+  grid-column: 1 / -1;
+  min-height: 84px;
+  flex-direction: row;
+  gap: 16px;
+  font-size: min(11vw, 46px);
+}
+.review-count {
+  min-width: 1.7em;
+  padding: 2px 10px;
+  border-radius: 999px;
+  background: #ff7a7a;
+  color: #fff;
+  font-size: min(6vw, 26px);
+  font-weight: 800;
+}
+.chest-reward {
+  margin: auto;
+  background: var(--card);
+  border-radius: 40px;
+  padding: 36px 48px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 12px;
+  box-shadow: var(--shadow);
+  animation: star-in 0.5s both cubic-bezier(0.2, 1.6, 0.4, 1);
+}
+.chest-open {
+  font-size: 72px;
+}
+.chest-prize {
+  font-size: 56px;
+  font-weight: 800;
+}
+
+/* ---------- 家長頁：每個小朋友的進度 ---------- */
+.kid-card {
+  width: 100%;
+  background: #eef6fc;
+  border-radius: 18px;
+  padding: 12px 14px;
+}
+.kid-head {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  font-size: 34px;
+}
+.kid-head .kid-stars {
+  font-size: 16px;
+}
+.kid-head .kid-remove {
+  margin-left: auto;
+}
+.kid-stats {
+  display: grid;
+  grid-template-columns: auto 1fr;
+  gap: 4px 12px;
+  margin: 8px 0 0;
+  font-size: 15px;
+}
+.kid-stats dt {
+  opacity: 0.65;
+}
+.kid-stats dd {
+  margin: 0;
+  font-weight: 600;
+}
+.kid-stats .en {
+  font-family: 'Segoe UI', Arial, sans-serif;
+}

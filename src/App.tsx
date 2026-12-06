@@ -4,32 +4,43 @@ import Zhuyin from './Zhuyin';
 import { levels, promptClip, type Level } from './data';
 import Bubbles from './games/Bubbles';
 import Blocks from './games/Blocks';
-import { playSeq, setVolume, stopAudio } from './lib/audio';
+import { chime, playSeq, setVolume, stopAudio } from './lib/audio';
 import { buildLevel, QUESTIONS_PER_LEVEL, starsFor } from './lib/quiz';
-import { coinsFor } from './lib/shop';
+import { SHOP, coinsFor, shopItem } from './lib/shop';
 import {
   AVATARS,
+  QUEST_ROUNDS,
   addCoins,
+  addRound,
+  claimChest,
+  clearVocabWrong,
+  getDaily,
   getProfile,
   getVolume,
   listProfiles,
   recordSound,
   recordStars,
   recordVocabStars,
+  recordVocabWrong,
   renameProfile,
   totalStars,
+  type ChestReward,
   type VocabMode,
 } from './lib/storage';
-import { loadVocab, setCount, vocabStars, wordsOfSet, type VocabWord } from './lib/vocab';
+import { SET_SIZE, loadVocab, setCount, shuffle, vocabStars, wordsOfSet, type VocabWord } from './lib/vocab';
 import Profiles from './screens/Profiles';
 import Shop from './screens/Shop';
-import VocabRun from './screens/VocabRun';
+import VocabRun, { type VocabItem } from './screens/VocabRun';
 import VocabSets from './screens/VocabSets';
 
 setVolume(getVolume());
 
 /** 一次玩幾輪就請他休息（不做成停不下來的設計） */
 const ROUNDS_PER_SITTING = 3;
+/** 複習一輪最多幾個字 */
+const REVIEW_SIZE = 10;
+/** 寶箱可能送的裝飾：便宜的那些 */
+const CHEST_GIFTS = SHOP.filter((i) => i.price <= 50).map((i) => i.id);
 
 type Screen =
   | { name: 'profiles' }
@@ -38,8 +49,9 @@ type Screen =
   | { name: 'level'; level: Level; run: number }
   | { name: 'vocabSets'; mode: VocabMode }
   | { name: 'vocabRun'; mode: VocabMode; set: number; run: number }
+  | { name: 'review'; items: VocabItem[]; run: number }
   | { name: 'shop' }
-  | { name: 'result'; stars: number; coins: number; back: Screen; replay: () => void; next?: () => void };
+  | { name: 'result'; stars: number; coins: number; back: Screen; replay?: () => void; next?: () => void };
 
 export default function App() {
   const [avatar, setAvatar] = useState<string | null>(null);
@@ -59,6 +71,31 @@ export default function App() {
       setVocab(all);
       setScreen({ name: 'vocabRun', mode, set, run: ++run.current });
     });
+  };
+
+  /** 從錯字本挑幾個字來複習；每個字照當初錯的題型出，選項從它原本那一組挑 */
+  const startReview = () => {
+    if (!avatar) return;
+    void loadVocab().then((all) => {
+      const wrong = getProfile(avatar).wrong ?? {};
+      const index = new Map(all.map((w, i) => [w.word, i]));
+      const items: VocabItem[] = [];
+      for (const word of shuffle(Object.keys(wrong))) {
+        const i = index.get(word);
+        if (i === undefined) continue;
+        items.push({ target: all[i], mode: wrong[word], pool: wordsOfSet(all, Math.floor(i / SET_SIZE)) });
+        if (items.length >= REVIEW_SIZE) break;
+      }
+      if (items.length === 0) return;
+      setVocab(all);
+      setScreen({ name: 'review', items, run: ++run.current });
+    });
+  };
+  const finishRound = (coins: number) => {
+    if (!avatar) return;
+    addCoins(avatar, coins);
+    addRound(avatar);
+    played.current++;
   };
 
   if (screen.name === 'profiles' || !avatar) {
@@ -84,6 +121,7 @@ export default function App() {
             setAvatar(to);
           }}
           onOpen={go}
+          onReview={startReview}
         />
       );
     case 'phonics':
@@ -105,8 +143,7 @@ export default function App() {
             const stars = starsFor(firstTry);
             const coins = coinsFor(firstTry, QUESTIONS_PER_LEVEL);
             recordStars(avatar, level.id, stars);
-            addCoins(avatar, coins);
-            played.current++;
+            finishRound(coins);
             setScreen({
               name: 'result',
               stars,
@@ -123,18 +160,20 @@ export default function App() {
       const { mode, set } = screen;
       if (!vocab) return <div className="screen center">⏳</div>;
       const hasNext = set + 1 < setCount(vocab.length);
+      const words = wordsOfSet(vocab, set);
       return (
         <VocabRun
           key={screen.run}
-          mode={mode}
-          words={wordsOfSet(vocab, set)}
+          learn={mode === 'cards' ? words : undefined}
+          items={words.map((target) => ({ target, mode, pool: words }))}
           onExit={() => go({ name: 'vocabSets', mode })}
+          onWrong={(item) => recordVocabWrong(avatar, item.target.word, item.mode)}
+          onRight={(item, firstTry) => firstTry && clearVocabWrong(avatar, item.target.word)}
           onFinish={(firstTry, total) => {
             const stars = vocabStars(firstTry, total);
             const coins = coinsFor(firstTry, total);
             recordVocabStars(avatar, mode, set, stars);
-            addCoins(avatar, coins);
-            played.current++;
+            finishRound(coins);
             setScreen({
               name: 'result',
               stars,
@@ -147,6 +186,29 @@ export default function App() {
         />
       );
     }
+    case 'review':
+      return (
+        <VocabRun
+          key={screen.run}
+          items={screen.items}
+          onExit={hub}
+          onWrong={(item) => recordVocabWrong(avatar, item.target.word, item.mode)}
+          onRight={(item, firstTry) => firstTry && clearVocabWrong(avatar, item.target.word)}
+          onFinish={(firstTry, total) => {
+            // 複習錯過的字：金幣加倍
+            const coins = coinsFor(firstTry, total) * 2;
+            finishRound(coins);
+            const left = Object.keys(getProfile(avatar).wrong ?? {}).length;
+            setScreen({
+              name: 'result',
+              stars: vocabStars(firstTry, total),
+              coins,
+              back: { name: 'hub' },
+              replay: left > 0 ? startReview : undefined,
+            });
+          }}
+        />
+      );
     case 'result':
       return (
         <Result
@@ -175,14 +237,28 @@ function Hub({
   onSwitch,
   onChangeAvatar,
   onOpen,
+  onReview,
 }: {
   avatar: string;
   onSwitch: () => void;
   onChangeAvatar: (to: string) => void;
   onOpen: (s: Screen) => void;
+  onReview: () => void;
 }) {
   const [picking, setPicking] = useState(false);
-  const coins = getProfile(avatar).coins ?? 0;
+  const [reward, setReward] = useState<ChestReward | null>(null);
+  const profile = getProfile(avatar);
+  const coins = profile.coins ?? 0;
+  const wrongCount = Object.keys(profile.wrong ?? {}).length;
+  const daily = getDaily(avatar);
+  const questDone = daily.rounds >= QUEST_ROUNDS;
+  const openChest = () => {
+    const r = claimChest(avatar, CHEST_GIFTS);
+    if (r) {
+      chime();
+      setReward(r);
+    }
+  };
   return (
     <div className="screen">
       <header className="topbar">
@@ -195,6 +271,24 @@ function Hub({
         <button className="hub-char" onClick={() => setPicking(true)} aria-label="換動物或換人">
           <Character avatar={avatar} size="min(30vw, 130px)" />
         </button>
+        <button
+          className={'quest' + (questDone && !daily.claimed ? ' ready' : '') + (daily.claimed ? ' claimed' : '')}
+          disabled={!questDone || daily.claimed}
+          onClick={openChest}
+          aria-label={
+            daily.claimed
+              ? '今天的寶箱已經開過了'
+              : questDone
+                ? '打開今天的寶箱'
+                : `今天的任務：完成 ${QUEST_ROUNDS} 輪練習，已完成 ${daily.rounds} 輪`
+          }
+        >
+          <span className="quest-chest">{daily.claimed ? '✅' : '🎁'}</span>
+          {!daily.claimed &&
+            Array.from({ length: QUEST_ROUNDS }, (_, i) => (
+              <span key={i} className={'quest-dot' + (i < daily.rounds ? ' on' : '')} />
+            ))}
+        </button>
         <div className="hub-modes">
           {MODES.map((m) => (
             <button key={m.zh} className="hub-mode" onClick={() => onOpen(m.screen)}>
@@ -202,8 +296,25 @@ function Hub({
               <Zhuyin text={m.zh} zhuyin={m.zhuyin} />
             </button>
           ))}
+          {wrongCount > 0 && (
+            <button className="hub-mode review" onClick={onReview} aria-label={`複習錯過的字，還有 ${wrongCount} 個`}>
+              <span className="emoji">📕</span>
+              <Zhuyin text="複習" zhuyin="ㄈㄨˋ ㄒㄧˊ" />
+              <span className="review-count">{wrongCount}</span>
+            </button>
+          )}
         </div>
       </div>
+      {reward && (
+        <div className="sheet-backdrop" onClick={() => setReward(null)}>
+          <button className="chest-reward" aria-label="收下">
+            <span className="chest-open">🎁</span>
+            <span className="chest-prize">
+              {'coins' in reward ? `+${reward.coins} 🪙` : (shopItem(reward.item)?.emoji ?? '🎀')}
+            </span>
+          </button>
+        </div>
+      )}
       {picking && (
         <AnimalPicker
           avatar={avatar}
@@ -365,7 +476,7 @@ function Result({
   rest: boolean;
   onHome: () => void;
   onBack: () => void;
-  onReplay: () => void;
+  onReplay?: () => void;
   onNext?: () => void;
 }) {
   useEffect(() => {
@@ -389,7 +500,7 @@ function Result({
         <button className="round large" onClick={rest ? onHome : onBack} aria-label={rest ? '回首頁' : '回選單'}>
           🏠
         </button>
-        {!rest && (
+        {!rest && onReplay && (
           <button className="round large" onClick={onReplay} aria-label="再玩一次">
             🔁
           </button>

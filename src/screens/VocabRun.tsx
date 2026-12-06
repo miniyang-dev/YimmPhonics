@@ -7,54 +7,63 @@ import { optionsFor, shuffle, type VocabWord } from '../lib/vocab';
 
 const say = (w: VocabWord): Clip => ({ text: w.word, lang: 'en-US', rate: 0.8 });
 
+/** 一題：考哪個字、用哪種題型、其他選項從哪些字裡挑 */
+export type VocabItem = { target: VocabWord; mode: VocabMode; pool: VocabWord[] };
+
 type Props = {
-  mode: VocabMode;
-  words: VocabWord[];
+  /** 先看的學習卡（沒有就直接開始做題） */
+  learn?: VocabWord[];
+  items: VocabItem[];
   onExit: () => void;
+  onWrong: (item: VocabItem) => void;
+  onRight: (item: VocabItem, firstTry: boolean) => void;
   onFinish: (firstTry: number, total: number) => void;
 };
 
 /**
- * 一組單字的練習。
- * listen（聽音選字）：念一個英文字，從三個英文字裡選。
- * cards（單字）：先一張張看學習卡（英文、發音、中文注音），再做選擇題（看英文選中文）。
+ * 一輪單字練習。
+ * listen 題（聽音選字）：念一個英文字，從三個英文字裡選。
+ * cards 題（單字）：看英文選中文。前面可以先一張張看學習卡（英文、音標、發音、中文注音）。
+ * 錯字本的複習也用這個元件：每一題照它當初錯的題型出。
  */
-export default function VocabRun({ mode, words, onExit, onFinish }: Props) {
-  const [learning, setLearning] = useState(mode === 'cards');
+export default function VocabRun({ learn, items, onExit, onWrong, onRight, onFinish }: Props) {
+  const [learning, setLearning] = useState(!!learn?.length);
   const [card, setCard] = useState(0);
-  const questions = useMemo(() => shuffle(words), [words]);
+  const [questions] = useState(() => shuffle(items));
   const [index, setIndex] = useState(0);
   const firstTries = useRef(0);
 
   const done = (firstTry: boolean) => {
+    onRight(questions[index], firstTry);
     if (firstTry) firstTries.current++;
     if (index + 1 < questions.length) setIndex(index + 1);
     else onFinish(firstTries.current, questions.length);
   };
 
+  const count = learning && learn ? learn.length : questions.length;
+  const at = learning ? card : index;
   return (
     <div className="screen">
       <header className="topbar">
-        <button className="round" onClick={onExit} aria-label="回首頁">
+        <button className="round" onClick={onExit} aria-label="離開">
           🏠
         </button>
         <div className="dots">
-          {words.map((_, i) => {
-            const at = learning ? card : index;
-            return <span key={i} className={'dot' + (i < at ? ' done' : i === at ? ' now' : '') + (learning ? ' learn' : '')} />;
-          })}
+          {Array.from({ length: count }, (_, i) => (
+            <span key={i} className={'dot' + (i < at ? ' done' : i === at ? ' now' : '') + (learning ? ' learn' : '')} />
+          ))}
         </div>
       </header>
-      {learning ? (
+      {learning && learn ? (
         <LearnCard
           key={'c' + card}
-          word={words[card]}
+          word={learn[card]}
           first={card === 0}
           onPrev={() => setCard(card - 1)}
-          onNext={() => (card + 1 < words.length ? setCard(card + 1) : setLearning(false))}
+          onNext={() => (card + 1 < learn.length ? setCard(card + 1) : setLearning(false))}
         />
       ) : (
-        <Question key={'q' + index} mode={mode} target={questions[index]} set={words} onDone={done} />
+        <Question key={'q' + index} item={questions[index]} onWrong={() => onWrong(questions[index])} onDone={done} />
       )}
     </div>
   );
@@ -95,17 +104,16 @@ function LearnCard({
 }
 
 function Question({
-  mode,
-  target,
-  set,
+  item,
+  onWrong,
   onDone,
 }: {
-  mode: VocabMode;
-  target: VocabWord;
-  set: VocabWord[];
+  item: VocabItem;
+  onWrong: () => void;
   onDone: (firstTry: boolean) => void;
 }) {
-  const options = useMemo(() => optionsFor(target, set), [target, set]);
+  const { target, mode, pool } = item;
+  const options = useMemo(() => optionsFor(target, pool), [target, pool]);
   const [shaking, setShaking] = useState<number | null>(null);
   const [solved, setSolved] = useState(false);
   const firstTry = useRef(true);
@@ -127,6 +135,7 @@ function Question({
   const pick = (w: VocabWord, i: number) => {
     if (solved) return;
     if (w.word !== target.word) {
+      if (firstTry.current) onWrong();
       firstTry.current = false;
       setShaking(i);
       timers.current.push(window.setTimeout(() => setShaking(null), 500));

@@ -15,7 +15,17 @@ export type Profile = {
   wearing?: Partial<Record<Slot, string>>;
   /** 單字模式各組的星星：模式 → 第幾組 → 星星數 */
   vocab?: Partial<Record<VocabMode, Record<string, number>>>;
+  /** 錯字本：答錯過、還沒在第一次就答對的單字 → 是在哪個模式錯的 */
+  wrong?: Record<string, VocabMode>;
+  /** 每個單字累計答錯幾次（給家長看，不會清掉） */
+  misses?: Record<string, number>;
+  /** 每日小任務：哪一天、那天完成幾輪、寶箱開了沒 */
+  daily?: { date: string; rounds: number; claimed?: boolean };
 };
+
+/** 每天完成幾輪就可以開寶箱 */
+export const QUEST_ROUNDS = 2;
+export type ChestReward = { coins: number } | { item: string };
 type Store = { profiles: Record<string, Profile>; volume?: number };
 
 const KEY = 'yimm-phonics-v1';
@@ -132,4 +142,66 @@ export function wearItem(avatar: string, slot: Slot, id: string | undefined) {
     else delete w[slot];
     p.wearing = w;
   });
+}
+
+// ---------- 錯字本 ----------
+
+/** 單字題答錯：記進錯字本 */
+export function recordVocabWrong(avatar: string, word: string, mode: VocabMode) {
+  update(avatar, (p) => {
+    (p.wrong ??= {})[word] = mode;
+    const m = (p.misses ??= {});
+    m[word] = (m[word] ?? 0) + 1;
+  });
+}
+/** 單字題第一次就答對：從錯字本拿掉 */
+export function clearVocabWrong(avatar: string, word: string) {
+  update(avatar, (p) => {
+    if (p.wrong) delete p.wrong[word];
+  });
+}
+
+// ---------- 每日小任務 ----------
+
+/** 裝置當地的今天（YYYY-MM-DD） */
+export function today(): string {
+  const d = new Date();
+  const pad = (n: number) => String(n).padStart(2, '0');
+  return `${d.getFullYear()}-${pad(d.getMonth() + 1)}-${pad(d.getDate())}`;
+}
+/** 今天的任務進度（換日就從 0 開始） */
+export function getDaily(avatar: string): { rounds: number; claimed: boolean } {
+  const d = getProfile(avatar).daily;
+  return d && d.date === today() ? { rounds: d.rounds, claimed: !!d.claimed } : { rounds: 0, claimed: false };
+}
+/** 完成一輪練習 */
+export function addRound(avatar: string) {
+  update(avatar, (p) => {
+    const t = today();
+    if (p.daily?.date !== t) p.daily = { date: t, rounds: 0 };
+    p.daily.rounds++;
+  });
+}
+/**
+ * 開今天的寶箱：任務完成而且還沒開過才有東西。
+ * giftIds 是可能送的裝飾（已經有的不會再送）；大多數時候送金幣。
+ */
+export function claimChest(avatar: string, giftIds: string[]): ChestReward | null {
+  let reward: ChestReward | null = null;
+  update(avatar, (p) => {
+    const d = p.daily;
+    if (!d || d.date !== today() || d.rounds < QUEST_ROUNDS || d.claimed) return;
+    d.claimed = true;
+    const gifts = giftIds.filter((id) => !p.owned?.includes(id));
+    if (gifts.length > 0 && Math.random() < 0.25) {
+      const item = gifts[Math.floor(Math.random() * gifts.length)];
+      p.owned = [...(p.owned ?? []), item];
+      reward = { item };
+    } else {
+      const coins = 15 + Math.floor(Math.random() * 16);
+      p.coins = (p.coins ?? 0) + coins;
+      reward = { coins };
+    }
+  });
+  return reward;
 }

@@ -1,13 +1,16 @@
 import { useRef, useState } from 'react';
-import { promptClip } from '../data';
+import { levels, promptClip } from '../data';
 import { playSeq, setVolume } from '../lib/audio';
 import {
   AVATARS,
+  QUEST_ROUNDS,
   addProfile,
+  getProfile,
   getVolume,
   listProfiles,
   removeProfile,
   saveVolume,
+  today,
   totalStars,
 } from '../lib/storage';
 
@@ -154,13 +157,7 @@ function ParentSettings({
           <h3>小朋友（{kids.length} 位）</h3>
           <div className="kid-list">
             {kids.map((a) => (
-              <div key={a} className="kid-chip">
-                <span className="emoji">{a}</span>
-                <span className="kid-stars">⭐ {totalStars(a)}</span>
-                <button className="kid-remove" onClick={() => remove(a)} aria-label={`刪除 ${a}`}>
-                  ✕
-                </button>
-              </div>
+              <KidCard key={a} avatar={a} onRemove={() => remove(a)} />
             ))}
             {kids.length === 0 && <p className="hint">還沒有小朋友，從下面選一個頭像加入。</p>}
           </div>
@@ -193,6 +190,62 @@ function ParentSettings({
           完成
         </button>
       </div>
+    </div>
+  );
+}
+
+/** 家長看的進度：練了多少、今天練了沒、哪些字和音最常錯 */
+function KidCard({ avatar, onRemove }: { avatar: string; onRemove: () => void }) {
+  const p = getProfile(avatar);
+  const done = (r: Record<string, number> | undefined) => Object.values(r ?? {}).filter((n) => n > 0).length;
+  const phonics = levels.filter((l) => p.stars[l.id] > 0).length;
+  const d = p.daily;
+  const lastDay = !d ? '還沒練習過' : d.date === today() ? `今天 ${d.rounds} 輪` : `上次是 ${d.date}`;
+  const quest = d && d.date === today() && d.rounds >= QUEST_ROUNDS ? '（今日任務完成）' : '';
+  const missed = Object.entries(p.misses ?? {})
+    .sort((x, y) => y[1] - x[1])
+    .slice(0, 8);
+  // 至少聽過 4 次、答對率不到七成的音
+  const weak = Object.entries(p.sounds)
+    .filter(([, st]) => st.seen >= 4 && st.correct / st.seen < 0.7)
+    .sort((x, y) => x[1].correct / x[1].seen - y[1].correct / y[1].seen)
+    .slice(0, 5);
+  return (
+    <div className="kid-card">
+      <div className="kid-head">
+        <span className="emoji">{avatar}</span>
+        <span className="kid-stars">
+          ⭐ {totalStars(avatar)}　🪙 {p.coins ?? 0}
+        </span>
+        <button className="kid-remove" onClick={onRemove} aria-label={`刪除 ${avatar}`}>
+          ✕
+        </button>
+      </div>
+      <dl className="kid-stats">
+        <dt>練習</dt>
+        <dd>
+          {lastDay}
+          {quest}
+        </dd>
+        <dt>發音</dt>
+        <dd>
+          過了 {phonics} / {levels.length} 關
+        </dd>
+        <dt>聽音選字</dt>
+        <dd>練過 {done(p.vocab?.listen)} 組</dd>
+        <dt>單字</dt>
+        <dd>練過 {done(p.vocab?.cards)} 組</dd>
+        <dt>錯字本</dt>
+        <dd>還有 {Object.keys(p.wrong ?? {}).length} 個字沒複習好</dd>
+        <dt>最常錯的字</dt>
+        <dd className="en">{missed.length ? missed.map(([w, n]) => `${w} ×${n}`).join('、') : '—'}</dd>
+        <dt>比較弱的音</dt>
+        <dd className="en">
+          {weak.length
+            ? weak.map(([snd, st]) => `${snd}（${st.correct}/${st.seen}）`).join('、')
+            : '—'}
+        </dd>
+      </dl>
     </div>
   );
 }
