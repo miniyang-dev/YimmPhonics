@@ -30,7 +30,16 @@ export type Profile = {
 export type QuestKind = 'phonics' | 'listen' | 'cards';
 export const QUEST_KINDS: QuestKind[] = ['phonics', 'listen', 'cards'];
 export type ChestReward = { coins: number } | { item: string };
-type Store = { profiles: Record<string, Profile>; volume?: number; restAfter?: number; special?: string };
+type Store = {
+  profiles: Record<string, Profile>;
+  volume?: number;
+  restAfter?: number;
+  special?: string;
+  /** 上次下載備份檔是哪一天 */
+  backupAt?: string;
+  /** 最後一次改動的時間（毫秒）：跟電腦上的存檔比誰比較新 */
+  updatedAt?: number;
+};
 
 /** 預設玩幾輪就請他休息 */
 export const DEFAULT_REST_AFTER = 10;
@@ -48,11 +57,131 @@ function load(): Store {
   return { profiles: {} };
 }
 function save(s: Store) {
+  s.updatedAt = Date.now();
+  const json = JSON.stringify(s);
   try {
-    localStorage.setItem(KEY, JSON.stringify(s));
+    localStorage.setItem(KEY, json);
   } catch {
     // 無痕模式等情況：只是不存進度
   }
+  pushToFile(json);
+}
+
+// ---------- 電腦上的存檔 ----------
+// 用這台電腦的 pnpm dev／preview 開遊戲時，進度也會寫進專案資料夾的 saves/progress.json（vite.config.ts 的 progressFile）。
+// 瀏覽器的資料被清掉、換瀏覽器，開啟時會從檔案讀回來。放在靜態主機上沒有這個檔案，就只存在瀏覽器裡。
+const FILE_URL = './__progress';
+/** 有沒有存檔可用：null 是還不知道 */
+let fileOn: boolean | null = null;
+let fileSavedAt: number | undefined;
+let pending: number | undefined;
+let queued: string | undefined;
+
+function pushToFile(json: string) {
+  if (fileOn === false) return;
+  queued = json;
+  // 連續好幾次改動（答一題會寫好幾次）合成一次寫入
+  window.clearTimeout(pending);
+  pending = window.setTimeout(() => void flushToFile(), 300);
+}
+async function flushToFile() {
+  if (queued === undefined || fileOn !== true) return;
+  const body = queued;
+  queued = undefined;
+  try {
+    const res = await fetch(FILE_URL, { method: 'PUT', body, headers: { 'Content-Type': 'application/json' }, keepalive: body.length < 60000 });
+    if (res.ok) fileSavedAt = Date.now();
+  } catch {
+    // 伺服器關了：進度還在瀏覽器裡，下次開啟會再補寫
+  }
+}
+/**
+ * 開啟時跟電腦上的存檔對一次：瀏覽器這邊是空的、或存檔比較新，就用存檔的；不然把瀏覽器的寫進存檔。
+ * 要在畫面出來之前做完（main.tsx）。
+ */
+export async function syncWithFile(): Promise<void> {
+  try {
+    const ctl = new AbortController();
+    const timer = window.setTimeout(() => ctl.abort(), 2000);
+    const res = await fetch(FILE_URL, { cache: 'no-store', signal: ctl.signal });
+    window.clearTimeout(timer);
+    // 靜態主機沒有這個網址：會是 404，或回首頁的 HTML
+    if (res.status !== 204 && !(res.ok && (res.headers.get('Content-Type') ?? '').includes('json'))) {
+      fileOn = false;
+      return;
+    }
+    fileOn = true;
+    const local = load();
+    const hasLocal = Object.keys(local.profiles).length > 0;
+    const inFile = res.status === 204 ? null : ((await res.json()) as Store);
+    const hasFile = !!inFile?.profiles && Object.keys(inFile.profiles).length > 0;
+    // 瀏覽器這邊有進度但從來沒跟存檔對過（加這個功能以前就在玩的）：以瀏覽器的為準
+    const fileNewer = hasFile && local.updatedAt !== undefined && (inFile?.updatedAt ?? 0) > local.updatedAt;
+    if (inFile && hasFile && (!hasLocal || fileNewer)) {
+      try {
+        localStorage.setItem(KEY, JSON.stringify(inFile));
+      } catch {
+        // 存不進瀏覽器就算了，這次照樣能玩
+      }
+      fileSavedAt = inFile.updatedAt;
+    } else if (hasLocal) {
+      queued = JSON.stringify({ ...local, updatedAt: local.updatedAt ?? Date.now() });
+      await flushToFile();
+    }
+  } catch {
+    fileOn = false;
+  }
+}
+/** 給家長設定頁看：有沒有在存檔、最後一次寫入的時間 */
+export function fileSaveStatus(): { on: boolean; at?: number } {
+  return { on: fileOn === true, at: fileSavedAt };
+}
+
+/**
+ * 請瀏覽器把這個網站的資料當成「要保留的」：空間不夠時不會自動清掉。
+ * 瀏覽器可以不答應（Safari 多半不理），所以另外還有備份檔。回傳有沒有答應。
+ */
+export async function keepStorage(): Promise<boolean> {
+  try {
+    if (await navigator.storage?.persisted?.()) return true;
+    return (await navigator.storage?.persist?.()) ?? false;
+  } catch {
+    return false;
+  }
+}
+
+/** 備份檔的內容：所有小朋友的進度和家長的設定 */
+type Backup = { app: 'yimm-phonics'; version: 1; savedAt: string; data: Store };
+export function getBackupAt(): string | undefined {
+  return load().backupAt;
+}
+/** 產生備份檔的文字，並記下今天備份過 */
+export function makeBackup(): string {
+  const s = load();
+  s.backupAt = today();
+  save(s);
+  const backup: Backup = { app: 'yimm-phonics', version: 1, savedAt: new Date().toISOString(), data: s };
+  return JSON.stringify(backup);
+}
+/** 看一份備份檔裡有什麼（不寫入）。不是這個遊戲的備份檔就回傳 null。 */
+export function readBackup(text: string): { savedAt: string; kids: { avatar: string; stars: number }[]; data: Store } | null {
+  try {
+    const b = JSON.parse(text) as Partial<Backup>;
+    const profiles = b.data?.profiles;
+    if (b.app !== 'yimm-phonics' || !b.data || !profiles || typeof profiles !== 'object' || Array.isArray(profiles)) return null;
+    const kids = Object.entries(profiles).map(([avatar, p]) => {
+      if (!p || typeof p.stars !== 'object' || typeof p.sounds !== 'object') throw new Error('bad profile');
+      const sum = (r: Record<string, number> | undefined) => Object.values(r ?? {}).reduce((a, n) => a + n, 0);
+      return { avatar, stars: sum(p.stars) + sum(p.vocab?.listen) + sum(p.vocab?.cards) };
+    });
+    return { savedAt: b.savedAt ?? '', kids, data: b.data };
+  } catch {
+    return null;
+  }
+}
+/** 用備份檔的內容整個換掉這台裝置上的進度（現在的會被蓋掉） */
+export function restoreBackup(data: Store) {
+  save(data);
 }
 
 /** 目前有哪些小朋友（依加入順序） */

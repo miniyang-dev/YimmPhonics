@@ -2497,3 +2497,27 @@ img.char-body {
     font-size: 3.4vw;
   }
 }
+
+/* 家長設定：備份與還原 */
+.backup-row {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+  margin: 8px 0;
+}
+.backup-btn {
+  min-height: 48px;
+  padding: 8px 18px;
+  border-radius: 14px;
+  background: #eef3fa;
+  color: var(--ink);
+  font-size: 18px;
+  font-weight: 700;
+}
+.backup-btn.primary {
+  background: var(--ink);
+  color: #fff;
+}
+.hint.ok {
+  color: #1f7a45;
+}

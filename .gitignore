@@ -2,3 +2,5 @@ node_modules
 dist
 .env*
 *.local
+# 小朋友的進度存檔（vite.config.ts 的 progressFile）
+saves

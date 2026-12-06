@@ -10,12 +10,18 @@ import {
   AVATARS,
   questDone,
   addProfile,
+  fileSaveStatus,
+  getBackupAt,
   getProfile,
   getRestAfter,
   getSpecialText,
   getVolume,
+  keepStorage,
   listProfiles,
+  makeBackup,
+  readBackup,
   removeProfile,
+  restoreBackup,
   saveRestAfter,
   saveSpecialText,
   saveVolume,
@@ -209,13 +215,15 @@ export function ParentSettings({
                     }}
                     aria-label={`新增 ${a}`}
                   >
-                    {a}
+                    <Emoji e={a} />
                   </button>
                 ))}
               </div>
             </>
           )}
         </section>
+
+        <Backup onRestored={onChange} />
 
         <p className="hint">
           字母音錄音：margo_heston「English Phonemes」(Freesound)，CC BY-NC 4.0，經裁剪。
@@ -359,6 +367,96 @@ function PhotoCredits() {
 }
 
 /** 安親班練習：家長指定幾個字，首頁會多一個入口只考這幾個字 */
+/**
+ * 備份與還原：進度只存在這台裝置的瀏覽器裡，清除瀏覽資料或換裝置就沒了，
+ * 所以讓家長把全部進度存成一個檔案，需要時再放回來。
+ */
+function Backup({ onRestored }: { onRestored: () => void }) {
+  const [at, setAt] = useState(getBackupAt);
+  const [kept, setKept] = useState<boolean | null>(null);
+  const [msg, setMsg] = useState('');
+  const file = useRef<HTMLInputElement>(null);
+  useEffect(() => {
+    void keepStorage().then(setKept);
+  }, []);
+
+  const download = () => {
+    const url = URL.createObjectURL(new Blob([makeBackup()], { type: 'application/json' }));
+    const a = document.createElement('a');
+    a.href = url;
+    a.download = `yimm-phonics-備份-${today()}.json`;
+    a.click();
+    setTimeout(() => URL.revokeObjectURL(url), 1000);
+    setAt(getBackupAt());
+    setMsg('備份檔已經下載，請收在雲端硬碟或傳給自己。');
+  };
+  const restore = async (f: File | undefined) => {
+    if (file.current) file.current.value = '';
+    if (!f) return;
+    const backup = readBackup(await f.text());
+    if (!backup) {
+      setMsg('這不是這個遊戲的備份檔，沒有還原。');
+      return;
+    }
+    const who = backup.kids.map((k) => `${k.avatar} ${k.stars} 顆星`).join('、') || '沒有小朋友';
+    const now = listProfiles().map((a) => `${a} ${totalStars(a)} 顆星`).join('、') || '沒有小朋友';
+    if (
+      !window.confirm(
+        `要還原 ${backup.savedAt.slice(0, 10)} 的備份嗎？
+
+備份裡：${who}
+現在這台：${now}
+
+現在這台的進度會整個被備份蓋掉，無法復原。`,
+      )
+    )
+      return;
+    restoreBackup(backup.data);
+    setVolume(getVolume());
+    setAt(getBackupAt());
+    setMsg(`已經還原：${who}。`);
+    onRestored();
+  };
+
+  return (
+    <section>
+      <h3>備份進度</h3>
+      {fileSaveStatus().on && (
+        <p className="hint ok" role="status">
+          ✓ 進度會自動存到這台電腦的檔案：專案資料夾裡的 saves/progress.json（每天另外留一份當天的舊檔）。
+          瀏覽器的資料被清掉時，下次開啟會自動從這個檔案讀回來。
+        </p>
+      )}
+      {fileSaveStatus().on ? (
+        <p className="hint">要換到另一台裝置玩，先在這裡下載備份檔，到那一台再用「從備份檔還原」把進度帶過去。</p>
+      ) : (
+        <p className="hint">
+          星星、金幣、買過的裝飾都只存在這台裝置的這個瀏覽器裡。清除瀏覽資料、用無痕視窗、換一台裝置，進度就不在了；iPad／iPhone
+          的 Safari 超過一週沒打開也可能自動清掉（把網頁「加入主畫面」再從主畫面開就不會）。建議每隔一陣子下載一份備份檔。
+        </p>
+      )}
+      <div className="backup-row">
+        <button className="backup-btn primary" onClick={download}>
+          下載備份檔
+        </button>
+        <button className="backup-btn" onClick={() => file.current?.click()}>
+          從備份檔還原
+        </button>
+        <input ref={file} type="file" accept="application/json,.json" hidden onChange={(e) => void restore(e.target.files?.[0])} />
+      </div>
+      <p className="hint">
+        上次備份：{at ?? '還沒備份過'}
+        {kept !== null && (kept ? '　瀏覽器已答應不會自動清掉這裡的資料。' : '　這個瀏覽器沒有保證會一直留著資料，備份更重要。')}
+      </p>
+      {msg && (
+        <p className="hint warn" role="status">
+          {msg}
+        </p>
+      )}
+    </section>
+  );
+}
+
 function SpecialWords() {
   const [text, setText] = useState(getSpecialText);
   const [words, setWords] = useState<SpecialWord[]>([]);
