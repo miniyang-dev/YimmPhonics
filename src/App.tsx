@@ -1,7 +1,7 @@
 import { useEffect, useMemo, useRef, useState } from 'react';
 import Character from './Character';
 import Zhuyin from './Zhuyin';
-import { levels, promptClip, type Level } from './data';
+import { letters, levels, promptClip, showOf, units, type Level } from './data';
 import Bubbles from './games/Bubbles';
 import Blocks from './games/Blocks';
 import { chime, playSeq, setVolume, stopAudio } from './lib/audio';
@@ -45,7 +45,7 @@ const CHEST_GIFTS = SHOP.filter((i) => i.price <= 50).map((i) => i.id);
 type Screen =
   | { name: 'profiles' }
   | { name: 'hub' }
-  | { name: 'phonics' }
+  | { name: 'phonics'; unit?: number }
   | { name: 'level'; level: Level; run: number }
   | { name: 'vocabSets'; mode: VocabMode }
   | { name: 'vocabRun'; mode: VocabMode; set: number; run: number }
@@ -125,7 +125,11 @@ export default function App() {
         />
       );
     case 'phonics':
-      return <PhonicsLevels avatar={avatar} onBack={hub} onStart={startLevel} />;
+      return screen.unit === undefined ? (
+        <PhonicsUnits avatar={avatar} onBack={hub} onOpen={(unit) => go({ name: 'phonics', unit })} />
+      ) : (
+        <PhonicsLevels avatar={avatar} unit={screen.unit} onBack={() => go({ name: 'phonics' })} onStart={startLevel} />
+      );
     case 'shop':
       return <Shop avatar={avatar} onBack={hub} />;
     case 'vocabSets':
@@ -138,7 +142,7 @@ export default function App() {
           key={screen.run}
           avatar={avatar}
           level={level}
-          onExit={() => go({ name: 'phonics' })}
+          onExit={() => go({ name: 'phonics', unit: level.unit })}
           onFinish={(firstTry) => {
             const stars = starsFor(firstTry);
             const coins = coinsFor(firstTry, QUESTIONS_PER_LEVEL);
@@ -148,7 +152,7 @@ export default function App() {
               name: 'result',
               stars,
               coins,
-              back: { name: 'phonics' },
+              back: { name: 'phonics', unit: level.unit },
               replay: () => startLevel(level),
               next: next ? () => startLevel(next) : undefined,
             });
@@ -335,16 +339,18 @@ function Hub({
   );
 }
 
-function PhonicsLevels({
+/** 發音：先選單元。前一個單元每一關都過了，下一個單元才打開。 */
+function PhonicsUnits({
   avatar,
   onBack,
-  onStart,
+  onOpen,
 }: {
   avatar: string;
   onBack: () => void;
-  onStart: (level: Level) => void;
+  onOpen: (unit: number) => void;
 }) {
-  const profile = getProfile(avatar);
+  const stars = getProfile(avatar).stars;
+  const passed = (unit: number) => levels.filter((l) => l.unit === unit).every((l) => stars[l.id] > 0);
   return (
     <div className="screen">
       <header className="topbar">
@@ -353,10 +359,58 @@ function PhonicsLevels({
         </button>
         <span className="mode-icon">🔤</span>
       </header>
-      <div className="levels">
-        {levels.map((level, i) => {
+      <div className="units">
+        {units.map((unit, i) => {
+          const mine = levels.filter((l) => l.unit === unit);
+          const locked = i > 0 && !passed(units[i - 1]);
+          const got = mine.reduce((sum, l) => sum + (stars[l.id] ?? 0), 0);
+          const shown = [...new Set(letters.filter((l) => l.unit === unit).map((l) => showOf(l.letter)))];
+          return (
+            <button
+              key={unit}
+              className={'unit-btn' + (locked ? ' locked' : '') + (passed(unit) ? ' passed' : '')}
+              disabled={locked}
+              onClick={() => onOpen(unit)}
+              aria-label={`第 ${unit} 單元`}
+            >
+              <span className="unit-num">{locked ? '🔒' : unit}</span>
+              <span className="unit-letters letter">{shown.join(' ')}</span>
+              <span className="unit-stars">
+                ⭐ {got}/{mine.length * 3}
+              </span>
+            </button>
+          );
+        })}
+      </div>
+    </div>
+  );
+}
+
+function PhonicsLevels({
+  avatar,
+  unit,
+  onBack,
+  onStart,
+}: {
+  avatar: string;
+  unit: number;
+  onBack: () => void;
+  onStart: (level: Level) => void;
+}) {
+  const profile = getProfile(avatar);
+  const mine = levels.filter((l) => l.unit === unit);
+  return (
+    <div className="screen">
+      <header className="topbar">
+        <button className="round" onClick={onBack} aria-label="回單元選單">
+          ◀
+        </button>
+        <span className="mode-icon">🔤 {unit}</span>
+      </header>
+      <div className={'levels' + (mine.length > 4 ? ' many' : '')}>
+        {mine.map((level, i) => {
           const stars = profile.stars[level.id] ?? 0;
-          const locked = i > 0 && !(profile.stars[levels[i - 1].id] > 0);
+          const locked = i > 0 && !(profile.stars[mine[i - 1].id] > 0);
           return (
             <button
               key={level.id}
@@ -365,7 +419,7 @@ function PhonicsLevels({
               onClick={() => onStart(level)}
               aria-label={`第 ${i + 1} 關`}
             >
-              <span className="letter">{locked ? '🔒' : level.hero}</span>
+              <span className={'letter len' + showOf(level.hero).length}>{locked ? '🔒' : showOf(level.hero)}</span>
               <span className="level-stars">
                 {[1, 2, 3].map((n) => (
                   <span key={n} className={n <= stars ? 'star on' : 'star'}>

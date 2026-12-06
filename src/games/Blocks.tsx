@@ -1,5 +1,5 @@
 import { useEffect, useRef, useState } from 'react';
-import { letterClip, praiseClip, promptClip, wordClip, type Word } from '../data';
+import { letterClip, praiseClip, promptClip, showOf, wordClip, type Word } from '../data';
 import { chime, playSeq } from '../lib/audio';
 import Zhuyin from '../Zhuyin';
 
@@ -117,15 +117,17 @@ export default function Blocks({ word, tray, hint, intro, onAttempt, onDone }: P
         <span className="picture-speaker">🔊</span>
       </button>
 
-      <div className={'slots' + (solved ? ' solved' : '')}>
+      <div className={'slots n' + word.sounds.length + (solved ? ' solved' : '')}>
         {word.sounds.map((s, i) => (
           <div key={i} className={'slot' + (filled[i] ? ' filled' : '')} data-slot={i}>
-            <span className={'letter' + (filled[i] ? '' : ' ghost')}>{filled[i] || hint[i] ? s : ''}</span>
+            <span className={'letter len' + showOf(s).length + (filled[i] ? '' : ' ghost')}>
+              {filled[i] || hint[i] ? showOf(s) : ''}
+            </span>
           </div>
         ))}
       </div>
 
-      <div className="tray">
+      <div className={'tray n' + tray.length}>
         {tray.map((letter, id) => {
           const dragging = drag?.id === id;
           return (
@@ -142,9 +144,9 @@ export default function Blocks({ word, tray, hint, intro, onAttempt, onDone }: P
               onPointerMove={onPointerMove}
               onPointerUp={onPointerUp}
               onPointerCancel={() => setDrag(null)}
-              aria-label={letter}
+              aria-label={showOf(letter)}
             >
-              <span className="letter">{letter}</span>
+              <span className={'letter len' + showOf(letter).length}>{showOf(letter)}</span>
             </button>
           );
         })}

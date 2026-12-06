@@ -1,17 +1,25 @@
 # 素材來源與授權
 
-## 字母音（s、a、t、p、i、n、m、d）
+## 字母音（發音模式的 39 個錄音）
 
-`public/audio/letters/` 底下的所有檔案，原始試聽檔在 `raw-audio/freesound/`
+`public/audio/letters/` 底下除了 `b.wav` 以外的所有檔案，原始試聽檔在 `raw-audio/freesound/`
 
 - 來源：Freesound「English Phonemes」by margo_heston
   <https://freesound.org/people/margo_heston/packs/12249/>
-  （Ss.wav 193272、Aah.wav 193265、Tt.wav 193273、Pp.wav 193284、Ih.wav 193277、
-  Nn.wav 193280、Mm.wav 193281、D.wav 193268）
 - 授權：Creative Commons Attribution-NonCommercial 4.0（**不可商用**；必須標示作者）
   <https://creativecommons.org/licenses/by-nc/4.0/>
 - 修改：用試聽版 MP3 解碼、混成單聲道、只留有聲音的區段、淡入淡出、調整音量
   （`scripts/import-freesound.mjs`）
+- 對照（我們的檔名 ← 原始檔名 與 Freesound 編號）：
+  s Ss 193272、a Aah 193265、t Tt 193273、p Pp 193284、i Ih 193277、n Nn 193280、
+  m Mm 193281、d D 193268、g G 193279、o Ahh 193264、k K 193283、e Eh 193266、
+  u Uh 193318、r Rr 193275、h Hh 193278、f Ff 193270、l Ll 193282、j Jj 193276、
+  v Vvv 193322、w Wuh 193326、x kss 193323、y Yyuh 193324、z Zzz 193321、qu Qu 193274、
+  sh Shh 193312、ch Ch 193305、th Th 193320、ng Nng 193310、ai Ay 193262、ee Ee 193267、
+  igh Aye 193269、oa Ohh 193285、oo Ooo 193309、oo2 oo 193319、ar Arr 193307、
+  ur Err 193304、ow Oww 193308、oi Oy 193313、ue Ewe 193271
+- 這個音檔包沒有 b 的錄音：`b.wav` 是 Windows 語音合成的暫用檔，要另外找真人錄音換掉。
+- 原始檔名對應哪個音是照檔名判斷的，沒有逐一聽過確認。
 
 如果這個遊戲之後要收費或放廣告，這些檔案必須換掉。
 

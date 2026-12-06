@@ -1,5 +1,5 @@
 import { useEffect, useRef, useState } from 'react';
-import { letterClip, praiseClip, promptClip } from '../data';
+import { letterClip, praiseClip, promptClip, showOf } from '../data';
 import { chime, playSeq } from '../lib/audio';
 
 type Props = {
@@ -70,9 +70,9 @@ export default function Bubbles({ target, options, intro, onAttempt, onDone }: P
             }
             style={{ animationDelay: `${-i * 0.7}s` }}
             onClick={() => poke(letter, i)}
-            aria-label={letter}
+            aria-label={showOf(letter)}
           >
-            <span className="letter">{letter}</span>
+            <span className={'letter len' + showOf(letter).length}>{showOf(letter)}</span>
           </button>
         ))}
       </div>

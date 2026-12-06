@@ -1,4 +1,4 @@
-import { letters, words, type Level, type Word } from '../data';
+import { letters, sameSound, words, type Level, type Word } from '../data';
 import type { SoundStat } from './storage';
 
 export type Question =
@@ -32,9 +32,21 @@ function weightedPick<T>(items: T[], w: (t: T) => number): T {
 }
 
 export function buildLevel(level: Level, stats: Record<string, SoundStat>): Question[] {
-  // 泡泡的干擾項與積木的多餘字母只用這個單元教的字母
-  const all = letters.filter((l) => l.unit <= level.unit).map((l) => l.letter);
+  // 泡泡的干擾項與積木的多餘字母：這個單元的音優先，不夠再用前面單元教過的
+  const mine = letters.filter((l) => l.unit === level.unit).map((l) => l.letter);
+  const earlier = letters.filter((l) => l.unit < level.unit).map((l) => l.letter);
+  const all = [...mine, ...earlier];
   const half = QUESTIONS_PER_LEVEL / 2;
+  /** 挑 n 個跟 avoid 裡每個音都分得出來、彼此也分得出來的音 */
+  const distractors = (avoid: string[], n: number): string[] => {
+    const picked: string[] = [];
+    for (const l of [...shuffle(mine), ...shuffle(earlier)]) {
+      if (picked.length >= n) break;
+      if ([...avoid, ...picked].some((x) => sameSound(x, l))) continue;
+      picked.push(l);
+    }
+    return picked;
+  };
 
   // 聽音戳泡泡：一半是這一關的主角字母，另一半從這個單元的其他字母裡抽
   // （答對率低的音權重高），而且同一關裡盡量不重複，才不會整關都在找同一個字母。
@@ -44,23 +56,25 @@ export function buildLevel(level: Level, stats: Record<string, SoundStat>): Ques
       targets.push(level.hero);
       continue;
     }
-    const others = all.filter((l) => l !== level.hero);
-    const fresh = others.filter((l) => !targets.includes(l));
+    // 第一個從這個單元抽，第二個從所有教過的音裡抽（順便複習前面的單元）
+    const from = i === half / 2 && mine.length > 1 ? mine : all;
+    const others = from.filter((l) => l !== level.hero);
+    const fresh = others.filter((l) => !targets.some((t) => sameSound(t, l)));
     targets.push(weightedPick(fresh.length ? fresh : others, (l) => weight(stats[l])));
   }
   const bubbles: Question[] = shuffle(targets).map((target) => ({
     kind: 'bubbles',
     target,
-    options: shuffle([target, ...shuffle(all.filter((l) => l !== target)).slice(0, level.bubbles - 1)]),
+    options: shuffle([target, ...distractors([target], level.bubbles - 1)]),
   }));
 
   // 拼字積木：優先含主角字母的字。為了讓圖片一看就懂，單字會用到還沒教的字母，
   // 那些格子一律顯示淡淡的提示字母；前兩關連學過的字母也提示，後兩關不提示且多一個干擾字母。
-  const pool = shuffle(words).sort(
-    (a, b) => Number(b.sounds.includes(level.hero)) - Number(a.sounds.includes(level.hero)),
-  );
+  // 先用這個單元的字，不夠再拿前面單元的字來補。
+  const rank = (w: Word) => Number(w.sounds.includes(level.hero)) * 2 + Number(w.unit === level.unit);
+  const pool = shuffle(words.filter((w) => w.unit <= Math.max(level.unit, 1))).sort((a, b) => rank(b) - rank(a));
   const blocks: Question[] = shuffle(pool.slice(0, half)).map((word) => {
-    const extra = level.hint ? [] : shuffle(all.filter((l) => !word.sounds.includes(l))).slice(0, 1);
+    const extra = level.hint ? [] : distractors(word.sounds, 1);
     return {
       kind: 'blocks',
       word,
