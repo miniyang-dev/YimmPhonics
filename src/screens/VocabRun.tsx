@@ -43,8 +43,10 @@ export default function VocabRun({ learn, items, onExit, onWrong, onRight, onFin
 
   const count = learning && learn ? learn.length : questions.length;
   const at = learning ? card : index;
+  // 這一題是哪種練習（看單字卡的時候用第一題的）
+  const kind = (learning ? questions[0] : questions[index])?.mode ?? 'cards';
   return (
-    <div className="screen">
+    <div className={'screen play k-' + kind}>
       <header className="topbar">
         <button className="round" onClick={onExit} aria-label="離開">
           🏠
@@ -54,6 +56,9 @@ export default function VocabRun({ learn, items, onExit, onWrong, onRight, onFin
             <span key={i} className={'dot' + (i < at ? ' done' : i === at ? ' now' : '') + (learning ? ' learn' : '')} />
           ))}
         </div>
+        <span className="play-kind emoji" aria-hidden="true">
+          {kind === 'listen' ? '👂' : '📖'}
+        </span>
       </header>
       {learning && learn ? (
         <LearnCard
@@ -85,7 +90,7 @@ function LearnCard({
     void playSeq([say(word)]);
   }, [word]);
   return (
-    <div className="game">
+    <div className="game learn">
       <button className="vocab-card" onClick={() => void playSeq([say(word)])} aria-label={`${word.word}，再聽一次`}>
         {word.plain ? null : photoOf(word.word) ? (
           <img className="vocab-photo" src={photoOf(word.word)} alt="" draggable={false} />

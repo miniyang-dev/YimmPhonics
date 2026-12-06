@@ -2089,3 +2089,242 @@ button {
     font-size: 18px;
   }
 }
+
+/* ---------- 遊戲進行中的畫面：跟選單同一套骨架 ----------
+   上面一列是「離開＋進度＋現在是哪種練習」，下面一塊淺色的舞台。
+   舞台不上色，答對的綠色和搖晃才看得清楚；練習的顏色只留在右上角的記號。 */
+.play {
+  --tint: rgba(255, 255, 255, 0.5);
+  gap: 12px;
+}
+.play.k-phonics {
+  --tint: #ffe7a0;
+}
+.play.k-listen {
+  --tint: #c9efd3;
+}
+.play.k-cards {
+  --tint: #ffd6ca;
+}
+.play .topbar {
+  width: min(100%, 1040px);
+  margin: 0 auto;
+  flex: none;
+  gap: 12px;
+}
+.play .dots {
+  flex-wrap: wrap;
+  justify-content: center;
+  min-width: 0;
+  padding: 10px 16px;
+  border-radius: 999px;
+  background: rgba(255, 255, 255, 0.5);
+}
+.play-kind {
+  flex: none;
+  width: 60px;
+  height: 60px;
+  border-radius: 50%;
+  background: var(--tint);
+  display: grid;
+  place-items: center;
+  font-size: 32px;
+}
+.play .game {
+  width: min(100%, 1040px);
+  margin: 0 auto;
+  padding: 20px 16px;
+  border-radius: 40px;
+  background: rgba(255, 255, 255, 0.4);
+}
+
+/* 結算：自己的角色、星星、金幣、接下來去哪 */
+.result-card {
+  --result-char: min(20vw, 90px);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 20px;
+  padding: 32px 24px 28px;
+  border-radius: 44px;
+  background: rgba(255, 255, 255, 0.5);
+  max-width: 100%;
+}
+.result-me {
+  padding-top: 12px;
+  line-height: 0;
+}
+.result-main {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 20px;
+}
+.result-card .star.big {
+  font-size: min(20vw, 110px);
+  line-height: 1;
+}
+.result-card .result-coins {
+  padding: 6px 22px;
+  border-radius: 999px;
+  background: var(--card);
+  font-size: 34px;
+  font-variant-numeric: tabular-nums;
+}
+
+@media (orientation: landscape) and (min-width: 720px) {
+  /* 橫放：題目在左，作答在右 */
+  .play .game {
+    flex-direction: row;
+    max-height: 620px;
+    margin: auto;
+    padding: 24px 32px;
+    gap: 32px;
+  }
+  .play .speaker {
+    width: min(22vh, 168px);
+    height: min(22vh, 168px);
+    font-size: min(10vh, 78px);
+  }
+  .play .choices {
+    width: min(46%, 460px);
+  }
+  .play .bubbles {
+    max-width: 62%;
+  }
+  .play .vocab-card {
+    min-width: min(38vw, 400px);
+    max-width: 48%;
+  }
+  /* 單字卡：上一個、卡片、下一個排成一排 */
+  .play .game.learn .result-actions {
+    display: contents;
+  }
+  .play .game.learn .result-actions .round:first-child {
+    order: -1;
+  }
+  .play .game.learn .vocab-card {
+    max-width: 60%;
+  }
+  /* 拼字積木：圖在左，格子和積木在右 */
+  .play .game.blocks {
+    display: grid;
+    grid-template-columns: auto minmax(0, 1fr);
+    grid-template-areas: 'pic slots' 'pic tray';
+    align-items: center;
+    justify-items: center;
+    column-gap: 40px;
+    row-gap: 28px;
+    align-content: center;
+  }
+  .play .game.blocks .picture {
+    grid-area: pic;
+    margin-left: 24px;
+  }
+  .play .game.blocks .slots {
+    grid-area: slots;
+    align-self: end;
+  }
+  .play .game.blocks .tray {
+    grid-area: tray;
+    align-self: start;
+  }
+  .result-card {
+    --result-char: min(12vw, 26vh, 130px);
+    flex-direction: row;
+    gap: 48px;
+    padding: 40px 56px;
+  }
+  .result-me {
+    padding-top: 0;
+  }
+}
+@media (orientation: landscape) and (max-height: 520px) {
+  .play .game {
+    padding: 8px 20px;
+  }
+  .result-card {
+    padding: 16px 32px;
+    gap: 28px;
+  }
+  .result-main {
+    gap: 10px;
+  }
+  .result-card .star.big {
+    font-size: min(22vh, 90px);
+  }
+}
+/* 手機直放：進度點縮小，盡量排成一列 */
+@media (max-width: 599px) {
+  .play .topbar {
+    gap: 8px;
+  }
+  .play .dots {
+    gap: 5px;
+    padding: 8px 12px;
+  }
+  .play .dot {
+    width: 12px;
+    height: 12px;
+  }
+  .play-kind {
+    width: 44px;
+    height: 44px;
+    font-size: 24px;
+  }
+}
+/* 手機橫放：高度很少，圖和積木跟著高度縮 */
+@media (orientation: landscape) and (max-height: 520px) {
+  .play .picture {
+    padding: 10px 14px 8px;
+    gap: 6px;
+    font-size: min(24vh, 110px);
+  }
+  .play .picture-photo {
+    width: min(30vw, 46vh);
+    height: min(22vw, 33vh);
+  }
+  .play .picture .zhuyin {
+    font-size: min(9vh, 36px);
+  }
+  .play .slots .slot,
+  .play .tray .tile {
+    width: min(11vw, 23vh, 104px);
+    height: min(11vw, 23vh, 104px);
+    font-size: min(7.5vw, 15vh, 72px);
+  }
+  .play .game.blocks {
+    row-gap: 12px;
+  }
+  .play .vocab-photo {
+    width: min(34vw, 50vh);
+    height: min(24vw, 34vh);
+  }
+  .play .vocab-card {
+    padding: 12px 20px 10px;
+    gap: 6px;
+  }
+  .play .vocab-word {
+    font-size: min(15vh, 76px);
+  }
+  .play .vocab-card .zhuyin {
+    font-size: min(10vh, 48px);
+  }
+  .play .choice {
+    min-height: min(84px, 20vh);
+  }
+}
+/* 手機直放：結算的三顆按鈕要排得進卡片 */
+@media (max-width: 599px) {
+  .result-card {
+    padding: 28px 16px 24px;
+  }
+  .result-card .result-actions {
+    gap: 16px;
+  }
+  .result-card .round.large {
+    width: 84px;
+    height: 84px;
+    font-size: 40px;
+  }
+}

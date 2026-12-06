@@ -269,6 +269,7 @@ export default function App() {
     case 'result':
       return (
         <Result
+          avatar={avatar}
           stars={screen.stars}
           coins={screen.coins}
           // 一次玩幾輪就請他休息（家長可以調；0 是不提醒）
@@ -619,7 +620,7 @@ function LevelScreen({
   };
 
   return (
-    <div className="screen">
+    <div className="screen play k-phonics">
       <header className="topbar">
         <button className="round" onClick={onExit} aria-label="離開">
           🏠
@@ -629,6 +630,9 @@ function LevelScreen({
             <span key={i} className={'dot' + (i < index ? ' done' : i === index ? ' now' : '')} />
           ))}
         </div>
+        <span className="play-kind emoji" aria-hidden="true">
+          🔤
+        </span>
       </header>
       {q.kind === 'bubbles' ? (
         <Bubbles key={index} target={q.target} options={q.options} intro={intro} onAttempt={onAttempt} onDone={onDone} />
@@ -640,6 +644,7 @@ function LevelScreen({
 }
 
 function Result({
+  avatar,
   stars,
   coins,
   rest,
@@ -648,6 +653,7 @@ function Result({
   onReplay,
   onNext,
 }: {
+  avatar: string;
   stars: number;
   coins: number;
   rest: boolean;
@@ -662,31 +668,38 @@ function Result({
 
   return (
     <div className="screen center">
-      <div className="result-stars">
-        {[1, 2, 3].map((n) => (
-          <span key={n} className={n <= stars ? 'star big on' : 'star big'} style={{ animationDelay: `${n * 0.25}s` }}>
-            ★
-          </span>
-        ))}
-      </div>
-      <div className="result-coins" aria-label={`得到 ${coins} 個金幣`}>
-        +{coins} 🪙
-      </div>
-      {rest && <div className="rest">🌙</div>}
-      <div className="result-actions">
-        <button className="round large" onClick={rest ? onHome : onBack} aria-label={rest ? '回首頁' : '回選單'}>
-          🏠
-        </button>
-        {!rest && onReplay && (
-          <button className="round large" onClick={onReplay} aria-label="再玩一次">
-            🔁
-          </button>
-        )}
-        {!rest && onNext && (
-          <button className="round large primary" onClick={onNext} aria-label="下一關">
-            ▶
-          </button>
-        )}
+      <div className="result-card">
+        <div className="result-me">
+          <Character avatar={avatar} size="var(--result-char)" />
+        </div>
+        <div className="result-main">
+          <div className="result-stars">
+            {[1, 2, 3].map((n) => (
+              <span key={n} className={n <= stars ? 'star big on' : 'star big'} style={{ animationDelay: `${n * 0.25}s` }}>
+                ★
+              </span>
+            ))}
+          </div>
+          <div className="result-coins" aria-label={`得到 ${coins} 個金幣`}>
+            +{coins} 🪙
+          </div>
+          {rest && <div className="rest">🌙</div>}
+          <div className="result-actions">
+            <button className="round large" onClick={rest ? onHome : onBack} aria-label={rest ? '回首頁' : '回選單'}>
+              🏠
+            </button>
+            {!rest && onReplay && (
+              <button className="round large" onClick={onReplay} aria-label="再玩一次">
+                🔁
+              </button>
+            )}
+            {!rest && onNext && (
+              <button className="round large primary" onClick={onNext} aria-label="下一關">
+                ▶
+              </button>
+            )}
+          </div>
+        </div>
       </div>
     </div>
   );

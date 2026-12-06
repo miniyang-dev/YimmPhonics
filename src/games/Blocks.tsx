@@ -116,7 +116,7 @@ export default function Blocks({ word, tray, hint, intro, onAttempt, onDone }: P
   };
 
   return (
-    <div className="game">
+    <div className="game blocks">
       <button className="picture" onClick={() => void playSeq([wordClip(word)])} aria-label="再聽一次">
         {photoOf(word.word) ? (
           <img className="picture-photo" src={photoOf(word.word)} alt="" draggable={false} />
