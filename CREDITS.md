@@ -2,7 +2,7 @@
 
 ## 字母音（發音模式的 39 個錄音）
 
-`public/audio/letters/` 底下除了 `b.wav` 以外的所有檔案，原始試聽檔在 `raw-audio/freesound/`
+`public/audio/letters/` 底下除了 `b.wav`、`or.wav`、`air.wav`、`ear.wav` 以外的所有檔案，原始試聽檔在 `raw-audio/freesound/`
 
 - 來源：Freesound「English Phonemes」by margo_heston
   <https://freesound.org/people/margo_heston/packs/12249/>
@@ -18,10 +18,23 @@
   sh Shh 193312、ch Ch 193305、th Th 193320、ng Nng 193310、ai Ay 193262、ee Ee 193267、
   igh Aye 193269、oa Ohh 193285、oo Ooo 193309、oo2 oo 193319、ar Arr 193307、
   ur Err 193304、ow Oww 193308、oi Oy 193313、ue Ewe 193271
-- 這個音檔包沒有 b 的錄音：`b.wav` 是 Windows 語音合成的暫用檔，要另外找真人錄音換掉。
+- 這個音檔包沒有 b、or、air、ear，這四個另外處理（見下面）。
 - 原始檔名對應哪個音是照檔名判斷的，沒有逐一聽過確認。
 
 如果這個遊戲之後要收費或放廣告，這些檔案必須換掉。
+
+## b 的音（`public/audio/letters/b.wav`）
+
+- 來源：Freesound「[b] - Voiced bilabial plosive.wav」by ipapronunciations，CC0（公眾領域）
+  <https://freesound.org/people/ipapronunciations/sounds/640377/>
+  原始試聽檔在 `raw-audio/freesound-ipa/b.mp3`
+- 原始錄音念的是 [ba aba]；`scripts/import-onset.mjs` 只留第一個音節開頭約 0.13 秒並淡出，
+  當作單獨的 b。和其他字母音不是同一位錄音者，切出來的效果沒有聽過確認。
+
+## or、air、ear（`public/audio/letters/or.wav` 等）
+
+找不到單獨的真人錄音。這三個音本身就是英文字，所以用 Windows 語音合成直接念
+「or」「air」「ear」當暫用檔（`scripts/gen-audio.ps1`）。
 
 ## 其他音檔
 

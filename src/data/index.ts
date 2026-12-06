@@ -6,7 +6,16 @@ import type { Clip } from '../lib/audio';
  * 同樣寫法但不同音的（長的 oo 和短的 oo）代號不同，用 show 指定畫面上顯示什麼。
  * 不同寫法但同一個音的（c、k、ck）共用同一個音檔。
  */
-export type Letter = { letter: string; show?: string; ipa: string; audio: string; tts: string; unit: number };
+export type Letter = {
+  letter: string;
+  show?: string;
+  ipa: string;
+  audio: string;
+  tts: string;
+  /** 這個音本身就是一個英文字（or、air、ear）：產生暫用音檔時直接念這個字 */
+  say?: string;
+  unit: number;
+};
 export type Word = {
   word: string;
   /** 拼這個字要用的積木（音的代號），一塊一個音 */

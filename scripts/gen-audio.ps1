@@ -23,7 +23,9 @@ function Ssml([string]$lang, [string]$body) {
 }
 
 foreach ($l in $data.letters) {
-  $body = "<prosody rate='-20%'><phoneme alphabet='ipa' ph='$($l.ipa)'>$($l.letter)</phoneme></prosody>"
+  # 有 say 的音（or、air、ear）本身就是一個字，直接念那個字比用音標合成可靠
+  if ($l.say) { $body = "<prosody rate='-20%'>$($l.say)</prosody>" }
+  else { $body = "<prosody rate='-20%'><phoneme alphabet='ipa' ph='$($l.ipa)'>$($l.letter)</phoneme></prosody>" }
   Save-Speech (Join-Path $out "letters/$($l.audio)") (Ssml 'en-US' $body)
 }
 foreach ($w in $data.words) {

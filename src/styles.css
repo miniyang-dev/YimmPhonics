@@ -1219,3 +1219,17 @@ button {
 .units {
   align-content: safe center;
 }
+.quest-hint {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  margin-top: -6px;
+  font-size: min(4.6vw, 20px);
+  opacity: 0.75;
+}
+.quest-hint b {
+  font-size: 1.3em;
+}
+.quest-hint .zhuyin {
+  font-size: inherit;
+}

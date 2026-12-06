@@ -295,6 +295,18 @@ function Hub({
           </span>
           <span className="quest-chest">{daily.claimed ? '✅' : '🎁'}</span>
         </button>
+        {!questDone && (
+          <div className="quest-hint">
+            <Zhuyin text="再玩" zhuyin="ㄗㄞˋ ㄨㄢˊ" />
+            <b>{QUEST_ROUNDS - daily.rounds}</b>
+            <Zhuyin text="次開寶箱" zhuyin="ㄘˋ ㄎㄞ ㄅㄠˇ ㄒㄧㄤ" />
+          </div>
+        )}
+        {questDone && !daily.claimed && (
+          <div className="quest-hint">
+            <Zhuyin text="點寶箱打開" zhuyin="ㄉㄧㄢˇ ㄅㄠˇ ㄒㄧㄤ ㄉㄚˇ ㄎㄞ" />
+          </div>
+        )}
         <div className="hub-modes">
           {MODES.map((m) => (
             <button key={m.zh} className="hub-mode" onClick={() => onOpen(m.screen)}>
