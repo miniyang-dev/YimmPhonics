@@ -1,6 +1,14 @@
 // 5000 個基礎單字（scripts/build-vocab.mjs 從 ECDICT 產生）。資料約 190KB，用到單字模式時才載入。
 
-export type VocabWord = { word: string; ipa: string; zh: string; zhuyin: string; emoji?: string };
+export type VocabWord = {
+  word: string;
+  ipa: string;
+  zh: string;
+  zhuyin: string;
+  emoji?: string;
+  /** 不要配圖（家長自己改了中文意思，原本的照片可能對不上） */
+  plain?: boolean;
+};
 
 /** 一組幾個字 */
 export const SET_SIZE = 10;

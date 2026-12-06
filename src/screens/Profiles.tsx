@@ -1,17 +1,21 @@
-import { useRef, useState } from 'react';
+import { useEffect, useRef, useState } from 'react';
 import { letters, levels, promptClip, showOf } from '../data';
 import { playSeq, setVolume } from '../lib/audio';
 import { loadPhotoCredits, photoCount, type PhotoCredit } from '../lib/photos';
+import { SPECIAL_MAX, SPECIAL_ROUND, parseSpecial, resolveSpecial, type SpecialWord } from '../lib/special';
+import { loadVocab } from '../lib/vocab';
 import {
   AVATARS,
   questDone,
   addProfile,
   getProfile,
   getRestAfter,
+  getSpecialText,
   getVolume,
   listProfiles,
   removeProfile,
   saveRestAfter,
+  saveSpecialText,
   saveVolume,
   today,
   totalStars,
@@ -180,6 +184,8 @@ function ParentSettings({
           </p>
         </section>
 
+        <SpecialWords />
+
         <section>
           <h3>小朋友（{kids.length} 位）</h3>
           <div className="kid-list">
@@ -345,6 +351,59 @@ function PhotoCredits() {
         <button className="kid-more" onClick={() => void loadPhotoCredits().then(setCredits)}>
           顯示每張照片的作者與授權
         </button>
+      )}
+    </section>
+  );
+}
+
+/** 安親班練習：家長指定幾個字，首頁會多一個入口只考這幾個字 */
+function SpecialWords() {
+  const [text, setText] = useState(getSpecialText);
+  const [words, setWords] = useState<SpecialWord[]>([]);
+  useEffect(() => {
+    let alive = true;
+    void loadVocab().then((all) => alive && setWords(resolveSpecial(parseSpecial(text), all)));
+    return () => {
+      alive = false;
+    };
+  }, [text]);
+  const noZh = words.filter((w) => !w.zh);
+  return (
+    <section>
+      <h3>安親班練習的單字{words.length > 0 ? `（${words.length} 個）` : ''}</h3>
+      <textarea
+        className="special-input"
+        rows={5}
+        value={text}
+        placeholder={'一行一個英文字，例如：\napple\nschool\nkoala=無尾熊'}
+        onChange={(e) => {
+          setText(e.target.value);
+          saveSpecialText(e.target.value);
+        }}
+        autoCapitalize="off"
+        autoCorrect="off"
+        spellCheck={false}
+        aria-label="安親班練習的單字"
+      />
+      {words.length > 0 && (
+        <ul className="special-list">
+          {words.map((w) => (
+            <li key={w.word} className={w.zh ? '' : 'warn'}>
+              <b className="en">{w.word}</b>
+              <span>{w.zh || '沒有中文'}</span>
+              {!w.known && w.zh && <small>自訂</small>}
+            </li>
+          ))}
+        </ul>
+      )}
+      <p className="hint">
+        有字的時候，首頁會出現「🌟 安親班練習」，只用這幾個字出題：先看單字卡，再做聽音選字和看字選中文。一輪最多考{' '}
+        {SPECIAL_ROUND} 個字（超過就每次隨機挑），清單最多 {SPECIAL_MAX} 個字。清空就會收起入口。
+      </p>
+      {noZh.length > 0 && (
+        <p className="hint warn">
+          {noZh.map((w) => w.word).join('、')} 不在 5000 字詞庫裡，只會出聽音題。要考中文意思請寫成「{noZh[0].word}=中文」。
+        </p>
       )}
     </section>
   );

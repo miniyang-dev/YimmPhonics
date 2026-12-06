@@ -87,7 +87,7 @@ function LearnCard({
   return (
     <div className="game">
       <button className="vocab-card" onClick={() => void playSeq([say(word)])} aria-label={`${word.word}，再聽一次`}>
-        {photoOf(word.word) ? (
+        {word.plain ? null : photoOf(word.word) ? (
           <img className="vocab-photo" src={photoOf(word.word)} alt="" draggable={false} />
         ) : (
           word.emoji && <span className="vocab-emoji emoji">{word.emoji}</span>

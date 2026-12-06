@@ -2,7 +2,7 @@
 
 export type SoundStat = { seen: number; correct: number };
 export type VocabMode = 'listen' | 'cards';
-export type Slot = 'hat' | 'item' | 'bg';
+export type Slot = 'hat' | 'item' | 'pal' | 'bg';
 export type Profile = {
   /** 發音關卡的星星 */
   stars: Record<string, number>;
@@ -30,7 +30,7 @@ export type Profile = {
 export type QuestKind = 'phonics' | 'listen' | 'cards';
 export const QUEST_KINDS: QuestKind[] = ['phonics', 'listen', 'cards'];
 export type ChestReward = { coins: number } | { item: string };
-type Store = { profiles: Record<string, Profile>; volume?: number; restAfter?: number };
+type Store = { profiles: Record<string, Profile>; volume?: number; restAfter?: number; special?: string };
 
 /** 預設玩幾輪就請他休息 */
 export const DEFAULT_REST_AFTER = 10;
@@ -90,6 +90,15 @@ export function getRestAfter(): number {
 export function saveRestAfter(n: number) {
   const s = load();
   s.restAfter = n;
+  save(s);
+}
+/** 安親班練習的單字清單（家長打的原文，解析在 lib/special.ts） */
+export function getSpecialText(): string {
+  return load().special ?? '';
+}
+export function saveSpecialText(text: string) {
+  const s = load();
+  s.special = text;
   save(s);
 }
 export function saveVolume(v: number) {

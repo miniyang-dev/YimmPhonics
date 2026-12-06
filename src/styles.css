@@ -882,6 +882,24 @@ button {
 .shop-tab .zhuyin {
   font-size: 22px;
 }
+/* 四個分頁在手機上排不下：圖示放上面、字縮小，四格平分 */
+@media (max-width: 560px) {
+  .shop-tabs {
+    gap: 6px;
+  }
+  .shop-tab {
+    flex: 1;
+    min-width: 0;
+    flex-direction: column;
+    justify-content: center;
+    gap: 2px;
+    padding: 6px 2px;
+    font-size: 24px;
+  }
+  .shop-tab .zhuyin {
+    font-size: 16px;
+  }
+}
 .shop-grid {
   flex: 1;
   min-height: 0;
@@ -1426,4 +1444,92 @@ button {
 .quest-todo {
   font-size: 1.25em;
   line-height: 1;
+}
+
+/* ---------- 安親班練習 ---------- */
+.hub-mode.review.special {
+  background: linear-gradient(135deg, #fff3c4, #ffe08a);
+}
+.hub-mode.review.special .review-count {
+  background: #f0a400;
+}
+.special-input {
+  width: 100%;
+  box-sizing: border-box;
+  padding: 10px 12px;
+  border: 2px solid #d5dde6;
+  border-radius: 14px;
+  font: inherit;
+  font-size: 18px;
+  line-height: 1.5;
+  resize: vertical;
+}
+.special-list {
+  list-style: none;
+  margin: 8px 0 0;
+  padding: 0;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+}
+.special-list li {
+  display: inline-flex;
+  align-items: baseline;
+  gap: 6px;
+  padding: 4px 10px;
+  border-radius: 999px;
+  background: #eef4fa;
+  font-size: 15px;
+}
+.special-list li.warn {
+  background: #ffe9d6;
+}
+.special-list small {
+  opacity: 0.6;
+}
+.hint.warn {
+  color: #b45309;
+}
+/* 多了一排入口時把按鈕壓矮一點，手機上才不用捲 */
+.hub-modes.more {
+  gap: 12px;
+}
+.hub-modes.more .hub-mode {
+  min-height: min(150px, 13vh);
+  gap: 4px;
+}
+.hub-modes.more .hub-mode.review {
+  min-height: min(84px, 8.5vh);
+}
+
+/* ---------- 商店：夥伴與更多背景 ---------- */
+.char-pal {
+  position: absolute;
+  left: -0.2em;
+  bottom: -0.04em;
+  font-size: 0.5em;
+}
+.char.bg-forest {
+  background: linear-gradient(#bfe8c8, #2e9e5b);
+}
+.char.bg-snow {
+  background: radial-gradient(circle at 50% 30%, #ffffff, #cfe9ff);
+}
+.char.bg-desert {
+  background: linear-gradient(#ffe9b8, #f0b35a);
+}
+.char.bg-sunset {
+  background: linear-gradient(#ffd08a, #ff8a65 60%, #c85aa8);
+}
+.char.bg-candy {
+  background: repeating-linear-gradient(45deg, #ffd6e8 0 12%, #fff 12% 24%);
+}
+.char.bg-lava {
+  background: radial-gradient(circle at 50% 80%, #ffd54a, #ff6b3d 55%, #8a2b2b);
+}
+.char.bg-space {
+  background: radial-gradient(circle at 70% 25%, #8f7bff, #2a1b6b 60%, #0e0a2e);
+}
+.char.bg-gold {
+  background: conic-gradient(#fff3b0, #ffd23f, #ffb300, #fff3b0, #ffd23f, #ffb300, #fff3b0);
 }

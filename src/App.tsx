@@ -18,6 +18,7 @@ import {
   getDaily,
   getProfile,
   getRestAfter,
+  getSpecialText,
   getVolume,
   listProfiles,
   recordSound,
@@ -34,6 +35,7 @@ import Profiles from './screens/Profiles';
 import Shop from './screens/Shop';
 import VocabRun, { type VocabItem } from './screens/VocabRun';
 import VocabSets from './screens/VocabSets';
+import { buildSpecialRound, parseSpecial, resolveSpecial } from './lib/special';
 
 setVolume(getVolume());
 
@@ -52,6 +54,7 @@ type Screen =
   | { name: 'vocabSets'; mode: VocabMode }
   | { name: 'vocabRun'; mode: VocabMode; set: number; run: number }
   | { name: 'review'; items: VocabItem[]; run: number }
+  | { name: 'special'; learn: VocabWord[]; items: VocabItem[]; known: Set<string>; run: number }
   | { name: 'shop' }
   | { name: 'result'; stars: number; coins: number; back: Screen; replay?: () => void; next?: () => void };
 
@@ -98,6 +101,23 @@ export default function App() {
       setScreen({ name: 'review', items, run: ++run.current });
     });
   };
+  /** 安親班練習：只用家長指定的那幾個字出題 */
+  const startSpecial = () => {
+    void loadVocab().then((all) => {
+      const words = resolveSpecial(parseSpecial(getSpecialText()), all);
+      if (words.length === 0) return;
+      const { learn, items } = buildSpecialRound(words, all);
+      setVocab(all);
+      setScreen({
+        name: 'special',
+        learn,
+        items,
+        // 錯字本只認得詞庫裡的字
+        known: new Set(words.filter((w) => w.known).map((w) => w.word)),
+        run: ++run.current,
+      });
+    });
+  };
   const finishRound = (coins: number, kind?: QuestKind) => {
     if (!avatar) return;
     addCoins(avatar, coins);
@@ -129,6 +149,7 @@ export default function App() {
           }}
           onOpen={go}
           onReview={startReview}
+          onSpecial={startSpecial}
         />
       );
     case 'phonics':
@@ -221,6 +242,30 @@ export default function App() {
           }}
         />
       );
+    case 'special': {
+      const { known } = screen;
+      return (
+        <VocabRun
+          key={screen.run}
+          learn={screen.learn}
+          items={screen.items}
+          onExit={hub}
+          onWrong={(item) => known.has(item.target.word) && recordVocabWrong(avatar, item.target.word, item.mode)}
+          onRight={(item, firstTry) => firstTry && clearVocabWrong(avatar, item.target.word)}
+          onFinish={(firstTry, total) => {
+            const coins = coinsFor(firstTry, total);
+            finishRound(coins);
+            setScreen({
+              name: 'result',
+              stars: vocabStars(firstTry, total),
+              coins,
+              back: { name: 'hub' },
+              replay: startSpecial,
+            });
+          }}
+        />
+      );
+    }
     case 'result':
       return (
         <Result
@@ -257,18 +302,22 @@ function Hub({
   onChangeAvatar,
   onOpen,
   onReview,
+  onSpecial,
 }: {
   avatar: string;
   onSwitch: () => void;
   onChangeAvatar: (to: string) => void;
   onOpen: (s: Screen) => void;
   onReview: () => void;
+  onSpecial: () => void;
 }) {
   const [picking, setPicking] = useState(false);
   const [reward, setReward] = useState<ChestReward | null>(null);
   const profile = getProfile(avatar);
   const coins = profile.coins ?? 0;
   const wrongCount = Object.keys(profile.wrong ?? {}).length;
+  // 家長有設定安親班練習的字才顯示入口
+  const specialCount = parseSpecial(getSpecialText()).length;
   const daily = getDaily(avatar);
   // 今日任務：發音、聽音選字、單字各過一關
   const questDone = isQuestDone(daily.done);
@@ -330,13 +379,20 @@ function Hub({
             <Zhuyin text="點寶箱打開" zhuyin="ㄉㄧㄢˇ ㄅㄠˇ ㄒㄧㄤ ㄉㄚˇ ㄎㄞ" />
           </div>
         )}
-        <div className="hub-modes">
+        <div className={'hub-modes' + (specialCount > 0 ? ' more' : '')}>
           {MODES.map((m) => (
             <button key={m.zh} className="hub-mode" onClick={() => onOpen(m.screen)}>
               <span className="emoji">{m.icon}</span>
               <Zhuyin text={m.zh} zhuyin={m.zhuyin} />
             </button>
           ))}
+          {specialCount > 0 && (
+            <button className="hub-mode review special" onClick={onSpecial} aria-label={`安親班練習：練習指定的 ${specialCount} 個字`}>
+              <span className="emoji">🌟</span>
+              <Zhuyin text="安親班練習" zhuyin="ㄢ ㄑㄧㄣ ㄅㄢ ㄌㄧㄢˋ ㄒㄧˊ" />
+              <span className="review-count">{specialCount}</span>
+            </button>
+          )}
           <button
             className={'hub-mode review' + (wrongCount === 0 ? ' empty' : '')}
             disabled={wrongCount === 0}
