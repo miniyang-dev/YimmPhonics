@@ -1,23 +1,13 @@
 # 素材來源與授權
 
-## 字母音（短母音 a、i）
+## 字母音（s、a、t、p、i、n、m、d）
 
-`public/audio/letters/a.wav`、`public/audio/letters/i.wav`
-
-- 來源：The Ohio State University, Intercultural English Language Programs — Interactive IPA Charts（English）
-  <https://ielp.ehe.osu.edu/sep/resources/interactive-ipa-charts/>
-- 作者：Audio and graphics created by Philip Neal Whitman for the Intercultural English Language
-  Programs' Spoken English Program at The Ohio State University, 2023.
-- 授權：Creative Commons Attribution-NonCommercial（**不可商用**；必須標示作者）
-- 修改：從 PDF 內嵌音訊取出、裁掉前後靜音、調整音量（`scripts/extract-osu-letters.py`）
-
-## 字母音（子音 s、t、p、n、m、d）
-
-`public/audio/letters/` 底下的 s、t、p、n、m、d，原始試聽檔在 `raw-audio/freesound/`
+`public/audio/letters/` 底下的所有檔案，原始試聽檔在 `raw-audio/freesound/`
 
 - 來源：Freesound「English Phonemes」by margo_heston
   <https://freesound.org/people/margo_heston/packs/12249/>
-  （Ss.wav 193272、Tt.wav 193273、Pp.wav 193284、Nn.wav 193280、Mm.wav 193281、D.wav 193268）
+  （Ss.wav 193272、Aah.wav 193265、Tt.wav 193273、Pp.wav 193284、Ih.wav 193277、
+  Nn.wav 193280、Mm.wav 193281、D.wav 193268）
 - 授權：Creative Commons Attribution-NonCommercial 4.0（**不可商用**；必須標示作者）
   <https://creativecommons.org/licenses/by-nc/4.0/>
 - 修改：用試聽版 MP3 解碼、混成單聲道、只留有聲音的區段、淡入淡出、調整音量
