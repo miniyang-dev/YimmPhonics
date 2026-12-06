@@ -78,6 +78,10 @@
     { "word": "tin", "sounds": ["t", "i", "n"], "zh": "罐頭", "zhuyin": "ㄍㄨㄢˋ ˙ㄊㄡ", "image": "🥫", "unit": 2 },
     { "word": "mad", "sounds": ["m", "a", "d"], "zh": "生氣", "zhuyin": "ㄕㄥ ㄑㄧˋ", "image": "😡", "unit": 2 },
     { "word": "dad", "sounds": ["d", "a", "d"], "zh": "爸爸", "zhuyin": "ㄅㄚˋ ˙ㄅㄚ", "image": "👨‍👧", "unit": 2 },
+    { "word": "sand", "sounds": ["s", "a", "n", "d"], "zh": "沙子", "zhuyin": "ㄕㄚ ˙ㄗ", "image": "🏖️", "unit": 2 },
+    { "word": "pants", "sounds": ["p", "a", "n", "t", "s"], "zh": "褲子", "zhuyin": "ㄎㄨˋ ˙ㄗ", "image": "👖", "unit": 2 },
+    { "word": "spin", "sounds": ["s", "p", "i", "n"], "zh": "旋轉", "zhuyin": "ㄒㄩㄢˊ ㄓㄨㄢˇ", "image": "🌀", "unit": 2 },
+    { "word": "pit", "sounds": ["p", "i", "t"], "zh": "坑洞", "zhuyin": "ㄎㄥ ㄉㄨㄥˋ", "image": "🕳️", "unit": 2 },
 
     { "word": "dog", "sounds": ["d", "o", "g"], "zh": "狗", "zhuyin": "ㄍㄡˇ", "image": "🐶", "unit": 3 },
     { "word": "cat", "sounds": ["c", "a", "t"], "zh": "貓", "zhuyin": "ㄇㄠ", "image": "🐱", "unit": 3 },
@@ -85,6 +89,11 @@
     { "word": "kid", "sounds": ["k", "i", "d"], "zh": "小孩", "zhuyin": "ㄒㄧㄠˇ ㄏㄞˊ", "image": "🧒", "unit": 3 },
     { "word": "pot", "sounds": ["p", "o", "t"], "zh": "鍋子", "zhuyin": "ㄍㄨㄛ ˙ㄗ", "image": "🍲", "unit": 3 },
     { "word": "cap", "sounds": ["c", "a", "p"], "zh": "鴨舌帽", "zhuyin": "ㄧㄚ ㄕㄜˊ ㄇㄠˋ", "image": "🧢", "unit": 3 },
+    { "word": "dig", "sounds": ["d", "i", "g"], "zh": "挖", "zhuyin": "ㄨㄚ", "image": "⛏️", "unit": 3 },
+    { "word": "mom", "sounds": ["m", "o", "m"], "zh": "媽媽", "zhuyin": "ㄇㄚ ˙ㄇㄚ", "image": "👩", "unit": 3 },
+    { "word": "stop", "sounds": ["s", "t", "o", "p"], "zh": "停", "zhuyin": "ㄊㄧㄥˊ", "image": "🛑", "unit": 3 },
+    { "word": "gas", "sounds": ["g", "a", "s"], "zh": "汽油", "zhuyin": "ㄑㄧˋ ㄧㄡˊ", "image": "⛽", "unit": 3 },
+    { "word": "dot", "sounds": ["d", "o", "t"], "zh": "點點", "zhuyin": "ㄉㄧㄢˇ ㄉㄧㄢˇ", "image": "⚫", "unit": 3 },
 
     { "word": "duck", "sounds": ["d", "u", "ck"], "zh": "鴨子", "zhuyin": "ㄧㄚ ˙ㄗ", "image": "🦆", "unit": 4 },
     { "word": "red", "sounds": ["r", "e", "d"], "zh": "紅色", "zhuyin": "ㄏㄨㄥˊ ㄙㄜˋ", "image": "🔴", "unit": 4 },
