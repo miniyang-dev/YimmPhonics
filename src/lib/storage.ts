@@ -33,7 +33,7 @@ export type ChestReward = { coins: number } | { item: string };
 type Store = { profiles: Record<string, Profile>; volume?: number; restAfter?: number };
 
 /** 預設玩幾輪就請他休息 */
-export const DEFAULT_REST_AFTER = 3;
+export const DEFAULT_REST_AFTER = 10;
 
 const KEY = 'yimm-phonics-v1';
 export const AVATARS = ['🐰', '🐻', '🐱', '🐶', '🐼', '🦊', '🐯', '🐸', '🐵', '🐧', '🦁', '🐨', '🐷', '🐮', '🐹', '🦄', '🐙', '🐢', '🦖', '🐳'];

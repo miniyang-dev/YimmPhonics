@@ -160,7 +160,7 @@ function ParentSettings({
         <section>
           <h3>一次玩幾輪就休息</h3>
           <div className="rest-row" role="radiogroup" aria-label="一次玩幾輪就休息">
-            {[2, 3, 4, 5, 6, 0].map((n) => (
+            {[3, 5, 8, 10, 15, 0].map((n) => (
               <button
                 key={n}
                 role="radio"
