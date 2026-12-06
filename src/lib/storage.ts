@@ -1,14 +1,14 @@
-// 進度存在裝置上（localStorage），用頭像區分不同小孩。
+// 進度與設定存在裝置上（localStorage）。小朋友用頭像區分，有幾個由家長在設定裡增減。
 
 export type SoundStat = { seen: number; correct: number };
 export type Profile = {
   stars: Record<string, number>;
   sounds: Record<string, SoundStat>;
 };
-type Store = { profiles: Record<string, Profile> };
+type Store = { profiles: Record<string, Profile>; volume?: number };
 
 const KEY = 'yimm-phonics-v1';
-export const AVATARS = ['🐰', '🐻', '🐱', '🐶', '🐼', '🦊'];
+export const AVATARS = ['🐰', '🐻', '🐱', '🐶', '🐼', '🦊', '🐯', '🐸', '🐵', '🐧', '🦁', '🐨', '🐷', '🐮', '🐹', '🦄', '🐙', '🐢', '🦖', '🐳'];
 
 function load(): Store {
   try {
@@ -25,6 +25,33 @@ function save(s: Store) {
   } catch {
     // 無痕模式等情況：只是不存進度
   }
+}
+
+/** 目前有哪些小朋友（依加入順序） */
+export function listProfiles(): string[] {
+  return Object.keys(load().profiles);
+}
+export function addProfile(avatar: string) {
+  const s = load();
+  if (!s.profiles[avatar]) {
+    s.profiles[avatar] = { stars: {}, sounds: {} };
+    save(s);
+  }
+}
+/** 連同進度一起刪掉，無法復原 */
+export function removeProfile(avatar: string) {
+  const s = load();
+  delete s.profiles[avatar];
+  save(s);
+}
+
+export function getVolume(): number {
+  return load().volume ?? 1;
+}
+export function saveVolume(v: number) {
+  const s = load();
+  s.volume = v;
+  save(s);
 }
 
 export function getProfile(avatar: string): Profile {
@@ -51,4 +78,12 @@ export function recordStars(avatar: string, levelId: string, stars: number) {
   update(avatar, (p) => {
     p.stars[levelId] = Math.max(p.stars[levelId] ?? 0, stars);
   });
+}
+
+/** 小朋友換動物：進度搬到新頭像，順序不變 */
+export function renameProfile(from: string, to: string) {
+  const s = load();
+  if (!s.profiles[from] || s.profiles[to]) return;
+  s.profiles = Object.fromEntries(Object.entries(s.profiles).map(([k, v]) => [k === from ? to : k, v]));
+  save(s);
 }

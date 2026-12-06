@@ -2,9 +2,21 @@ import { useEffect, useMemo, useRef, useState } from 'react';
 import { levels, promptClip, type Level } from './data';
 import Bubbles from './games/Bubbles';
 import Blocks from './games/Blocks';
-import { playSeq, stopAudio } from './lib/audio';
+import { playSeq, setVolume, stopAudio } from './lib/audio';
 import { buildLevel, starsFor } from './lib/quiz';
-import { AVATARS, getProfile, recordSound, recordStars, totalStars } from './lib/storage';
+import {
+  AVATARS,
+  getProfile,
+  getVolume,
+  listProfiles,
+  recordSound,
+  recordStars,
+  renameProfile,
+  totalStars,
+} from './lib/storage';
+import Profiles from './screens/Profiles';
+
+setVolume(getVolume());
 
 /** 一次玩幾關就請他休息（不做成停不下來的設計） */
 const LEVELS_PER_SITTING = 3;
@@ -39,7 +51,17 @@ export default function App() {
     );
   }
   if (screen.name === 'home') {
-    return <Home avatar={avatar} onSwitch={() => setScreen({ name: 'profiles' })} onStart={start} />;
+    return (
+      <Home
+        avatar={avatar}
+        onSwitch={() => setScreen({ name: 'profiles' })}
+        onChangeAvatar={(to) => {
+          renameProfile(avatar, to);
+          setAvatar(to);
+        }}
+        onStart={start}
+      />
+    );
   }
   if (screen.name === 'level') {
     return (
@@ -68,43 +90,23 @@ export default function App() {
   );
 }
 
-function Profiles({ onPick }: { onPick: (avatar: string) => void }) {
-  return (
-    <div className="screen center">
-      <div className="avatars">
-        {AVATARS.map((a) => (
-          <button
-            key={a}
-            className="avatar"
-            onClick={() => {
-              // 第一次點擊同時解鎖瀏覽器的聲音播放
-              onPick(a);
-            }}
-            aria-label={`頭像 ${a}`}
-          >
-            <span className="emoji">{a}</span>
-            <span className="avatar-stars">⭐ {totalStars(a)}</span>
-          </button>
-        ))}
-      </div>
-    </div>
-  );
-}
-
 function Home({
   avatar,
   onSwitch,
+  onChangeAvatar,
   onStart,
 }: {
   avatar: string;
   onSwitch: () => void;
+  onChangeAvatar: (to: string) => void;
   onStart: (level: Level) => void;
 }) {
+  const [picking, setPicking] = useState(false);
   const profile = getProfile(avatar);
   return (
     <div className="screen">
       <header className="topbar">
-        <button className="round" onClick={onSwitch} aria-label="換人">
+        <button className="round" onClick={() => setPicking(true)} aria-label="換動物或換人">
           {avatar}
         </button>
         <div className="total-stars">⭐ {totalStars(avatar)}</div>
@@ -132,6 +134,59 @@ function Home({
             </button>
           );
         })}
+      </div>
+      {picking && (
+        <AnimalPicker
+          avatar={avatar}
+          onPick={(to) => {
+            if (to !== avatar) onChangeAvatar(to);
+            setPicking(false);
+          }}
+          onSwitch={onSwitch}
+          onClose={() => setPicking(false)}
+        />
+      )}
+    </div>
+  );
+}
+
+
+/** 小朋友自己選想當哪隻動物；別人用掉的不能選。右下角可以換人。 */
+function AnimalPicker({
+  avatar,
+  onPick,
+  onSwitch,
+  onClose,
+}: {
+  avatar: string;
+  onPick: (to: string) => void;
+  onSwitch: () => void;
+  onClose: () => void;
+}) {
+  const taken = listProfiles().filter((a) => a !== avatar);
+  return (
+    <div className="sheet-backdrop" onClick={onClose}>
+      <div className="sheet animal-sheet" role="dialog" aria-label="選動物" onClick={(e) => e.stopPropagation()}>
+        <div className="animal-grid">
+          {AVATARS.filter((a) => !taken.includes(a)).map((a) => (
+            <button
+              key={a}
+              className={'animal' + (a === avatar ? ' current' : '')}
+              onClick={() => onPick(a)}
+              aria-label={a === avatar ? `${a}（現在的）` : `換成 ${a}`}
+            >
+              {a}
+            </button>
+          ))}
+        </div>
+        <div className="animal-actions">
+          <button className="round" onClick={onSwitch} aria-label="換人">
+            👥
+          </button>
+          <button className="round primary" onClick={onClose} aria-label="關閉">
+            ✓
+          </button>
+        </div>
       </div>
     </div>
   );
