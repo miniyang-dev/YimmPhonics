@@ -3,7 +3,7 @@ import type { SoundStat } from './storage';
 
 export type Question =
   | { kind: 'bubbles'; target: string; options: string[] }
-  | { kind: 'blocks'; word: Word; tray: string[]; hint: boolean };
+  | { kind: 'blocks'; word: Word; tray: string[]; hint: boolean[] };
 
 export const QUESTIONS_PER_LEVEL = 8;
 
@@ -32,7 +32,8 @@ function weightedPick<T>(items: T[], w: (t: T) => number): T {
 }
 
 export function buildLevel(level: Level, stats: Record<string, SoundStat>): Question[] {
-  const all = letters.map((l) => l.letter);
+  // 泡泡的干擾項與積木的多餘字母只用這個單元教的字母
+  const all = letters.filter((l) => l.unit <= level.unit).map((l) => l.letter);
   const half = QUESTIONS_PER_LEVEL / 2;
 
   // 聽音戳泡泡：主角字母至少一半，其餘從學過的音裡依答對率加權抽
@@ -46,13 +47,19 @@ export function buildLevel(level: Level, stats: Record<string, SoundStat>): Ques
     options: shuffle([target, ...shuffle(all.filter((l) => l !== target)).slice(0, level.bubbles - 1)]),
   }));
 
-  // 拼字積木：優先含主角字母的字；前兩關格子裡有淡淡的提示字母，後兩關沒有且多一個干擾字母
+  // 拼字積木：優先含主角字母的字。為了讓圖片一看就懂，單字會用到還沒教的字母，
+  // 那些格子一律顯示淡淡的提示字母；前兩關連學過的字母也提示，後兩關不提示且多一個干擾字母。
   const pool = shuffle(words).sort(
     (a, b) => Number(b.sounds.includes(level.hero)) - Number(a.sounds.includes(level.hero)),
   );
   const blocks: Question[] = shuffle(pool.slice(0, half)).map((word) => {
     const extra = level.hint ? [] : shuffle(all.filter((l) => !word.sounds.includes(l))).slice(0, 1);
-    return { kind: 'blocks', word, tray: shuffle([...word.sounds, ...extra]), hint: level.hint };
+    return {
+      kind: 'blocks',
+      word,
+      tray: shuffle([...word.sounds, ...extra]),
+      hint: word.sounds.map((s) => level.hint || !level.known.includes(s)),
+    };
   });
 
   return [...bubbles, ...blocks];

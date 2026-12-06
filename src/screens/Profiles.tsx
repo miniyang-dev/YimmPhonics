@@ -185,6 +185,11 @@ function ParentSettings({
           )}
         </section>
 
+        <p className="hint">
+          短母音 a、i 的錄音：Philip Neal Whitman, The Ohio State University Intercultural English Language
+          Programs（CC BY-NC，經裁剪）。
+        </p>
+
         <button className="sheet-done" onClick={onClose}>
           完成
         </button>

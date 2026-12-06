@@ -1,5 +1,5 @@
 import { useEffect, useRef, useState } from 'react';
-import { letterClip, promptClip } from '../data';
+import { letterClip, praiseClip, promptClip } from '../data';
 import { chime, playSeq } from '../lib/audio';
 
 type Props = {
@@ -17,11 +17,16 @@ export default function Bubbles({ target, options, intro, onAttempt, onDone }: P
   const [popped, setPopped] = useState(false);
   const firstTry = useRef(true);
   const timers = useRef<number[]>([]);
+  const alive = useRef(true);
 
   useEffect(() => {
     void playSeq(intro ? [promptClip('bubbles'), letterClip(target)] : [letterClip(target)]);
+    alive.current = true;
     const pending = timers.current;
-    return () => pending.forEach(clearTimeout);
+    return () => {
+      alive.current = false;
+      pending.forEach(clearTimeout);
+    };
   }, [intro, target]);
 
   const replay = () => void playSeq([letterClip(target)]);
@@ -32,7 +37,14 @@ export default function Bubbles({ target, options, intro, onAttempt, onDone }: P
       setPopped(true);
       if (firstTry.current) onAttempt(target, true);
       chime();
-      timers.current.push(window.setTimeout(() => onDone(firstTry.current), 900));
+      // 叮咚聲之後念一句鼓勵，念完才換下一題
+      void (async () => {
+        await new Promise((r) => setTimeout(r, 350));
+        if (!alive.current) return;
+        await playSeq([praiseClip()]);
+        if (!alive.current) return;
+        timers.current.push(window.setTimeout(() => onDone(firstTry.current), 250));
+      })();
     } else {
       if (firstTry.current) onAttempt(target, false);
       firstTry.current = false;

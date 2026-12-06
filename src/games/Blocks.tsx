@@ -1,12 +1,12 @@
 import { useEffect, useRef, useState } from 'react';
-import { letterClip, promptClip, wordClip, type Word } from '../data';
+import { letterClip, praiseClip, promptClip, wordClip, type Word } from '../data';
 import { chime, playSeq } from '../lib/audio';
 
 type Props = {
   word: Word;
   tray: string[];
-  /** 格子裡顯示淡淡的提示字母（前幾關用） */
-  hint: boolean;
+  /** 每一格要不要顯示淡淡的提示字母（前幾關、或還沒教到的字母） */
+  hint: boolean[];
   intro: boolean;
   onAttempt: (sound: string, correct: boolean) => void;
   onDone: (firstTry: boolean) => void;
@@ -21,7 +21,13 @@ type Drag = { id: number; startX: number; startY: number; dx: number; dy: number
 export default function Blocks({ word, tray, hint, intro, onAttempt, onDone }: Props) {
   const [filled, setFilled] = useState<boolean[]>(() => word.sounds.map(() => false));
   const [used, setUsed] = useState<boolean[]>(() => tray.map(() => false));
-  const [drag, setDrag] = useState<Drag | null>(null);
+  const [drag, setDragState] = useState<Drag | null>(null);
+  // 放開時要讀到最新的拖曳狀態（不能靠上一次 render 的閉包），所以另外放一份在 ref
+  const dragRef = useRef<Drag | null>(null);
+  const setDrag = (d: Drag | null) => {
+    dragRef.current = d;
+    setDragState(d);
+  };
   const [shaking, setShaking] = useState<number | null>(null);
   const [solved, setSolved] = useState(false);
   const firstTry = useRef(true);
@@ -62,7 +68,9 @@ export default function Blocks({ word, tray, hint, intro, onAttempt, onDone }: P
         await playSeq([...word.sounds.map(letterClip), wordClip(word)], 180);
         if (!alive.current) return;
         chime();
-        timers.current.push(window.setTimeout(() => onDone(firstTry.current), 900));
+        await playSeq([praiseClip()]);
+        if (!alive.current) return;
+        timers.current.push(window.setTimeout(() => onDone(firstTry.current), 300));
       })();
     } else {
       void playSeq([letterClip(expected)]);
@@ -79,10 +87,12 @@ export default function Blocks({ word, tray, hint, intro, onAttempt, onDone }: P
     setDrag({ id, startX: e.clientX, startY: e.clientY, dx: 0, dy: 0 });
   };
   const onPointerMove = (e: React.PointerEvent) => {
+    const drag = dragRef.current;
     if (!drag) return;
     setDrag({ ...drag, dx: e.clientX - drag.startX, dy: e.clientY - drag.startY });
   };
   const onPointerUp = (e: React.PointerEvent) => {
+    const drag = dragRef.current;
     if (!drag) return;
     const moved = Math.hypot(drag.dx, drag.dy);
     setDrag(null);
@@ -108,7 +118,7 @@ export default function Blocks({ word, tray, hint, intro, onAttempt, onDone }: P
       <div className={'slots' + (solved ? ' solved' : '')}>
         {word.sounds.map((s, i) => (
           <div key={i} className={'slot' + (filled[i] ? ' filled' : '')} data-slot={i}>
-            <span className={'letter' + (filled[i] ? '' : ' ghost')}>{filled[i] || hint ? s : ''}</span>
+            <span className={'letter' + (filled[i] ? '' : ' ghost')}>{filled[i] || hint[i] ? s : ''}</span>
           </div>
         ))}
       </div>

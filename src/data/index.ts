@@ -1,7 +1,7 @@
 import unit1 from './unit1.json';
 import type { Clip } from '../lib/audio';
 
-export type Letter = { letter: string; ipa: string; audio: string; tts: string };
+export type Letter = { letter: string; ipa: string; audio: string; tts: string; unit: number };
 export type Word = {
   word: string;
   sounds: string[];
@@ -40,4 +40,14 @@ export function wordClip(w: Word): Clip {
 export function promptClip(key: PromptKey): Clip {
   const p = prompts[key];
   return { file: `zh/${p.audio}`, text: p.text, lang: 'zh-TW', rate: 1 };
+}
+
+const PRAISE: PromptKey[] = ['great', 'praise1', 'praise2', 'praise3', 'praise4'];
+let lastPraise = -1;
+/** 答對時的鼓勵語音：隨機挑一句，不連續重複 */
+export function praiseClip(): Clip {
+  let i = Math.floor(Math.random() * PRAISE.length);
+  if (i === lastPraise) i = (i + 1) % PRAISE.length;
+  lastPraise = i;
+  return promptClip(PRAISE[i]);
 }

@@ -1,16 +1,22 @@
 {
   "letters": [
-    { "letter": "s", "ipa": "s", "audio": "s.wav", "tts": "sss" },
-    { "letter": "a", "ipa": "æ", "audio": "a.wav", "tts": "aah" },
-    { "letter": "t", "ipa": "t", "audio": "t.wav", "tts": "t" },
-    { "letter": "p", "ipa": "p", "audio": "p.wav", "tts": "p" }
+    { "letter": "s", "ipa": "s", "audio": "s.wav", "tts": "sss", "unit": 1 },
+    { "letter": "a", "ipa": "æ", "audio": "a.wav", "tts": "aah", "unit": 1 },
+    { "letter": "t", "ipa": "t", "audio": "t.wav", "tts": "t", "unit": 1 },
+    { "letter": "p", "ipa": "p", "audio": "p.wav", "tts": "p", "unit": 1 },
+    { "letter": "i", "ipa": "ɪ", "audio": "i.wav", "tts": "ih", "unit": 2 },
+    { "letter": "n", "ipa": "n", "audio": "n.wav", "tts": "nnn", "unit": 2 },
+    { "letter": "m", "ipa": "m", "audio": "m.wav", "tts": "mmm", "unit": 2 },
+    { "letter": "d", "ipa": "d", "audio": "d.wav", "tts": "d", "unit": 2 }
   ],
   "words": [
-    { "word": "at",  "sounds": ["a", "t"],      "kk": "æt",  "zh": "在",     "image": "📍", "audio": "at.wav",  "unit": 1 },
-    { "word": "sat", "sounds": ["s", "a", "t"], "kk": "sæt", "zh": "坐下",   "image": "🪑", "audio": "sat.wav", "unit": 1 },
-    { "word": "pat", "sounds": ["p", "a", "t"], "kk": "pæt", "zh": "輕拍",   "image": "🫳", "audio": "pat.wav", "unit": 1 },
     { "word": "tap", "sounds": ["t", "a", "p"], "kk": "tæp", "zh": "水龍頭", "image": "🚰", "audio": "tap.wav", "unit": 1 },
-    { "word": "sap", "sounds": ["s", "a", "p"], "kk": "sæp", "zh": "樹液",   "image": "🌳", "audio": "sap.wav", "unit": 1 }
+    { "word": "sad", "sounds": ["s", "a", "d"], "kk": "sæd", "zh": "難過",   "image": "😢", "audio": "sad.wav", "unit": 1 },
+    { "word": "ant", "sounds": ["a", "n", "t"], "kk": "ænt", "zh": "螞蟻",   "image": "🐜", "audio": "ant.wav", "unit": 1 },
+    { "word": "pan", "sounds": ["p", "a", "n"], "kk": "pæn", "zh": "平底鍋", "image": "🍳", "audio": "pan.wav", "unit": 1 },
+    { "word": "map", "sounds": ["m", "a", "p"], "kk": "mæp", "zh": "地圖",   "image": "🗺️", "audio": "map.wav", "unit": 1 },
+    { "word": "man", "sounds": ["m", "a", "n"], "kk": "mæn", "zh": "男人",   "image": "👨", "audio": "man.wav", "unit": 1 },
+    { "word": "pin", "sounds": ["p", "i", "n"], "kk": "pɪn", "zh": "圖釘",   "image": "📌", "audio": "pin.wav", "unit": 1 }
   ],
   "levels": [
     { "id": "1-1", "unit": 1, "hero": "s", "known": ["s"],                "bubbles": 3, "hint": true },
@@ -22,6 +28,10 @@
     "bubbles": { "audio": "bubbles.wav", "text": "聽聽看，是哪一個？" },
     "blocks":  { "audio": "blocks.wav",  "text": "把字母放進去，拼出這個字。" },
     "great":   { "audio": "great.wav",   "text": "好棒！" },
+    "praise1": { "audio": "praise1.wav", "text": "答對了！" },
+    "praise2": { "audio": "praise2.wav", "text": "你答對了，好棒！" },
+    "praise3": { "audio": "praise3.wav", "text": "太厲害了！" },
+    "praise4": { "audio": "praise4.wav", "text": "對了，就是這個！" },
     "done":    { "audio": "done.wav",    "text": "過關了！" },
     "rest":    { "audio": "rest.wav",    "text": "今天好棒，休息一下，明天再玩！" },
     "who":     { "audio": "who.wav",     "text": "你是哪一個？" }
