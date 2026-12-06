@@ -1,6 +1,7 @@
 import { useRef, useState } from 'react';
 import { letters, levels, promptClip, showOf } from '../data';
 import { playSeq, setVolume } from '../lib/audio';
+import { loadPhotoCredits, photoCount, type PhotoCredit } from '../lib/photos';
 import {
   AVATARS,
   QUEST_ROUNDS,
@@ -212,6 +213,8 @@ function ParentSettings({
           字母音錄音：margo_heston「English Phonemes」(Freesound)，CC BY-NC 4.0，經裁剪。
         </p>
 
+        {photoCount > 0 && <PhotoCredits />}
+
         <button className="sheet-done" onClick={onClose}>
           完成
         </button>
@@ -317,5 +320,32 @@ function KidCard({ avatar, onRemove }: { avatar: string; onRemove: () => void })
         </>
       )}
     </div>
+  );
+}
+
+/** 照片的作者與授權（CC 授權要求標示）。點開才載入清單。 */
+function PhotoCredits() {
+  const [credits, setCredits] = useState<Record<string, PhotoCredit> | null>(null);
+  return (
+    <section>
+      <h3>照片來源（{photoCount} 張）</h3>
+      <p className="hint">單字照片來自 Wikimedia Commons，各依原作者的授權使用（公眾領域或創用 CC），經縮小。</p>
+      {credits ? (
+        <ul className="credit-list">
+          {Object.entries(credits).map(([word, c]) => (
+            <li key={word}>
+              <a href={c.page} target="_blank" rel="noreferrer">
+                {word}
+              </a>
+              ：{c.author}（{c.license}）
+            </li>
+          ))}
+        </ul>
+      ) : (
+        <button className="kid-more" onClick={() => void loadPhotoCredits().then(setCredits)}>
+          顯示每張照片的作者與授權
+        </button>
+      )}
+    </section>
   );
 }

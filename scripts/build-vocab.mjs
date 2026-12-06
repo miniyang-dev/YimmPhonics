@@ -70,6 +70,14 @@ const BLOCK = new Set(
   pregnancy womb fetus contraception divorce adultery affair mistress hang hanging lynch behead
   cancer tumor aids hiv syphilis`.split(/\s+/),
 );
+// 校對時另外挑出來的（人名、縮寫、地名殘片等），放在 vocab-block.txt
+for (const w of readFileSync(join(here, 'vocab-block.txt'), 'utf8')
+  .split('\n')
+  .filter((l) => !l.trim().startsWith('#'))
+  .join(' ')
+  .split(/\s+/)
+  .filter(Boolean))
+  BLOCK.add(w);
 
 // 字典第一個意思不適合時的人工修正（英文 → 中文，寫台灣用語）
 const OVERRIDES = {

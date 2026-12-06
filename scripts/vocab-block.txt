@@ -1,0 +1,6 @@
+# 校對時挑出來不放進詞庫的字：人名、地名殘片、縮寫、菸酒（一律小寫）
+dr de york ii mhm henry eg etc tom corp tony graham
+pub lewis lee taylor oct thatcher nov gloucester ben sept ken ruth
+champagne feb kong hong iv newcastle zealand re terry san jimmy gary
+smoker oliver billy mike don
+sheffield bob

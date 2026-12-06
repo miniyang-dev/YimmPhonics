@@ -47,10 +47,12 @@
   取詞頻最前面的字，音標與中文解釋來自該字典（音標是字典的國際音標，不是 KK）。
 - 最前面約 340 個字是 `scripts/vocab-kids.txt` 手寫的兒童常用字與中文。
 - 處理：`scripts/build-vocab.mjs`（opencc-js 簡轉繁、pinyin-pro 轉注音，都只在產生資料時使用）。
-- 詞頻前 1000 個字的中文人工校對過（`scripts/vocab-fixes.txt`）；其餘是字典的第一個意思，沒有逐字校對。
-- 單字卡上的圖是系統 emoji（`scripts/vocab-emoji.txt`），目前約 320 個字有圖。
+- 5000 個字的中文都逐字校對過（`scripts/vocab-fixes.txt`，約 1800 筆修正；人名、縮寫等另外列在 `scripts/vocab-block.txt` 排除）。多義字只留一個小朋友最常遇到的意思。
+- 單字卡上的圖：有照片的字（351 個）用照片，其餘用系統 emoji（`scripts/vocab-emoji.txt`），都沒有的就只有文字。
 - 單字發音目前用裝置內建的語音合成。
 
 ## 圖片
 
-目前用系統 emoji 當單字圖片與頭像，沒有另外的圖檔。
+單字照片（351 張，`public/images/words/`）來自 Wikimedia Commons，是英文維基百科對應條目的主圖，縮成寬 480px。各依原作者的授權使用（公眾領域、CC0、CC BY、CC BY-SA 等；只有 GFDL 授權的沒有收）。每張的作者、授權與來源頁列在 `src/data/photo-credits.json`，遊戲裡在「家長設定 → 照片來源」可以看到。挑選流程：`scripts/fetch-photos.mjs` 查詢後逐筆篩選（只留具體、看得到、適合小朋友的東西），下載後再人工看過一輪。
+
+其餘圖片與頭像用系統 emoji。

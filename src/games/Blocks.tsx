@@ -1,6 +1,7 @@
 import { useEffect, useRef, useState } from 'react';
 import { letterClip, praiseClip, promptClip, showOf, wordClip, type Word } from '../data';
 import { chime, playSeq } from '../lib/audio';
+import { photoOf } from '../lib/photos';
 import { tilesOf } from '../lib/quiz';
 import Zhuyin from '../Zhuyin';
 
@@ -117,7 +118,11 @@ export default function Blocks({ word, tray, hint, intro, onAttempt, onDone }: P
   return (
     <div className="game">
       <button className="picture" onClick={() => void playSeq([wordClip(word)])} aria-label="再聽一次">
-        <span className="emoji">{word.image}</span>
+        {photoOf(word.word) ? (
+          <img className="picture-photo" src={photoOf(word.word)} alt="" draggable={false} />
+        ) : (
+          <span className="emoji">{word.image}</span>
+        )}
         <Zhuyin text={word.zh} zhuyin={word.zhuyin} />
         <span className="picture-speaker">🔊</span>
       </button>

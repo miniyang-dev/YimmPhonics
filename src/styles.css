@@ -1354,3 +1354,55 @@ button {
 .slot.silent.filled .letter {
   opacity: 0.6;
 }
+
+/* ---------- 真實照片 ---------- */
+.vocab-photo,
+.picture-photo {
+  display: block;
+  object-fit: cover;
+  border-radius: 20px;
+  background: #eef2f6;
+  pointer-events: none;
+}
+.vocab-photo {
+  width: min(62vw, 300px);
+  height: min(44vw, 210px);
+}
+.picture-photo {
+  width: min(52vw, 230px);
+  height: min(38vw, 165px);
+}
+.credit-list {
+  max-height: 220px;
+  overflow-y: auto;
+  margin: 8px 0 0;
+  padding-left: 18px;
+  font-size: 13px;
+  line-height: 1.6;
+}
+
+/* ---------- 真實照片 ---------- */
+.vocab-photo,
+.picture-photo {
+  display: block;
+  object-fit: cover;
+  border-radius: 20px;
+  background: #eef2f6;
+  pointer-events: none;
+}
+.vocab-photo {
+  width: min(62vw, 300px);
+  height: min(44vw, 210px);
+}
+.picture-photo {
+  width: min(52vw, 230px);
+  height: min(38vw, 165px);
+}
+.credit-list {
+  max-height: 220px;
+  overflow-y: auto;
+  margin: 8px 0 0;
+  padding-left: 18px;
+  font-size: 13px;
+  line-height: 1.6;
+}
