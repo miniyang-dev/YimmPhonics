@@ -79,7 +79,7 @@ export default function Profiles({ onPick }: { onPick: (avatar: string) => void 
   );
 }
 
-function HoldButton({ onHold }: { onHold: () => void }) {
+export function HoldButton({ onHold, inline }: { onHold: () => void; inline?: boolean }) {
   const [holding, setHolding] = useState(false);
   const timer = useRef<number | undefined>(undefined);
   const start = () => {
@@ -96,7 +96,7 @@ function HoldButton({ onHold }: { onHold: () => void }) {
   return (
     <button
       className={'round hold' + (holding ? ' holding' : '')}
-      style={{ marginLeft: 'auto' }}
+      style={inline ? undefined : { marginLeft: 'auto' }}
       onPointerDown={start}
       onPointerUp={cancel}
       onPointerLeave={cancel}
@@ -109,7 +109,7 @@ function HoldButton({ onHold }: { onHold: () => void }) {
   );
 }
 
-function ParentSettings({
+export function ParentSettings({
   kids,
   onChange,
   onClose,

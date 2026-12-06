@@ -31,7 +31,7 @@ import {
   type VocabMode,
 } from './lib/storage';
 import { SET_SIZE, loadVocab, setCount, shuffle, vocabStars, wordsOfSet, type VocabWord } from './lib/vocab';
-import Profiles from './screens/Profiles';
+import Profiles, { HoldButton, ParentSettings } from './screens/Profiles';
 import Shop from './screens/Shop';
 import VocabRun, { type VocabItem } from './screens/VocabRun';
 import VocabSets from './screens/VocabSets';
@@ -312,6 +312,8 @@ function Hub({
   onSpecial: () => void;
 }) {
   const [picking, setPicking] = useState(false);
+  const [settings, setSettings] = useState(false);
+  const [, refresh] = useState(0);
   const [reward, setReward] = useState<ChestReward | null>(null);
   const profile = getProfile(avatar);
   const coins = profile.coins ?? 0;
@@ -336,6 +338,7 @@ function Hub({
           🪙 {coins}
         </div>
         <div className="total-stars">⭐ {totalStars(avatar)}</div>
+        <HoldButton inline onHold={() => setSettings(true)} />
       </header>
       <div className="hub">
         <button className="hub-char" onClick={() => setPicking(true)} aria-label="換動物或換人">
@@ -414,6 +417,17 @@ function Hub({
             </span>
           </button>
         </div>
+      )}
+      {settings && (
+        <ParentSettings
+          kids={listProfiles()}
+          onChange={() => {
+            // 在設定裡把自己刪掉了：回選人頁
+            if (!listProfiles().includes(avatar)) onSwitch();
+            else refresh((n) => n + 1);
+          }}
+          onClose={() => setSettings(false)}
+        />
       )}
       {picking && (
         <AnimalPicker
