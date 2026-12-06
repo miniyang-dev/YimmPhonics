@@ -4,7 +4,7 @@ import { playSeq, setVolume } from '../lib/audio';
 import { loadPhotoCredits, photoCount, type PhotoCredit } from '../lib/photos';
 import {
   AVATARS,
-  QUEST_ROUNDS,
+  questDone,
   addProfile,
   getProfile,
   getRestAfter,
@@ -230,7 +230,7 @@ function KidCard({ avatar, onRemove }: { avatar: string; onRemove: () => void })
   const phonics = levels.filter((l) => p.stars[l.id] > 0).length;
   const d = p.daily;
   const lastDay = !d ? '還沒練習過' : d.date === today() ? `今天 ${d.rounds} 輪` : `上次是 ${d.date}`;
-  const quest = d && d.date === today() && d.rounds >= QUEST_ROUNDS ? '（今日任務完成）' : '';
+  const quest = d && d.date === today() && questDone(d.done ?? []) ? '（今日任務完成）' : '';
   const missed = Object.entries(p.misses ?? {})
     .sort((x, y) => y[1] - x[1])
     .slice(0, 8);

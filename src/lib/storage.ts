@@ -20,13 +20,15 @@ export type Profile = {
   /** 每個單字累計答錯幾次（給家長看，不會清掉） */
   misses?: Record<string, number>;
   /** 每日小任務：哪一天、那天完成幾輪、寶箱開了沒 */
-  daily?: { date: string; rounds: number; claimed?: boolean };
+  daily?: { date: string; rounds: number; claimed?: boolean; done?: QuestKind[] };
   /** 最近每天完成幾輪（日期 → 輪數），只留最近 60 天，給家長看 */
   days?: Record<string, number>;
 };
 
 /** 每天完成幾輪就可以開寶箱 */
-export const QUEST_ROUNDS = 2;
+/** 今日任務要各過一關的三種練習：發音、聽音選字、單字 */
+export type QuestKind = 'phonics' | 'listen' | 'cards';
+export const QUEST_KINDS: QuestKind[] = ['phonics', 'listen', 'cards'];
 export type ChestReward = { coins: number } | { item: string };
 type Store = { profiles: Record<string, Profile>; volume?: number; restAfter?: number };
 
@@ -184,16 +186,21 @@ export function today(): string {
   return `${d.getFullYear()}-${pad(d.getMonth() + 1)}-${pad(d.getDate())}`;
 }
 /** 今天的任務進度（換日就從 0 開始） */
-export function getDaily(avatar: string): { rounds: number; claimed: boolean } {
+export function getDaily(avatar: string): { rounds: number; claimed: boolean; done: QuestKind[] } {
   const d = getProfile(avatar).daily;
-  return d && d.date === today() ? { rounds: d.rounds, claimed: !!d.claimed } : { rounds: 0, claimed: false };
+  return d && d.date === today()
+    ? { rounds: d.rounds, claimed: !!d.claimed, done: d.done ?? [] }
+    : { rounds: 0, claimed: false, done: [] };
 }
-/** 完成一輪練習 */
-export function addRound(avatar: string) {
+/** 今日任務完成了沒：三種練習今天都各過一關 */
+export const questDone = (done: QuestKind[]) => QUEST_KINDS.every((k) => done.includes(k));
+/** 完成一輪練習。kind 是今日任務算的三種之一；錯字本複習不算任務，但一樣記進每天的輪數。 */
+export function addRound(avatar: string, kind?: QuestKind) {
   update(avatar, (p) => {
     const t = today();
     if (p.daily?.date !== t) p.daily = { date: t, rounds: 0 };
     p.daily.rounds++;
+    if (kind && !p.daily.done?.includes(kind)) p.daily.done = [...(p.daily.done ?? []), kind];
     const days = (p.days ??= {});
     days[t] = (days[t] ?? 0) + 1;
     const keep = Object.keys(days).sort().slice(-60);
@@ -208,7 +215,7 @@ export function claimChest(avatar: string, giftIds: string[]): ChestReward | nul
   let reward: ChestReward | null = null;
   update(avatar, (p) => {
     const d = p.daily;
-    if (!d || d.date !== today() || d.rounds < QUEST_ROUNDS || d.claimed) return;
+    if (!d || d.date !== today() || !questDone(d.done ?? []) || d.claimed) return;
     d.claimed = true;
     const gifts = giftIds.filter((id) => !p.owned?.includes(id));
     if (gifts.length > 0 && Math.random() < 0.25) {

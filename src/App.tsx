@@ -9,7 +9,8 @@ import { buildLevel, QUESTIONS_PER_LEVEL, starsFor } from './lib/quiz';
 import { SHOP, coinsFor, shopItem } from './lib/shop';
 import {
   AVATARS,
-  QUEST_ROUNDS,
+  questDone as isQuestDone,
+  type QuestKind,
   addCoins,
   addRound,
   claimChest,
@@ -97,10 +98,10 @@ export default function App() {
       setScreen({ name: 'review', items, run: ++run.current });
     });
   };
-  const finishRound = (coins: number) => {
+  const finishRound = (coins: number, kind?: QuestKind) => {
     if (!avatar) return;
     addCoins(avatar, coins);
-    addRound(avatar);
+    addRound(avatar, kind);
     played.current++;
   };
 
@@ -153,7 +154,7 @@ export default function App() {
             const stars = starsFor(firstTry);
             const coins = coinsFor(firstTry, QUESTIONS_PER_LEVEL);
             recordStars(avatar, level.id, stars);
-            finishRound(coins);
+            finishRound(coins, 'phonics');
             setScreen({
               name: 'result',
               stars,
@@ -184,7 +185,7 @@ export default function App() {
             const stars = vocabStars(firstTry, total);
             const coins = coinsFor(firstTry, total);
             recordVocabStars(avatar, mode, set, stars);
-            finishRound(coins);
+            finishRound(coins, mode);
             setScreen({
               name: 'result',
               stars,
@@ -236,6 +237,12 @@ export default function App() {
   }
 }
 
+/** 今日任務的三種練習（圖示和首頁的入口一樣，小朋友看得出要去按哪一個） */
+const QUEST_STEPS: { kind: QuestKind; icon: string; zh: string; zhuyin: string }[] = [
+  { kind: 'phonics', icon: '🔤', zh: '發音', zhuyin: 'ㄈㄚ ㄧㄣ' },
+  { kind: 'listen', icon: '👂', zh: '聽音選字', zhuyin: 'ㄊㄧㄥ ㄧㄣ ㄒㄩㄢˇ ㄗˋ' },
+  { kind: 'cards', icon: '📖', zh: '單字', zhuyin: 'ㄉㄢ ㄗˋ' },
+];
 const MODES: { icon: string; zh: string; zhuyin: string; screen: Screen }[] = [
   { icon: '🔤', zh: '發音', zhuyin: 'ㄈㄚ ㄧㄣ', screen: { name: 'phonics' } },
   { icon: '👂', zh: '聽音選字', zhuyin: 'ㄊㄧㄥ ㄧㄣ ㄒㄩㄢˇ ㄗˋ', screen: { name: 'vocabSets', mode: 'listen' } },
@@ -263,7 +270,9 @@ function Hub({
   const coins = profile.coins ?? 0;
   const wrongCount = Object.keys(profile.wrong ?? {}).length;
   const daily = getDaily(avatar);
-  const questDone = daily.rounds >= QUEST_ROUNDS;
+  // 今日任務：發音、聽音選字、單字各過一關
+  const questDone = isQuestDone(daily.done);
+  const todo = QUEST_STEPS.filter((s) => !daily.done.includes(s.kind));
   const openChest = () => {
     const r = claimChest(avatar, CHEST_GIFTS);
     if (r) {
@@ -292,22 +301,28 @@ function Hub({
               ? '今天的寶箱已經開過了'
               : questDone
                 ? '打開今天的寶箱'
-                : `今天的任務：完成 ${QUEST_ROUNDS} 輪練習，已完成 ${daily.rounds} 輪`
+                : `今天的任務：發音、聽音選字、單字各過一關，還差 ${todo.map((s) => s.zh).join('、')}`
           }
         >
           <Zhuyin text="今日任務" zhuyin="ㄐㄧㄣ ㄖˋ ㄖㄣˋ ㄨˋ" />
           <span className="quest-dots">
-            {Array.from({ length: QUEST_ROUNDS }, (_, i) => (
-              <span key={i} className={'quest-dot' + (i < daily.rounds ? ' on' : '')} />
+            {QUEST_STEPS.map((s) => (
+              <span key={s.kind} className={'quest-step emoji' + (daily.done.includes(s.kind) ? ' on' : '')}>
+                {s.icon}
+              </span>
             ))}
           </span>
           <span className="quest-chest">{daily.claimed ? '✅' : '🎁'}</span>
         </button>
         {!questDone && (
           <div className="quest-hint">
-            <Zhuyin text="再玩" zhuyin="ㄗㄞˋ ㄨㄢˊ" />
-            <b>{QUEST_ROUNDS - daily.rounds}</b>
-            <Zhuyin text="次開寶箱" zhuyin="ㄘˋ ㄎㄞ ㄅㄠˇ ㄒㄧㄤ" />
+            <Zhuyin text="還要過" zhuyin="ㄏㄞˊ ㄧㄠˋ ㄍㄨㄛˋ" />
+            {todo.map((s) => (
+              <span key={s.kind} className="quest-todo emoji" title={s.zh}>
+                {s.icon}
+              </span>
+            ))}
+            <Zhuyin text="開寶箱" zhuyin="ㄎㄞ ㄅㄠˇ ㄒㄧㄤ" />
           </div>
         )}
         {questDone && !daily.claimed && (
