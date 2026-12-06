@@ -36,10 +36,17 @@ export function buildLevel(level: Level, stats: Record<string, SoundStat>): Ques
   const all = letters.filter((l) => l.unit <= level.unit).map((l) => l.letter);
   const half = QUESTIONS_PER_LEVEL / 2;
 
-  // 聽音戳泡泡：主角字母至少一半，其餘從學過的音裡依答對率加權抽
+  // 聽音戳泡泡：一半是這一關的主角字母，另一半從這個單元的其他字母裡抽
+  // （答對率低的音權重高），而且同一關裡盡量不重複，才不會整關都在找同一個字母。
   const targets: string[] = [];
   for (let i = 0; i < half; i++) {
-    targets.push(i < half / 2 ? level.hero : weightedPick(level.known, (l) => weight(stats[l])));
+    if (i < half / 2) {
+      targets.push(level.hero);
+      continue;
+    }
+    const others = all.filter((l) => l !== level.hero);
+    const fresh = others.filter((l) => !targets.includes(l));
+    targets.push(weightedPick(fresh.length ? fresh : others, (l) => weight(stats[l])));
   }
   const bubbles: Question[] = shuffle(targets).map((target) => ({
     kind: 'bubbles',

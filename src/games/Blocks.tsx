@@ -1,6 +1,7 @@
 import { useEffect, useRef, useState } from 'react';
 import { letterClip, praiseClip, promptClip, wordClip, type Word } from '../data';
 import { chime, playSeq } from '../lib/audio';
+import Zhuyin from '../Zhuyin';
 
 type Props = {
   word: Word;
@@ -112,6 +113,7 @@ export default function Blocks({ word, tray, hint, intro, onAttempt, onDone }: P
     <div className="game">
       <button className="picture" onClick={() => void playSeq([wordClip(word)])} aria-label="再聽一次">
         <span className="emoji">{word.image}</span>
+        <Zhuyin text={word.zh} zhuyin={word.zhuyin} />
         <span className="picture-speaker">🔊</span>
       </button>
 

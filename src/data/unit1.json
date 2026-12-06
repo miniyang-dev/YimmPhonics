@@ -10,13 +10,13 @@
     { "letter": "d", "ipa": "d", "audio": "d.wav", "tts": "d", "unit": 2 }
   ],
   "words": [
-    { "word": "tap", "sounds": ["t", "a", "p"], "kk": "tæp", "zh": "水龍頭", "image": "🚰", "audio": "tap.wav", "unit": 1 },
-    { "word": "sad", "sounds": ["s", "a", "d"], "kk": "sæd", "zh": "難過",   "image": "😢", "audio": "sad.wav", "unit": 1 },
-    { "word": "ant", "sounds": ["a", "n", "t"], "kk": "ænt", "zh": "螞蟻",   "image": "🐜", "audio": "ant.wav", "unit": 1 },
-    { "word": "pan", "sounds": ["p", "a", "n"], "kk": "pæn", "zh": "平底鍋", "image": "🍳", "audio": "pan.wav", "unit": 1 },
-    { "word": "map", "sounds": ["m", "a", "p"], "kk": "mæp", "zh": "地圖",   "image": "🗺️", "audio": "map.wav", "unit": 1 },
-    { "word": "man", "sounds": ["m", "a", "n"], "kk": "mæn", "zh": "男人",   "image": "👨", "audio": "man.wav", "unit": 1 },
-    { "word": "pin", "sounds": ["p", "i", "n"], "kk": "pɪn", "zh": "圖釘",   "image": "📌", "audio": "pin.wav", "unit": 1 }
+    { "word": "tap", "sounds": ["t", "a", "p"], "kk": "tæp", "zh": "水龍頭", "zhuyin": "ㄕㄨㄟˇ ㄌㄨㄥˊ ㄊㄡˊ", "image": "🚰", "audio": "tap.wav", "unit": 1 },
+    { "word": "sad", "sounds": ["s", "a", "d"], "kk": "sæd", "zh": "難過",   "zhuyin": "ㄋㄢˊ ㄍㄨㄛˋ", "image": "😢", "audio": "sad.wav", "unit": 1 },
+    { "word": "ant", "sounds": ["a", "n", "t"], "kk": "ænt", "zh": "螞蟻",   "zhuyin": "ㄇㄚˇ ㄧˇ", "image": "🐜", "audio": "ant.wav", "unit": 1 },
+    { "word": "pan", "sounds": ["p", "a", "n"], "kk": "pæn", "zh": "平底鍋", "zhuyin": "ㄆㄧㄥˊ ㄉㄧˇ ㄍㄨㄛ", "image": "🍳", "audio": "pan.wav", "unit": 1 },
+    { "word": "map", "sounds": ["m", "a", "p"], "kk": "mæp", "zh": "地圖",   "zhuyin": "ㄉㄧˋ ㄊㄨˊ", "image": "🗺️", "audio": "map.wav", "unit": 1 },
+    { "word": "man", "sounds": ["m", "a", "n"], "kk": "mæn", "zh": "男人",   "zhuyin": "ㄋㄢˊ ㄖㄣˊ", "image": "👨", "audio": "man.wav", "unit": 1 },
+    { "word": "pin", "sounds": ["p", "i", "n"], "kk": "pɪn", "zh": "圖釘",   "zhuyin": "ㄊㄨˊ ㄉㄧㄥ", "image": "📌", "audio": "pin.wav", "unit": 1 }
   ],
   "levels": [
     { "id": "1-1", "unit": 1, "hero": "s", "known": ["s"],                "bubbles": 3, "hint": true },

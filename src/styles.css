@@ -260,20 +260,22 @@ button {
 /* ---------- 拼字積木 ---------- */
 .picture {
   position: relative;
-  width: min(44vw, 200px);
-  aspect-ratio: 1;
+  min-width: min(44vw, 200px);
+  padding: 18px 22px 14px;
   border-radius: 36px;
   background: var(--card);
   box-shadow: var(--shadow);
-  font-size: min(26vw, 120px);
+  font-size: min(24vw, 110px);
   display: flex;
+  flex-direction: column;
   align-items: center;
   justify-content: center;
+  gap: 10px;
 }
 .picture-speaker {
   position: absolute;
-  right: -14px;
-  bottom: -14px;
+  right: -18px;
+  top: -18px;
   width: 64px;
   height: 64px;
   border-radius: 50%;
@@ -399,8 +401,13 @@ button {
 
 @media (orientation: landscape) and (max-height: 520px) {
   .picture {
-    width: 120px;
-    font-size: 70px;
+    min-width: 120px;
+    padding: 8px 14px;
+    gap: 4px;
+    font-size: 56px;
+  }
+  .zhuyin {
+    font-size: 20px;
   }
   .speaker {
     width: 88px;
@@ -582,4 +589,43 @@ button {
   display: flex;
   justify-content: space-between;
   margin-top: 20px;
+}
+
+/* ---------- 中文＋注音（直式注音排在字的右邊） ---------- */
+.zhuyin {
+  display: flex;
+  gap: 0.18em;
+  font-size: min(9vw, 44px);
+  font-weight: 700;
+  line-height: 1;
+  color: var(--ink);
+}
+.zy-char {
+  display: flex;
+  align-items: center;
+}
+.zy-han {
+  font-size: 1em;
+}
+.zy-bpmf {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  font-size: 0.4em;
+  line-height: 1.02;
+  width: 1.5em;
+  height: 3.2em;
+  margin-left: 0.05em;
+  font-weight: 500;
+}
+.zy-tone {
+  position: absolute;
+  left: 1.05em;
+  font-size: 1.1em;
+  line-height: 1;
+}
+.zy-light {
+  line-height: 0.6;
 }

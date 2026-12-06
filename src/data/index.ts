@@ -7,6 +7,8 @@ export type Word = {
   sounds: string[];
   kk: string;
   zh: string;
+  /** 中文的注音，一個字一組、用空白隔開（聲調放最後，輕聲的 ˙ 放最前） */
+  zhuyin: string;
   /** 雛形階段先放 emoji；之後換成圖檔檔名（xxx.png）即可 */
   image: string;
   audio: string;
