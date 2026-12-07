@@ -34,6 +34,7 @@ export type Word = {
   unit: number;
 };
 export type Level = {
+  /** 存星星用的 key：就是這一關教的音的代號（不受單元順序影響，調整單元時星星不會跑掉） */
   id: string;
   unit: number;
   hero: string;
@@ -58,10 +59,9 @@ export const units: number[] = [...new Set(letters.map((l) => l.unit))].sort((a,
  * 最前面兩關（s、a）泡泡少一個而且積木全部有提示，之後都是 4 個泡泡、只提示還沒教的音。
  */
 export const levels: Level[] = letters.map((l, i) => {
-  const n = letters.slice(0, i).filter((x) => x.unit === l.unit).length;
   const easy = i < 2;
   return {
-    id: `${l.unit}-${n + 1}`,
+    id: l.letter,
     unit: l.unit,
     hero: l.letter,
     known: letters.slice(0, i + 1).map((x) => x.letter),

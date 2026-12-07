@@ -1,11 +1,15 @@
 import Zhuyin from '../Zhuyin';
 import Emoji from '../Emoji';
 import { useEffect, useState } from 'react';
-import { getProfile, type VocabMode } from '../lib/storage';
+import { getGrade, getProfile, type VocabMode } from '../lib/storage';
+import { showAllWords, themesFor } from '../lib/grades';
 import { SET_SIZE, loadThemes, loadVocab, setCount, themeKey, type Theme, type VocabWord } from '../lib/vocab';
 
 const PAGE = 12;
-/** 「主題」是學校基本字分成的一包一包；「全部」是 5000 字照常用度排的編號組 */
+/**
+ * 「主題」是學校基本字分成的一包一包，只列這個年級看得到的；
+ * 「全部」是 5000 字照常用度排的編號組，很多是國中以上的字，只有 5-6 年級才有。
+ */
 export type VocabTab = 'themes' | 'all';
 
 /** 選要練哪些單字：先選主題包或編號組，一頁 12 個，預設翻到還沒練過的那一頁 */
@@ -34,9 +38,12 @@ export default function VocabSets({
   }, []);
 
   if (!data) return <div className="screen center"><Emoji e="⏳" /></div>;
-  const { all, themes } = data;
+  const grade = getGrade(avatar);
+  const all = data.all;
+  const themes = themesFor(data.themes, grade);
+  const allowAll = showAllWords(grade);
 
-  const showThemes = tab === 'themes' && themes.length > 0;
+  const showThemes = (tab === 'themes' || !allowAll) && themes.length > 0;
   const total = showThemes ? themes.length : setCount(all.length);
   const got = (i: number) => stars[showThemes ? themeKey(themes[i].id) : i] ?? 0;
   const pages = Math.ceil(total / PAGE);
@@ -63,7 +70,7 @@ export default function VocabSets({
             <Zhuyin text="單字" zhuyin="ㄉㄢ ㄗˋ" />
           )}
         </div>
-        {themes.length > 0 && (
+        {themes.length > 0 && allowAll && (
           <div className="seg" role="tablist" aria-label="要練哪一種">
             <button role="tab" aria-selected={showThemes} className={showThemes ? 'on' : ''} onClick={() => switchTab('themes')}>
               <Zhuyin text="主題" zhuyin="ㄓㄨˇ ㄊㄧˊ" />

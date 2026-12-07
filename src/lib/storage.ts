@@ -1,11 +1,14 @@
 // 進度與設定存在裝置上（localStorage）。小朋友用頭像區分，有幾個由家長在設定裡增減。
+import { DEFAULT_GRADE, isGrade, type Grade } from './grades';
 
 export type SoundStat = { seen: number; correct: number };
 export type VocabMode = 'listen' | 'cards';
 export type Slot = 'hat' | 'item' | 'pal' | 'bg';
 export type Profile = {
-  /** 發音關卡的星星 */
+  /** 發音關卡的星星：音的代號 → 星星數 */
   stars: Record<string, number>;
+  /** 家長選的年級（出題範圍，見 lib/grades.ts）；沒選過是 1-2 年級 */
+  grade?: Grade;
   sounds: Record<string, SoundStat>;
   /** 練習賺到、還沒花掉的金幣 */
   coins?: number;
@@ -55,6 +58,29 @@ export const AVATARS = ['🐰', '🐻', '🐱', '🐶', '🐼', '🦊', '🐯', 
 const isRecord = (v: unknown): v is Record<string, unknown> => !!v && typeof v === 'object' && !Array.isArray(v);
 
 /**
+ * 2026-12-08 以前，發音關卡的星星用「單元-第幾關」記（9-1 是第 9 單元第 1 關）。
+ * 分級時調整了單元順序（magic e 移到 3-4 年級），改成用音的代號記，舊的照這張表換過來。
+ * 這張表是調整前的順序，之後再改單元也不要動它。
+ */
+const OLD_LEVEL_IDS: Record<string, string> = {
+  '1-1': 's', '1-2': 'a', '1-3': 't', '1-4': 'p', '2-1': 'i', '2-2': 'n', '2-3': 'm', '2-4': 'd',
+  '3-1': 'g', '3-2': 'o', '3-3': 'c', '3-4': 'k', '4-1': 'ck', '4-2': 'e', '4-3': 'u', '4-4': 'r',
+  '5-1': 'h', '5-2': 'b', '5-3': 'f', '5-4': 'l', '6-1': 'j', '6-2': 'v', '6-3': 'w', '6-4': 'x',
+  '7-1': 'y', '7-2': 'z', '7-3': 'qu', '7-4': 'ff', '7-5': 'll', '7-6': 'ss', '7-7': 'zz',
+  '8-1': 'sh', '8-2': 'ch', '8-3': 'th', '8-4': 'ng', '9-1': 'ai', '9-2': 'ee', '9-3': 'igh', '9-4': 'oa', '9-5': 'oo',
+  '10-1': 'oo2', '10-2': 'ar', '10-3': 'ur', '10-4': 'ow', '10-5': 'oi', '10-6': 'or',
+  '11-1': 'er', '11-2': 'a_e', '11-3': 'i_e', '11-4': 'o_e', '11-5': 'u_e', '11-6': 'air', '11-7': 'ear',
+};
+function migrateStars(stars: Record<string, number>): Record<string, number> {
+  const out: Record<string, number> = {};
+  for (const [k, v] of Object.entries(stars)) {
+    const id = OLD_LEVEL_IDS[k] ?? k;
+    out[id] = Math.max(out[id] ?? 0, v);
+  }
+  return out;
+}
+
+/**
  * 檢查並補齊一份進度（瀏覽器裡的、存檔讀回來的、備份檔的）。
  * 不像進度的資料回傳 null；個別壞掉的小朋友資料丟掉，缺的欄位補上空的。
  */
@@ -65,7 +91,8 @@ export function normalizeStore(x: unknown): Store | null {
     if (!isRecord(p)) continue;
     profiles[avatar] = {
       ...(p as Partial<Profile>),
-      stars: isRecord(p.stars) ? (p.stars as Profile['stars']) : {},
+      stars: isRecord(p.stars) ? migrateStars(p.stars as Profile['stars']) : {},
+      grade: isGrade(p.grade) ? p.grade : undefined,
       sounds: isRecord(p.sounds) ? (p.sounds as Profile['sounds']) : {},
       coins: typeof p.coins === 'number' && Number.isFinite(p.coins) ? p.coins : undefined,
       owned: Array.isArray(p.owned) ? p.owned.filter((id): id is string => typeof id === 'string') : undefined,
@@ -243,6 +270,16 @@ export function saveVolume(v: number) {
   const s = load();
   s.volume = v;
   save(s);
+}
+
+/** 這個小朋友的年級（出題範圍） */
+export function getGrade(avatar: string): Grade {
+  return getProfile(avatar).grade ?? DEFAULT_GRADE;
+}
+export function saveGrade(avatar: string, grade: Grade) {
+  update(avatar, (p) => {
+    p.grade = grade;
+  });
 }
 
 export function getProfile(avatar: string): Profile {

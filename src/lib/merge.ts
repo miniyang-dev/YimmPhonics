@@ -40,6 +40,8 @@ function mergeProfile(newer: Profile, older: Profile): Profile {
     coins: Math.max(newer.coins ?? 0, older.coins ?? 0),
     owned: union(newer.owned, older.owned),
     wearing: newer.wearing ?? older.wearing,
+    // 年級是家長的選擇：比較晚改的那邊沒選過，就用另一邊選的
+    grade: newer.grade ?? older.grade,
     vocab,
     // 錯字本兩邊的字都留：多複習一次沒關係，漏掉才可惜
     wrong: { ...(older.wrong ?? {}), ...(newer.wrong ?? {}) },

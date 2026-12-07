@@ -17,13 +17,25 @@ Live site: <https://phonics.yimmhub.com>
 
 | Activity | What it practises | How it works |
 |---|---|---|
-| 🔤 **Phonics** | Letter sounds | 11 units, 50 letters and letter combinations (s, a, t, p … sh, ch, ai, ee, magic e …), 83 practice words. Two mini-games: **Bubble Pop**, where the child hears a sound and pops the bubble with the matching letter, and **Spelling Blocks**, where the child sees a picture, hears a word and builds it letter by letter. Each letter is sounded out as it is placed. |
+| 🔤 **Phonics** | Letter sounds | 12 units, 53 letters and letter combinations (s, a, t, p … sh, ch, magic e, ai, ee …), 114 practice words. Two mini-games: **Bubble Pop**, where the child hears a sound and pops the bubble with the matching letter, and **Spelling Blocks**, where the child sees a picture, hears a word and builds it letter by letter. Each letter is sounded out as it is placed. |
 | 👂 **Listen & Choose** | Listening | The game says an English word; the child picks it from three written words. |
 | 📖 **Words** | Vocabulary | Optional study cards (English, phonetics, audio, Chinese meaning with Zhuyin), then questions: see the English word, pick the Chinese meaning. |
 | 🌟 **Test Practice** | Words the parent chooses | The parent types in the words being taught at school this week (with an optional Chinese meaning). The game builds rounds from just those words. |
 | 📕 **Mistakes Book** | Review | Every word answered wrongly is collected here and asked again in the same question type until the child gets it right. |
 
 Wrong answers never punish the child: the item shakes, the sound is replayed, and they try again. Correct answers get spoken praise.
+
+## Grade levels
+
+Parents choose a grade level for each child in the settings: **Grades 1-2**, **Grades 3-4** or **Grades 5-6** (the default is Grades 1-2). The level decides which content is offered. Levels are cumulative: a higher level also includes the lower levels' content as review. Changing the level never removes stars, coins or the Mistakes Book.
+
+| Level | Phonics units | Word themes |
+|---|---|---|
+| Grades 1-2 | Units 1–7: the 26 letter sounds, short vowels, CVC words (cat, pig, sun) | 22 themes, about 220 everyday words: numbers, colours, family, body, animals, fruit, food, school things, clothes, weather, feelings … |
+| Grades 3-4 | Units 8–10: sh / ch / th / ng, magic e (a_e, i_e …), vowel teams (ai, ee, oa …) | 25 more themes, about 460 words in total: meals, days, months, places, sports, jobs, question words … |
+| Grades 5-6 | Units 11–12: ar / ur / or / er, ow / oi, air / ear | 14 more themes, about 600 words in total (abstract words and function words such as a, the, of), plus the full 5,000-word list |
+
+Within the child's own level, phonics units unlock in order. Units from lower levels are always open, so a child who starts at Grades 3-4 does not have to finish the Grades 1-2 units first.
 
 ## Word list
 
@@ -36,6 +48,7 @@ Wrong answers never punish the child: the item shakes, the sound is replayed, an
 Settings are behind the ⚙️ button. You must **press and hold** it, so a child does not open it by accident. There you can:
 
 - Adjust the in-game volume.
+- Choose each child's grade level (see above).
 - Choose how many rounds before a rest reminder (3, 5, 8, 10, 15, or off).
 - Add or remove children.
 - Enter the word list for **Test Practice**.

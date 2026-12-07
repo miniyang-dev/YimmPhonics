@@ -18,6 +18,7 @@ import {
   claimChest,
   clearVocabWrong,
   getDaily,
+  getGrade,
   getProfile,
   getRestAfter,
   getSpecialText,
@@ -51,6 +52,7 @@ import Shop from './screens/Shop';
 import VocabRun, { type VocabItem } from './screens/VocabRun';
 import VocabSets, { type VocabTab } from './screens/VocabSets';
 import { buildSpecialRound, parseSpecial, resolveSpecial } from './lib/special';
+import { themesFor, unitGrade } from './lib/grades';
 
 setVolume(getVolume());
 
@@ -112,7 +114,9 @@ export default function App() {
 
   /** 玩一個主題包 */
   const startTheme = (mode: VocabMode, id: string) => {
-    withVocab(Promise.all([loadVocab(), loadThemes()]), ([all, themes]) => {
+    withVocab(Promise.all([loadVocab(), loadThemes()]), ([all, allThemes]) => {
+      // 只排這個年級看得到的主題包，「下一包」才不會跑到更高年級
+      const themes = avatar ? themesFor(allThemes, getGrade(avatar)) : allThemes;
       const at = themes.findIndex((t) => t.id === id);
       if (at < 0) return;
       setVocab(all);
@@ -215,7 +219,9 @@ export default function App() {
       );
     case 'level': {
       const { level } = screen;
-      const next = levels[levels.findIndex((l) => l.id === level.id) + 1];
+      const after = levels[levels.findIndex((l) => l.id === level.id) + 1];
+      // 下一關屬於更高年級的單元就不接下去
+      const next = after && unitGrade(after.unit) <= getGrade(avatar) ? after : undefined;
       return (
         <LevelScreen
           key={screen.run}
@@ -552,7 +558,11 @@ function Hub({
   );
 }
 
-/** 發音：先選單元。前一個單元每一關都過了，下一個單元才打開。 */
+/**
+ * 發音：先選單元。只列這個年級（含更低年級）的單元。
+ * 這個年級的單元要照順序過：前一個單元每一關都過了才打開，第一個一定打開；
+ * 更低年級的單元當複習，全部打開（3-4 年級才開始用的小朋友不用先過完 1-2 年級）。
+ */
 function PhonicsUnits({
   avatar,
   onBack,
@@ -563,9 +573,14 @@ function PhonicsUnits({
   onOpen: (unit: number) => void;
 }) {
   const stars = getProfile(avatar).stars;
+  const grade = getGrade(avatar);
+  const shown = units.filter((u) => unitGrade(u) <= grade);
+  const firstOfGrade = shown.find((u) => unitGrade(u) === grade);
   const passed = (unit: number) => levels.filter((l) => l.unit === unit).every((l) => stars[l.id] > 0);
-  // 下一個要玩的單元：第一個還沒全過的
-  const nextUnit = units.find((u) => !passed(u));
+  const isLocked = (unit: number, i: number) =>
+    unitGrade(unit) === grade && unit !== firstOfGrade && i > 0 && !passed(shown[i - 1]);
+  // 下一個要玩的單元：這個年級第一個還沒全過的（都過了就看更低年級有沒有漏的）
+  const nextUnit = shown.find((u) => unitGrade(u) === grade && !passed(u)) ?? shown.find((u) => !passed(u));
   return (
     <div className="screen menu k-phonics">
       <header className="topbar">
@@ -578,9 +593,9 @@ function PhonicsUnits({
         </div>
       </header>
       <div className="units tray">
-        {units.map((unit, i) => {
+        {shown.map((unit, i) => {
           const mine = levels.filter((l) => l.unit === unit);
-          const locked = i > 0 && !passed(units[i - 1]);
+          const locked = isLocked(unit, i);
           const got = mine.reduce((sum, l) => sum + (stars[l.id] ?? 0), 0);
           const shown = [...new Set(letters.filter((l) => l.unit === unit).map((l) => showOf(l.letter)))];
           return (

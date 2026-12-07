@@ -8,11 +8,13 @@ import { loadPhotoCredits, photoCount, type PhotoCredit } from '../lib/photos';
 import { SPECIAL_MAX, SPECIAL_ROUND, parseSpecial, resolveSpecial, type SpecialWord } from '../lib/special';
 import { loadVocab } from '../lib/vocab';
 import { fileSaveStatus } from '../lib/sync';
+import { GRADES, unitGrade, type Grade } from '../lib/grades';
 import {
   AVATARS,
   questDone,
   addProfile,
   getBackupAt,
+  getGrade,
   getProfile,
   getRestAfter,
   getSpecialText,
@@ -23,6 +25,7 @@ import {
   readBackup,
   removeProfile,
   restoreBackup,
+  saveGrade,
   saveRestAfter,
   saveSpecialText,
   saveVolume,
@@ -233,6 +236,11 @@ export function ParentSettings({
             ))}
             {kids.length === 0 && <p className="hint">還沒有小朋友，從下面選一個頭像加入。</p>}
           </div>
+          {kids.length > 0 && (
+            <p className="hint">
+              年級決定出題範圍：發音單元和單字主題只出這個年級和更低年級的內容。換年級不會影響星星、金幣和錯字本。
+            </p>
+          )}
           {unused.length > 0 && (
             <>
               <h3>加一位：選他的頭像</h3>
@@ -273,8 +281,11 @@ export function ParentSettings({
 /** 家長看的進度：練了多少、今天練了沒、哪些字和音最常錯 */
 function KidCard({ avatar, onRemove }: { avatar: string; onRemove: () => void }) {
   const p = getProfile(avatar);
+  const [grade, setGrade] = useState<Grade>(() => getGrade(avatar));
   const done = (r: Record<string, number> | undefined) => Object.values(r ?? {}).filter((n) => n > 0).length;
-  const phonics = levels.filter((l) => p.stars[l.id] > 0).length;
+  // 發音只算這個年級（含更低年級）範圍內的關卡
+  const inGrade = levels.filter((l) => unitGrade(l.unit) <= grade);
+  const phonics = inGrade.filter((l) => p.stars[l.id] > 0).length;
   const d = p.daily;
   const lastDay = !d ? '還沒練習過' : d.date === today() ? `今天 ${d.rounds} 輪` : `上次是 ${d.date}`;
   const quest = d && d.date === today() && questDone(d.done ?? []) ? '（今日任務完成）' : '';
@@ -309,6 +320,23 @@ function KidCard({ avatar, onRemove }: { avatar: string; onRemove: () => void })
           <Emoji e="✕" />
         </button>
       </div>
+      <div className="grade-row" role="radiogroup" aria-label={`${avatar} 的年級`}>
+        <span className="grade-label">年級</span>
+        {GRADES.map((g) => (
+          <button
+            key={g.grade}
+            role="radio"
+            aria-checked={grade === g.grade}
+            className={'rest-opt' + (grade === g.grade ? ' on' : '')}
+            onClick={() => {
+              setGrade(g.grade);
+              saveGrade(avatar, g.grade);
+            }}
+          >
+            {g.label}
+          </button>
+        ))}
+      </div>
       <dl className="kid-stats">
         <dt>練習</dt>
         <dd>
@@ -317,7 +345,7 @@ function KidCard({ avatar, onRemove }: { avatar: string; onRemove: () => void })
         </dd>
         <dt>發音</dt>
         <dd>
-          過了 {phonics} / {levels.length} 關
+          過了 {phonics} / {inGrade.length} 關
         </dd>
         <dt>聽音選字</dt>
         <dd>練過 {done(p.vocab?.listen)} 組</dd>
