@@ -1,4 +1,4 @@
-// 安親班練習：家長自己指定幾個字（學校這週教的、常忘的），只用這幾個字出題。
+// 考前練習：家長自己指定幾個字（學校這週教的、常忘的），只用這幾個字出題。
 import type { VocabItem } from '../screens/VocabRun';
 import { shuffle, type VocabWord } from './vocab';
 

@@ -390,7 +390,7 @@ function PhotoCredits() {
   );
 }
 
-/** 安親班練習：家長指定幾個字，首頁會多一個入口只考這幾個字 */
+/** 考前練習：家長指定幾個字，首頁會多一個入口只考這幾個字 */
 /**
  * 備份與還原：進度只存在這台裝置的瀏覽器裡，清除瀏覽資料或換裝置就沒了，
  * 所以讓家長把全部進度存成一個檔案，需要時再放回來。
@@ -494,7 +494,7 @@ function SpecialWords() {
   const noZh = words.filter((w) => !w.zh);
   return (
     <section>
-      <h3>安親班練習的單字{words.length > 0 ? `（${words.length} 個）` : ''}</h3>
+      <h3>考前練習的單字{words.length > 0 ? `（${words.length} 個）` : ''}</h3>
       <textarea
         className="special-input"
         rows={5}
@@ -507,7 +507,7 @@ function SpecialWords() {
         autoCapitalize="off"
         autoCorrect="off"
         spellCheck={false}
-        aria-label="安親班練習的單字"
+        aria-label="考前練習的單字"
       />
       {words.length > 0 && (
         <ul className="special-list">
@@ -521,7 +521,7 @@ function SpecialWords() {
         </ul>
       )}
       <p className="hint">
-        有字的時候，首頁會出現「<Emoji e="🌟" /> 安親班練習」，只用這幾個字出題：先看單字卡，再做聽音選字和看字選中文。一輪最多考{' '}
+        有字的時候，首頁會出現「<Emoji e="🌟" /> 考前練習」，只用這幾個字出題：先看單字卡，再做聽音選字和看字選中文。一輪最多考{' '}
         {SPECIAL_ROUND} 個字（超過就每次隨機挑），清單最多 {SPECIAL_MAX} 個字。清空就會收起入口。
       </p>
       {noZh.length > 0 && (

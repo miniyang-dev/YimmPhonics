@@ -124,7 +124,7 @@ export default function App() {
       setScreen({ name: 'review', items, run: ++run.current });
     });
   };
-  /** 安親班練習：只用家長指定的那幾個字出題 */
+  /** 考前練習：只用家長指定的那幾個字出題 */
   const startSpecial = () => {
     void loadVocab().then((all) => {
       const words = resolveSpecial(parseSpecial(getSpecialText()), all);
@@ -380,7 +380,7 @@ function Hub({
   const profile = getProfile(avatar);
   const coins = profile.coins ?? 0;
   const wrongCount = Object.keys(profile.wrong ?? {}).length;
-  // 家長有設定安親班練習的字才顯示入口
+  // 家長有設定考前練習的字才顯示入口
   const specialCount = parseSpecial(getSpecialText()).length;
   const daily = getDaily(avatar);
   // 今日任務：發音、聽音選字、單字各過一關
@@ -460,9 +460,9 @@ function Hub({
         </div>
         <div className={'home-extra' + (specialCount > 0 ? '' : ' single')}>
           {specialCount > 0 && (
-            <button className="extra-card special" onClick={onSpecial} aria-label={`安親班練習：練習指定的 ${specialCount} 個字`}>
+            <button className="extra-card special" onClick={onSpecial} aria-label={`考前練習：練習指定的 ${specialCount} 個字`}>
               <span className="emoji"><Emoji e="🌟" /></span>
-              <Zhuyin text="安親班練習" zhuyin="ㄢ ㄑㄧㄣ ㄅㄢ ㄌㄧㄢˋ ㄒㄧˊ" />
+              <Zhuyin text="考前練習" zhuyin="ㄎㄠˇ ㄑㄧㄢˊ ㄌㄧㄢˋ ㄒㄧˊ" />
               <span className="review-count">{specialCount}</span>
             </button>
           )}

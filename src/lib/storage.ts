@@ -221,7 +221,7 @@ export function saveRestAfter(n: number) {
   s.restAfter = n;
   save(s);
 }
-/** 安親班練習的單字清單（家長打的原文，解析在 lib/special.ts） */
+/** 考前練習的單字清單（家長打的原文，解析在 lib/special.ts） */
 export function getSpecialText(): string {
   return load().special ?? '';
 }
