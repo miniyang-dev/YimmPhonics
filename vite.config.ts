@@ -119,5 +119,7 @@ export default defineConfig({
   plugins: [react(), progressFile()],
   // host: true 讓同一個 Wi-Fi 的平板、手機也連得到這台電腦（http://這台電腦的IP:5183）
   server: { port: 5183, host: true },
-  preview: { host: true },
+  // 對外網站（phonics.yimmhub.com）：WSL 裡用 vite preview 跑、cloudflared 轉進來（見 deploy/wsl-setup.sh）。
+  // Vite 預設會擋掉不認識的網域（回 403），所以要把 yimmhub.com 的子網域加進來。
+  preview: { host: true, allowedHosts: ['.yimmhub.com'] },
 });
