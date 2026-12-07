@@ -42,7 +42,7 @@ type Store = {
 };
 
 /** 預設玩幾輪就請他休息 */
-export const DEFAULT_REST_AFTER = 10;
+export const DEFAULT_REST_AFTER = 5;
 
 const KEY = 'yimm-phonics-v1';
 export const AVATARS = ['🐰', '🐻', '🐱', '🐶', '🐼', '🦊', '🐯', '🐸', '🐵', '🐧', '🦁', '🐨', '🐷', '🐮', '🐹', '🦄', '🐙', '🐢', '🦖', '🐳'];

@@ -90,7 +90,10 @@ export function shopItem(id: string | undefined): ShopItem | undefined {
   return id ? byId.get(id) : undefined;
 }
 
-/** 一輪練習賺多少金幣：第一次就答對 2 枚，試了幾次才對 1 枚 */
+/**
+ * 一輪練習賺多少金幣：第一次就答對的題數每 2 題 1 枚（無條件進位），全對再加 1 枚。
+ * 8 題全對 5 枚、錯一半 2 枚；最便宜的東西要玩 3 輪，皇冠大約 20 輪。
+ */
 export function coinsFor(firstTry: number, total: number): number {
-  return firstTry * 2 + (total - firstTry);
+  return Math.ceil(firstTry / 2) + (total > 0 && firstTry === total ? 1 : 0);
 }
