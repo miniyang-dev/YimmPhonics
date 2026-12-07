@@ -1,5 +1,6 @@
 import { useEffect, useMemo, useRef, useState } from 'react';
 import Emoji from './Emoji';
+import FullscreenButton from './Fullscreen';
 import Character from './Character';
 import Zhuyin from './Zhuyin';
 import { letters, levels, promptClip, showOf, units, type Level } from './data';
@@ -469,6 +470,7 @@ function Hub({
             <span className="chest-box emoji"><Emoji e={daily.claimed ? '✅' : '🎁'} /></span>
           </button>
           <HoldButton inline onHold={() => setSettings(true)} />
+          <FullscreenButton />
         </header>
         <div className="home-plays">
           {PLAYS.map((p) => {

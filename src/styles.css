@@ -520,6 +520,34 @@ button {
   clip-path: inset(0 0 0 0);
   transition: clip-path 1.2s linear;
 }
+/* 全螢幕按鈕：跟家長設定的齒輪同一種淡淡的樣子，不搶小朋友的注意 */
+.round.fs {
+  background: rgba(255, 255, 255, 0.6);
+  box-shadow: none;
+  display: grid;
+  place-items: center;
+}
+.home-head .round.fs {
+  width: 44px;
+  height: 44px;
+}
+.home-head .round.fs svg {
+  width: 22px;
+  height: 22px;
+}
+/* 手機寬度時今日任務那一列放不下：首頁不放，改從「選小朋友」畫面按 */
+@media (max-width: 599px) {
+  .home-head .round.fs {
+    display: none;
+  }
+}
+.round.fs svg {
+  fill: none;
+  stroke: var(--ink);
+  stroke-width: 2.4;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
 .sheet-backdrop {
   position: fixed;
   inset: 0;

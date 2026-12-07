@@ -1,5 +1,6 @@
 import { useEffect, useRef, useState } from 'react';
 import Emoji from '../Emoji';
+import FullscreenButton from '../Fullscreen';
 import Character from '../Character';
 import { letters, levels, promptClip, showOf } from '../data';
 import { playSeq, setVolume } from '../lib/audio';
@@ -68,6 +69,7 @@ export default function Profiles({ onPick }: { onPick: (avatar: string) => void 
     <div className="screen">
       <header className="topbar">
         <HoldButton onHold={() => setSettings(true)} />
+        <FullscreenButton />
       </header>
       <Logo />
       <div className="avatars grow">
