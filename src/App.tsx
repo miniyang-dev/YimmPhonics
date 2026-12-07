@@ -25,8 +25,10 @@ import {
   recordSound,
   recordStars,
   recordVocabStars,
+  pruneVocabWrong,
   recordVocabWrong,
   renameProfile,
+  subscribeStore,
   totalStars,
   type ChestReward,
   type VocabMode,
@@ -53,10 +55,10 @@ setVolume(getVolume());
 
 /** 複習一輪最多幾個字 */
 const REVIEW_SIZE = 10;
-/** 寶箱可能送的裝飾：便宜的那些 */
 /** 聽音選字找相似字的範圍：學到這一組為止的字，再多看後面一些；至少 600 個才找得到夠像的 */
 const listenPool = (all: VocabWord[], set: number) => all.slice(0, Math.max(600, (set + 1) * SET_SIZE + 300));
-const CHEST_GIFTS = SHOP.filter((i) => i.price <= 50).map((i) => i.id);
+/** 寶箱可能送的裝飾：便宜的那些 */
+const CHEST_GIFTS = SHOP.filter((i) => i.price <= 75).map((i) => i.id);
 
 type Screen =
   | { name: 'profiles' }
@@ -77,15 +79,31 @@ export default function App() {
   const [vocab, setVocab] = useState<VocabWord[] | null>(null);
   const played = useRef(0);
   const run = useRef(0);
+  // 開始一輪要先載入詞庫（第一次要一點時間）：載完之前小朋友又點了別的，就不要再跳過去
+  const starting = useRef(0);
+  const [, setTick] = useState(0);
+  // 進度被整份換掉（另一台裝置玩過、從存檔讀回來）：重畫，星星和金幣才會是新的
+  useEffect(() => subscribeStore(() => setTick((t) => t + 1)), []);
 
   const go = (s: Screen) => {
+    starting.current++;
     stopAudio();
     setScreen(s);
   };
+  /** 載入詞庫後再做 then；這段時間畫面換了（或又按了一次）就放棄 */
+  const withVocab = <T,>(load: Promise<T>, then: (v: T) => void) => {
+    const my = ++starting.current;
+    void load.then((v) => {
+      if (my === starting.current) then(v);
+    });
+  };
   const hub = () => go({ name: 'hub' });
-  const startLevel = (level: Level) => setScreen({ name: 'level', level, run: ++run.current });
+  const startLevel = (level: Level) => {
+    starting.current++;
+    setScreen({ name: 'level', level, run: ++run.current });
+  };
   const startSet = (mode: VocabMode, set: number) => {
-    void loadVocab().then((all) => {
+    withVocab(loadVocab(), (all) => {
       setVocab(all);
       setScreen({ name: 'vocabRun', mode, set, run: ++run.current });
     });
@@ -93,7 +111,7 @@ export default function App() {
 
   /** 玩一個主題包 */
   const startTheme = (mode: VocabMode, id: string) => {
-    void Promise.all([loadVocab(), loadThemes()]).then(([all, themes]) => {
+    withVocab(Promise.all([loadVocab(), loadThemes()]), ([all, themes]) => {
       const at = themes.findIndex((t) => t.id === id);
       if (at < 0) return;
       setVocab(all);
@@ -104,7 +122,7 @@ export default function App() {
   /** 從錯字本挑幾個字來複習；每個字照當初錯的題型出，選項從它原本那一組挑 */
   const startReview = () => {
     if (!avatar) return;
-    void loadVocab().then((all) => {
+    withVocab(loadVocab(), (all) => {
       const wrong = getProfile(avatar).wrong ?? {};
       const index = new Map(all.map((w, i) => [w.word, i]));
       const items: VocabItem[] = [];
@@ -126,7 +144,7 @@ export default function App() {
   };
   /** 考前練習：只用家長指定的那幾個字出題 */
   const startSpecial = () => {
-    void loadVocab().then((all) => {
+    withVocab(loadVocab(), (all) => {
       const words = resolveSpecial(parseSpecial(getSpecialText()), all);
       if (words.length === 0) return;
       const { learn, items } = buildSpecialRound(words, all);
@@ -377,6 +395,18 @@ function Hub({
   const [settings, setSettings] = useState(false);
   const [, refresh] = useState(0);
   const [reward, setReward] = useState<ChestReward | null>(null);
+  // 先在背景載入詞庫：點錯字本、考前練習時馬上就能開始。
+  // 順便把詞庫裡已經沒有的字從錯字本拿掉，免得按鈕顯示有字、點了卻沒反應
+  useEffect(() => {
+    let alive = true;
+    void loadVocab().then((all) => {
+      const known = new Set(all.map((w) => w.word));
+      if (alive && pruneVocabWrong(avatar, (w) => known.has(w)) > 0) refresh((n) => n + 1);
+    });
+    return () => {
+      alive = false;
+    };
+  }, [avatar]);
   const profile = getProfile(avatar);
   const coins = profile.coins ?? 0;
   const wrongCount = Object.keys(profile.wrong ?? {}).length;

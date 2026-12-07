@@ -16,7 +16,7 @@ type Props = {
   onDone: (firstTry: boolean) => void;
 };
 
-type Drag = { id: number; startX: number; startY: number; dx: number; dy: number };
+type Drag = { id: number; pointerId: number; startX: number; startY: number; dx: number; dy: number };
 
 /**
  * 拼字積木：看圖、聽字，把字母拖（或點）進格子。
@@ -86,22 +86,23 @@ export default function Blocks({ word, tray, hint, intro, onAttempt, onDone }: P
   };
 
   const onPointerDown = (e: React.PointerEvent<HTMLButtonElement>, id: number) => {
-    if (solved || used[id]) return;
+    // 已經有一隻手指在拖了：第二隻手指不理，免得放下時擺錯積木
+    if (solved || used[id] || dragRef.current) return;
     try {
       e.currentTarget.setPointerCapture(e.pointerId);
     } catch {
       // 抓不到指標也還能用點的
     }
-    setDrag({ id, startX: e.clientX, startY: e.clientY, dx: 0, dy: 0 });
+    setDrag({ id, pointerId: e.pointerId, startX: e.clientX, startY: e.clientY, dx: 0, dy: 0 });
   };
   const onPointerMove = (e: React.PointerEvent) => {
     const drag = dragRef.current;
-    if (!drag) return;
+    if (!drag || e.pointerId !== drag.pointerId) return;
     setDrag({ ...drag, dx: e.clientX - drag.startX, dy: e.clientY - drag.startY });
   };
   const onPointerUp = (e: React.PointerEvent) => {
     const drag = dragRef.current;
-    if (!drag) return;
+    if (!drag || e.pointerId !== drag.pointerId) return;
     const moved = Math.hypot(drag.dx, drag.dy);
     setDrag(null);
     if (moved < 12) {

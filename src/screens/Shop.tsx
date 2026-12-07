@@ -1,4 +1,4 @@
-import { useState } from 'react';
+import { useEffect, useState } from 'react';
 import Emoji from '../Emoji';
 import Character from '../Character';
 import Zhuyin from '../Zhuyin';
@@ -16,6 +16,12 @@ export default function Shop({ avatar, onBack }: { avatar: string; onBack: () =>
   const owned = profile.owned ?? [];
   const wearing = profile.wearing ?? {};
   const refresh = () => setTick((t) => t + 1);
+  // 晃半秒就停；換點別的東西就從頭晃，離開畫面時清掉計時器
+  useEffect(() => {
+    if (!shaking) return;
+    const t = window.setTimeout(() => setShaking(null), 500);
+    return () => window.clearTimeout(t);
+  }, [shaking]);
 
   const tap = (item: ShopItem) => {
     if (owned.includes(item.id)) {
@@ -26,7 +32,6 @@ export default function Shop({ avatar, onBack }: { avatar: string; onBack: () =>
     } else {
       // 金幣不夠：晃一下
       setShaking(item.id);
-      window.setTimeout(() => setShaking(null), 500);
     }
     refresh();
   };

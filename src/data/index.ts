@@ -100,8 +100,10 @@ const PRAISE: PromptKey[] = ['great', 'praise1', 'praise2', 'praise3', 'praise4'
 let lastPraise = -1;
 /** 答對時的鼓勵語音：隨機挑一句，不連續重複 */
 export function praiseClip(): Clip {
-  let i = Math.floor(Math.random() * PRAISE.length);
-  if (i === lastPraise) i = (i + 1) % PRAISE.length;
+  // 從「上一句以外」的句子裡平均挑一句，不會連續兩次一樣
+  const others = PRAISE.length - (lastPraise >= 0 ? 1 : 0);
+  let i = Math.floor(Math.random() * others);
+  if (lastPraise >= 0 && i >= lastPraise) i++;
   lastPraise = i;
   return promptClip(PRAISE[i]);
 }

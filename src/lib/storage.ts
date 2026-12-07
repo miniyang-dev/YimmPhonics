@@ -25,116 +25,125 @@ export type Profile = {
   days?: Record<string, number>;
 };
 
-/** 每天完成幾輪就可以開寶箱 */
 /** 今日任務要各過一關的三種練習：發音、聽音選字、單字 */
 export type QuestKind = 'phonics' | 'listen' | 'cards';
 export const QUEST_KINDS: QuestKind[] = ['phonics', 'listen', 'cards'];
 export type ChestReward = { coins: number } | { item: string };
-type Store = {
+export type Store = {
   profiles: Record<string, Profile>;
   volume?: number;
   restAfter?: number;
   special?: string;
   /** 上次下載備份檔是哪一天 */
   backupAt?: string;
-  /** 最後一次改動的時間（毫秒）：跟電腦上的存檔比誰比較新 */
+  /** 這台裝置最後一次改動的時間（毫秒） */
   updatedAt?: number;
+  /** 電腦上的存檔（lib/sync.ts）：這份進度是根據存檔的第幾版改的。版號由電腦那邊給，不看各裝置的時鐘 */
+  rev?: number;
+  /** 最後一次跟存檔一致時的 updatedAt；跟 updatedAt 不同就表示有改動還沒寫進存檔 */
+  syncedAt?: number;
 };
 
 /** 預設玩幾輪就請他休息 */
 export const DEFAULT_REST_AFTER = 5;
 
 const KEY = 'yimm-phonics-v1';
+/** 進度被換掉（從存檔讀回來、別的分頁改了）時發出的事件，畫面收到就重畫 */
+const CHANGE_EVENT = 'yimm-store-change';
 export const AVATARS = ['🐰', '🐻', '🐱', '🐶', '🐼', '🦊', '🐯', '🐸', '🐵', '🐧', '🦁', '🐨', '🐷', '🐮', '🐹', '🦄', '🐙', '🐢', '🦖', '🐳'];
 
+const isRecord = (v: unknown): v is Record<string, unknown> => !!v && typeof v === 'object' && !Array.isArray(v);
+
+/**
+ * 檢查並補齊一份進度（瀏覽器裡的、存檔讀回來的、備份檔的）。
+ * 不像進度的資料回傳 null；個別壞掉的小朋友資料丟掉，缺的欄位補上空的。
+ */
+export function normalizeStore(x: unknown): Store | null {
+  if (!isRecord(x) || !isRecord(x.profiles)) return null;
+  const profiles: Record<string, Profile> = {};
+  for (const [avatar, p] of Object.entries(x.profiles)) {
+    if (!isRecord(p)) continue;
+    profiles[avatar] = {
+      ...(p as Partial<Profile>),
+      stars: isRecord(p.stars) ? (p.stars as Profile['stars']) : {},
+      sounds: isRecord(p.sounds) ? (p.sounds as Profile['sounds']) : {},
+      coins: typeof p.coins === 'number' && Number.isFinite(p.coins) ? p.coins : undefined,
+      owned: Array.isArray(p.owned) ? p.owned.filter((id): id is string => typeof id === 'string') : undefined,
+    };
+  }
+  return { ...(x as Partial<Store>), profiles };
+}
+
+// 讀過一次就留在記憶體：畫面每次重畫都要讀好幾次，不用每次都解析整份 JSON
+let cache: Store | null = null;
 function load(): Store {
+  if (cache) return cache;
   try {
     const raw = localStorage.getItem(KEY);
-    if (raw) return JSON.parse(raw) as Store;
+    if (raw) cache = normalizeStore(JSON.parse(raw));
   } catch {
     // 壞掉的資料當作沒有
   }
-  return { profiles: {} };
+  cache ??= { profiles: {} };
+  return cache;
 }
+function writeLocal(s: Store) {
+  try {
+    localStorage.setItem(KEY, JSON.stringify(s));
+  } catch {
+    // 無痕模式、空間滿了：記憶體裡的還在，這次照樣能玩，也照樣會寫進電腦上的存檔
+  }
+}
+const savedListeners = new Set<() => void>();
 function save(s: Store) {
   s.updatedAt = Date.now();
-  const json = JSON.stringify(s);
-  try {
-    localStorage.setItem(KEY, json);
-  } catch {
-    // 無痕模式等情況：只是不存進度
-  }
-  pushToFile(json);
+  cache = s;
+  writeLocal(s);
+  savedListeners.forEach((fn) => fn());
+}
+function emitChange() {
+  window.dispatchEvent(new Event(CHANGE_EVENT));
+}
+if (typeof window !== 'undefined') {
+  // 同一台裝置開了兩個分頁：另一個分頁改了就重讀
+  window.addEventListener('storage', (e) => {
+    if (e.key !== KEY) return;
+    cache = null;
+    emitChange();
+  });
 }
 
-// ---------- 電腦上的存檔 ----------
-// 用這台電腦的 pnpm dev／preview 開遊戲時，進度也會寫進專案資料夾的 saves/progress.json（vite.config.ts 的 progressFile）。
-// 瀏覽器的資料被清掉、換瀏覽器，開啟時會從檔案讀回來。放在靜態主機上沒有這個檔案，就只存在瀏覽器裡。
-const FILE_URL = './__progress';
-/** 有沒有存檔可用：null 是還不知道 */
-let fileOn: boolean | null = null;
-let fileSavedAt: number | undefined;
-let pending: number | undefined;
-let queued: string | undefined;
+// ---------- 給 lib/sync.ts（電腦上的存檔）用 ----------
 
-function pushToFile(json: string) {
-  if (fileOn === false) return;
-  queued = json;
-  // 連續好幾次改動（答一題會寫好幾次）合成一次寫入
-  window.clearTimeout(pending);
-  pending = window.setTimeout(() => void flushToFile(), 300);
+/** 每次進度有改動就呼叫 fn */
+export function onSaved(fn: () => void) {
+  savedListeners.add(fn);
 }
-async function flushToFile() {
-  if (queued === undefined || fileOn !== true) return;
-  const body = queued;
-  queued = undefined;
-  try {
-    const res = await fetch(FILE_URL, { method: 'PUT', body, headers: { 'Content-Type': 'application/json' }, keepalive: body.length < 60000 });
-    if (res.ok) fileSavedAt = Date.now();
-  } catch {
-    // 伺服器關了：進度還在瀏覽器裡，下次開啟會再補寫
-  }
+/** 目前的整份進度（唯讀，要改請用下面兩個函式） */
+export function readStore(): Readonly<Store> {
+  return load();
 }
-/**
- * 開啟時跟電腦上的存檔對一次：瀏覽器這邊是空的、或存檔比較新，就用存檔的；不然把瀏覽器的寫進存檔。
- * 要在畫面出來之前做完（main.tsx）。
- */
-export async function syncWithFile(): Promise<void> {
-  try {
-    const ctl = new AbortController();
-    const timer = window.setTimeout(() => ctl.abort(), 2000);
-    const res = await fetch(FILE_URL, { cache: 'no-store', signal: ctl.signal });
-    window.clearTimeout(timer);
-    // 靜態主機沒有這個網址：會是 404，或回首頁的 HTML
-    if (res.status !== 204 && !(res.ok && (res.headers.get('Content-Type') ?? '').includes('json'))) {
-      fileOn = false;
-      return;
-    }
-    fileOn = true;
-    const local = load();
-    const hasLocal = Object.keys(local.profiles).length > 0;
-    const inFile = res.status === 204 ? null : ((await res.json()) as Store);
-    const hasFile = !!inFile?.profiles && Object.keys(inFile.profiles).length > 0;
-    // 瀏覽器這邊有進度但從來沒跟存檔對過（加這個功能以前就在玩的）：以瀏覽器的為準
-    const fileNewer = hasFile && local.updatedAt !== undefined && (inFile?.updatedAt ?? 0) > local.updatedAt;
-    if (inFile && hasFile && (!hasLocal || fileNewer)) {
-      try {
-        localStorage.setItem(KEY, JSON.stringify(inFile));
-      } catch {
-        // 存不進瀏覽器就算了，這次照樣能玩
-      }
-      fileSavedAt = inFile.updatedAt;
-    } else if (hasLocal) {
-      queued = JSON.stringify({ ...local, updatedAt: local.updatedAt ?? Date.now() });
-      await flushToFile();
-    }
-  } catch {
-    fileOn = false;
-  }
+/** 用存檔那邊的版本換掉（不算新的改動），並通知畫面重畫 */
+export function replaceStore(s: Store) {
+  cache = s;
+  writeLocal(s);
+  emitChange();
 }
-/** 給家長設定頁看：有沒有在存檔、最後一次寫入的時間 */
-export function fileSaveStatus(): { on: boolean; at?: number } {
-  return { on: fileOn === true, at: fileSavedAt };
+/** 合併後的結果：算是新的改動，要再寫回存檔 */
+export function saveMerged(s: Store) {
+  save(s);
+  emitChange();
+}
+/** 只改版號這類同步用的欄位：不算改動、不觸發寫入 */
+export function patchSyncMeta(fn: (s: Store) => void) {
+  const s = load();
+  fn(s);
+  writeLocal(s);
+}
+/** 畫面訂閱「進度被整份換掉」；回傳取消訂閱的函式 */
+export function subscribeStore(fn: () => void): () => void {
+  window.addEventListener(CHANGE_EVENT, fn);
+  return () => window.removeEventListener(CHANGE_EVENT, fn);
 }
 
 /**
@@ -167,21 +176,21 @@ export function makeBackup(): string {
 export function readBackup(text: string): { savedAt: string; kids: { avatar: string; stars: number }[]; data: Store } | null {
   try {
     const b = JSON.parse(text) as Partial<Backup>;
-    const profiles = b.data?.profiles;
-    if (b.app !== 'yimm-phonics' || !b.data || !profiles || typeof profiles !== 'object' || Array.isArray(profiles)) return null;
-    const kids = Object.entries(profiles).map(([avatar, p]) => {
-      if (!p || typeof p.stars !== 'object' || typeof p.sounds !== 'object') throw new Error('bad profile');
-      const sum = (r: Record<string, number> | undefined) => Object.values(r ?? {}).reduce((a, n) => a + n, 0);
-      return { avatar, stars: sum(p.stars) + sum(p.vocab?.listen) + sum(p.vocab?.cards) };
-    });
-    return { savedAt: b.savedAt ?? '', kids, data: b.data };
+    if (b.app !== 'yimm-phonics') return null;
+    const data = normalizeStore(b.data);
+    if (!data) return null;
+    const kids = Object.entries(data.profiles).map(([avatar, p]) => ({ avatar, stars: profileStars(p) }));
+    return { savedAt: b.savedAt ?? '', kids, data };
   } catch {
     return null;
   }
 }
 /** 用備份檔的內容整個換掉這台裝置上的進度（現在的會被蓋掉） */
 export function restoreBackup(data: Store) {
-  save(data);
+  // 版號要接著目前的存檔，才寫得進去
+  const { rev, syncedAt } = load();
+  save({ ...data, rev, syncedAt });
+  emitChange();
 }
 
 /** 目前有哪些小朋友（依加入順序） */
@@ -241,7 +250,9 @@ export function getProfile(avatar: string): Profile {
 }
 /** 所有模式加起來的星星 */
 export function totalStars(avatar: string): number {
-  const p = getProfile(avatar);
+  return profileStars(getProfile(avatar));
+}
+function profileStars(p: Profile): number {
   const sum = (r: Record<string, number> | undefined) => Object.values(r ?? {}).reduce((a, b) => a + b, 0);
   return sum(p.stars) + sum(p.vocab?.listen) + sum(p.vocab?.cards);
 }
@@ -310,9 +321,20 @@ export function recordVocabWrong(avatar: string, word: string, mode: VocabMode) 
 }
 /** 單字題第一次就答對：從錯字本拿掉 */
 export function clearVocabWrong(avatar: string, word: string) {
+  if (!getProfile(avatar).wrong?.[word]) return; // 本來就不在錯字本：不用寫
   update(avatar, (p) => {
     if (p.wrong) delete p.wrong[word];
   });
+}
+/** 錯字本裡詞庫已經沒有的字（詞庫更新後）拿掉；回傳拿掉幾個 */
+export function pruneVocabWrong(avatar: string, known: (word: string) => boolean): number {
+  const gone = Object.keys(getProfile(avatar).wrong ?? {}).filter((w) => !known(w));
+  if (gone.length > 0) {
+    update(avatar, (p) => {
+      for (const w of gone) delete p.wrong?.[w];
+    });
+  }
+  return gone.length;
 }
 
 // ---------- 每日小任務 ----------

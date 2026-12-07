@@ -19,8 +19,14 @@ function audio(): { ctx: AudioContext; master: GainNode } {
     master.connect(ctx.destination);
     applyVolume();
   }
-  if (ctx.state === 'suspended') void ctx.resume();
+  // iPad 接電話、切到別的 App 回來會是 'interrupted'（不只是 'suspended'）：不是在播的狀態就叫醒
+  if (ctx.state !== 'running') void ctx.resume().catch(() => undefined);
   return { ctx, master };
+}
+if (typeof document !== 'undefined') {
+  document.addEventListener('visibilitychange', () => {
+    if (document.visibilityState === 'visible' && ctx && ctx.state !== 'running') void ctx.resume().catch(() => undefined);
+  });
 }
 function applyVolume() {
   // 平方曲線：滑桿中間聽起來才像「一半大聲」
@@ -67,6 +73,8 @@ function loadBuffer(file: string): Promise<AudioBuffer | null> {
       .then((data) => audio().ctx.decodeAudioData(data))
       .catch(() => {
         console.warn('[audio] 找不到或無法解碼音檔，改用語音合成：', file);
+        // 可能只是網路抖一下：不要記住失敗，下次再試
+        buffers.delete(file);
         return null;
       });
     buffers.set(file, p);
@@ -87,8 +95,11 @@ async function playFile(file: string, my: number): Promise<boolean> {
     const finish = () => {
       if (settled) return;
       settled = true;
+      clearTimeout(guard);
       resolve(true);
     };
+    // 音訊被系統中斷時 onended 可能永遠不會來：最多等音檔長度再多 1 秒，免得整關卡住
+    const guard = setTimeout(finish, buf.duration * 1000 + 1000);
     src.onended = finish;
     cancelCurrent = () => {
       try {
@@ -125,6 +136,8 @@ function speak(text: string, lang: string, rate = 0.9): Promise<void> {
       speechSynthesis.cancel();
       done();
     };
+    // iOS 的語音佇列偶爾卡住：先清掉，免得上一句很晚才冒出來跟這句疊在一起
+    speechSynthesis.cancel();
     speechSynthesis.speak(u);
   });
 }

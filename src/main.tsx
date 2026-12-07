@@ -1,7 +1,8 @@
 import { createRoot } from 'react-dom/client';
 import App from './App';
 import './styles.css';
-import { keepStorage, syncWithFile } from './lib/storage';
+import { keepStorage } from './lib/storage';
+import { syncWithFile } from './lib/sync';
 
 // 進度存在這台裝置上：請瀏覽器不要在空間不夠時自動清掉
 void keepStorage();

@@ -18,7 +18,8 @@ type Props = {
   items: VocabItem[];
   onExit: () => void;
   onWrong: (item: VocabItem) => void;
-  onRight: (item: VocabItem, firstTry: boolean) => void;
+  /** learned：第一次就答對，而且這一輪沒錯過這個字（可以從錯字本拿掉） */
+  onRight: (item: VocabItem, learned: boolean) => void;
   onFinish: (firstTry: number, total: number) => void;
 };
 
@@ -34,9 +35,22 @@ export default function VocabRun({ learn, items, onExit, onWrong, onRight, onFin
   const [questions] = useState(() => shuffle(items));
   const [index, setIndex] = useState(0);
   const firstTries = useRef(0);
+  // 這一輪答錯過的字：同一輪換個題型答對，不算「學會了」，不從錯字本拿掉
+  const missed = useRef(new Set<string>());
 
+  // 沒有題目（主題包的字都找不到）：直接回去，不要白畫面
+  const empty = questions.length === 0;
+  useEffect(() => {
+    if (empty) onExit();
+  }, [empty, onExit]);
+  if (empty) return null;
+
+  const wrong = () => {
+    missed.current.add(questions[index].target.word);
+    onWrong(questions[index]);
+  };
   const done = (firstTry: boolean) => {
-    onRight(questions[index], firstTry);
+    onRight(questions[index], firstTry && !missed.current.has(questions[index].target.word));
     if (firstTry) firstTries.current++;
     if (index + 1 < questions.length) setIndex(index + 1);
     else onFinish(firstTries.current, questions.length);
@@ -70,7 +84,7 @@ export default function VocabRun({ learn, items, onExit, onWrong, onRight, onFin
           onNext={() => (card + 1 < learn.length ? setCard(card + 1) : setLearning(false))}
         />
       ) : (
-        <Question key={'q' + index} item={questions[index]} onWrong={() => onWrong(questions[index])} onDone={done} />
+        <Question key={'q' + index} item={questions[index]} onWrong={wrong} onDone={done} />
       )}
     </div>
   );

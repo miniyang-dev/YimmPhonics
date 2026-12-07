@@ -6,11 +6,11 @@ import { playSeq, setVolume } from '../lib/audio';
 import { loadPhotoCredits, photoCount, type PhotoCredit } from '../lib/photos';
 import { SPECIAL_MAX, SPECIAL_ROUND, parseSpecial, resolveSpecial, type SpecialWord } from '../lib/special';
 import { loadVocab } from '../lib/vocab';
+import { fileSaveStatus } from '../lib/sync';
 import {
   AVATARS,
   questDone,
   addProfile,
-  fileSaveStatus,
   getBackupAt,
   getProfile,
   getRestAfter,
