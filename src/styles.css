@@ -2611,3 +2611,333 @@ img.char-body {
   user-select: text;
   -webkit-user-select: text;
 }
+
+/* ---------- 句子 ---------- */
+.k-sentence,
+.menu.k-sentence {
+  --tint: #d9d4ff;
+  --edge: #9b91e0;
+}
+.play.k-sentence {
+  --tint: #d9d4ff;
+}
+.extra-card.sentence {
+  background: #ece9ff;
+  box-shadow: 0 6px 0 #b3aaf0;
+}
+.home-extra.n3 {
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+}
+
+/* 句子題的圖：並排、疊在上面／下面、放在裡面、好幾個 */
+.pic {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.12em;
+  line-height: 1;
+}
+.pic-stack {
+  display: inline-flex;
+  flex-direction: column;
+  align-items: center;
+  line-height: 0.95;
+}
+.pic-small {
+  font-size: 0.6em;
+}
+.pic-in {
+  position: relative;
+  display: inline-grid;
+  place-items: center;
+}
+.pic-inner {
+  position: absolute;
+  font-size: 0.45em;
+  top: 42%;
+}
+.pic-many {
+  display: inline-flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  max-width: 3.4em;
+}
+.pic-many.n4,
+.pic-many.n5,
+.pic-many.n6,
+.pic-many.n7,
+.pic-many.n8,
+.pic-many.n9,
+.pic-many.n10 {
+  font-size: 0.6em;
+  max-width: 4.6em;
+}
+
+.sentence-picture {
+  font-size: min(20vw, 96px);
+  max-width: min(92vw, 560px);
+}
+.sentence-picture .zhuyin-text {
+  font-size: min(6.5vw, 30px);
+}
+.zhuyin-text {
+  display: inline-flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  align-items: flex-end;
+}
+.zy-punct {
+  font-size: 1.6em;
+  line-height: 1;
+  padding: 0 0.05em;
+}
+
+.pic-choices {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: min(4vw, 24px);
+  width: min(100%, 760px);
+}
+.pic-choice {
+  min-width: min(40vw, 200px);
+  min-height: min(32vw, 160px);
+  padding: 14px;
+  border-radius: 28px;
+  background: var(--card);
+  box-shadow: var(--shadow);
+  font-size: min(15vw, 76px);
+  display: grid;
+  place-items: center;
+}
+.pic-choice:active {
+  transform: translateY(4px);
+}
+.pic-choice.shake {
+  animation: shake 0.45s;
+}
+.pic-choice.right {
+  background: #eafff0;
+  outline: 5px solid var(--leaf);
+}
+.pic-choice.fade {
+  opacity: 0.3;
+}
+
+.sentence-q {
+  font-size: min(7vw, 34px);
+  text-align: center;
+  padding: 0 12px;
+}
+.sentence-line {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 8px 10px;
+  max-width: min(96vw, 900px);
+}
+.word-slot {
+  min-width: 56px;
+  min-height: 60px;
+  padding: 4px 12px;
+  border-bottom: 5px solid var(--ink);
+  font-size: min(8vw, 40px);
+  display: grid;
+  place-items: center;
+  white-space: pre;
+}
+.word-slot.filled {
+  border-bottom-color: var(--leaf);
+  animation: drop-in 0.25s;
+}
+.sentence-line.solved .word-slot {
+  color: #1f7a3d;
+}
+.word-tray {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 12px;
+  max-width: min(96vw, 900px);
+}
+.word-tile {
+  min-height: 72px;
+  min-width: 72px;
+  padding: 8px 18px;
+  border-radius: 20px;
+  background: var(--card);
+  box-shadow: var(--shadow);
+  font-size: min(8vw, 40px);
+}
+.word-tile:active {
+  transform: translateY(4px);
+}
+.word-tile.used {
+  opacity: 0.2;
+  box-shadow: none;
+}
+.word-tile.shake {
+  animation: shake 0.45s;
+}
+
+.sentence-blank {
+  font-size: min(8vw, 40px);
+  text-align: center;
+  padding: 0 12px;
+  line-height: 1.6;
+}
+.blank-box {
+  display: inline-block;
+  min-width: 3em;
+  margin: 0 0.2em;
+  border-bottom: 5px solid var(--ink);
+  white-space: pre;
+}
+.blank-box.filled {
+  color: #1f7a3d;
+  border-bottom-color: var(--leaf);
+}
+.choices.row {
+  flex-direction: row;
+  flex-wrap: wrap;
+  justify-content: center;
+  width: min(100%, 760px);
+}
+.choices.row .choice {
+  flex: 1 1 160px;
+}
+.play.k-sentence .game {
+  gap: 14px;
+}
+.sentence-side {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 18px;
+  width: 100%;
+  min-width: 0;
+}
+@media (orientation: landscape) and (min-width: 720px) {
+  .play.k-sentence .game {
+    width: min(100%, 1100px);
+  }
+  .play .sentence-picture {
+    flex: 0 1 40%;
+    min-width: 0;
+    max-width: 40%;
+  }
+  .play .sentence-side {
+    flex: 1 1 0;
+  }
+  .play .sentence-side .choices {
+    width: min(100%, 460px);
+  }
+  .play .sentence-side .choices.row {
+    width: 100%;
+  }
+}
+/* 一整句中文可以在任何字之間換行 */
+.zhuyin-text .zhuyin {
+  display: contents;
+}
+@media (orientation: landscape) and (min-width: 720px) {
+  .play .sentence-picture .zhuyin-text {
+    font-size: min(2.6vw, 28px);
+  }
+}
+/* 填空的選項都是一個字：手機上也排成一排，免得畫面太長要捲動 */
+.choices.row {
+  flex-wrap: nowrap;
+  gap: 10px;
+}
+.choices.row .choice {
+  flex: 1 1 0;
+  min-width: 0;
+  padding: 10px 6px;
+  font-size: min(6vw, 40px);
+}
+@media (orientation: landscape) and (min-width: 720px) {
+  .choices.row .choice {
+    font-size: min(3.2vw, 8vh, 36px);
+  }
+}
+/* 手機橫放：畫面很矮，句子題的東西都照高度縮 */
+@media (orientation: landscape) and (max-height: 520px) {
+  .play.k-sentence .game {
+    gap: 16px;
+    padding: 6px 16px;
+  }
+  .play .sentence-picture {
+    font-size: min(20vh, 80px);
+  }
+  .play .sentence-picture .zhuyin-text {
+    font-size: min(5.5vh, 22px);
+  }
+  .sentence-side {
+    gap: 8px;
+  }
+  .sentence-q {
+    font-size: min(7vh, 26px);
+  }
+  .sentence-line {
+    gap: 4px 8px;
+  }
+  .word-slot {
+    min-height: min(60px, 12vh);
+    min-width: 40px;
+    padding: 2px 8px;
+    font-size: min(8vh, 30px);
+  }
+  .word-tray {
+    gap: 8px;
+  }
+  .word-tile {
+    min-height: min(72px, 14vh);
+    min-width: min(72px, 14vh);
+    padding: 4px 12px;
+    font-size: min(8vh, 30px);
+  }
+  .sentence-blank {
+    font-size: min(8vh, 30px);
+    line-height: 1.4;
+  }
+  .play .sentence-side .choice {
+    min-height: min(84px, 16vh);
+    padding: 4px 10px;
+    font-size: min(7.5vh, 30px);
+  }
+  .pic-choice {
+    min-width: min(24vw, 40vh);
+    min-height: min(30vw, 38vh);
+    padding: 8px;
+    font-size: min(17vh, 68px);
+  }
+}
+/* 主題卡（單字、句子）：裡面的東西不要被壓扁跑出卡片；手機橫放時托盤自己會捲 */
+.menu .theme-btn > * {
+  flex-shrink: 0;
+}
+@media (orientation: landscape) and (max-height: 520px) {
+  .menu .theme-btn {
+    min-height: 0;
+    padding: 6px 4px;
+  }
+  .theme-icon {
+    font-size: min(9vh, 34px);
+  }
+  .theme-btn .zhuyin {
+    font-size: min(5.6vh, 22px);
+  }
+}
+@media (orientation: landscape) and (max-height: 520px) {
+  .menu .sets.themes {
+    grid-auto-rows: max-content;
+  }
+}
+/* 句型名稱可能有 6 個字：照卡片寬度和字數縮字，不會超出卡片 */
+.menu .theme-btn {
+  container-type: inline-size;
+}
+.theme-btn[style*='--n'] .zhuyin {
+  font-size: min(24px, calc((100cqw - 10px) / var(--n) / 1.9));
+}

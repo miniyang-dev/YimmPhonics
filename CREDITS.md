@@ -41,6 +41,12 @@
 單字和中文語音都是用 Windows 內建語音合成的暫用檔（`scripts/gen-audio.ps1`），
 正式版要換成真人錄音或逐一聽過確認。
 
+## 句子錄音（`public/audio/sentences/`）
+
+用開源語音模型 Kokoro-82M 產生（[hexgrad/Kokoro-82M](https://huggingface.co/hexgrad/Kokoro-82M)，
+模型與聲音檔 **Apache 2.0**，可商用），透過 kokoro-onnx 在本機跑，聲音「af_heart」（美式女聲）、速度 0.9。
+產生方式：`scripts/gen-sentence-audio.py`（在 WSL 的 ~/tts/venv 執行）。句子本身是人工撰寫的（`scripts/sentences.txt`）。
+
 ## 5000 個基礎單字（`src/data/vocab.json`）
 
 - 來源：ECDICT（skywind3000），MIT 授權 <https://github.com/skywind3000/ECDICT>

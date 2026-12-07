@@ -16,6 +16,8 @@ export type Profile = {
   owned?: string[];
   /** 現在穿戴的：每個位置一個 id */
   wearing?: Partial<Record<Slot, string>>;
+  /** 句子各句型的星星：句型代號 → 星星數 */
+  sentences?: Record<string, number>;
   /** 單字模式各組的星星：模式 → 第幾組 → 星星數 */
   vocab?: Partial<Record<VocabMode, Record<string, number>>>;
   /** 錯字本：答錯過、還沒在第一次就答對的單字 → 是在哪個模式錯的 */
@@ -291,7 +293,7 @@ export function totalStars(avatar: string): number {
 }
 function profileStars(p: Profile): number {
   const sum = (r: Record<string, number> | undefined) => Object.values(r ?? {}).reduce((a, b) => a + b, 0);
-  return sum(p.stars) + sum(p.vocab?.listen) + sum(p.vocab?.cards);
+  return sum(p.stars) + sum(p.vocab?.listen) + sum(p.vocab?.cards) + sum(p.sentences);
 }
 function update(avatar: string, fn: (p: Profile) => void) {
   const s = load();
@@ -317,6 +319,13 @@ export function recordVocabStars(avatar: string, mode: VocabMode, set: number | 
     const v = (p.vocab ??= {});
     const m = (v[mode] ??= {});
     m[set] = Math.max(m[set] ?? 0, stars);
+  });
+}
+
+export function recordSentenceStars(avatar: string, key: string, stars: number) {
+  update(avatar, (p) => {
+    const m = (p.sentences ??= {});
+    m[key] = Math.max(m[key] ?? 0, stars);
   });
 }
 

@@ -43,6 +43,7 @@ function mergeProfile(newer: Profile, older: Profile): Profile {
     // 年級是家長的選擇：比較晚改的那邊沒選過，就用另一邊選的
     grade: newer.grade ?? older.grade,
     vocab,
+    sentences: maxOf(newer.sentences, older.sentences),
     // 錯字本兩邊的字都留：多複習一次沒關係，漏掉才可惜
     wrong: { ...(older.wrong ?? {}), ...(newer.wrong ?? {}) },
     misses: maxOf(newer.misses, older.misses),

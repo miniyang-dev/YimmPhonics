@@ -1,4 +1,43 @@
+import type { ReactNode } from 'react';
+
 const TONES = 'ˊˇˋ';
+const HAN = /\p{Script=Han}/u;
+
+/**
+ * 一整句中文（可以有標點）：國字加注音，標點照原樣。
+ * zhuyin 只有國字才有一組（標點不佔），例如「你好嗎？」對「ㄋㄧˇ ㄏㄠˇ ˙ㄇㄚ」。
+ */
+export function ZhuyinText({ text, zhuyin }: { text: string; zhuyin: string }) {
+  const groups = zhuyin.split(/\s+/);
+  const out: ReactNode[] = [];
+  let han = '';
+  let zy: string[] = [];
+  let g = 0;
+  const flush = () => {
+    if (han) out.push(<Zhuyin key={out.length} text={han} zhuyin={zy.join(' ')} />);
+    han = '';
+    zy = [];
+  };
+  for (const ch of text) {
+    if (HAN.test(ch)) {
+      han += ch;
+      zy.push(groups[g++] ?? '');
+    } else {
+      flush();
+      out.push(
+        <span key={out.length} className="zy-punct" aria-hidden="true">
+          {ch}
+        </span>,
+      );
+    }
+  }
+  flush();
+  return (
+    <span className="zhuyin-text" aria-label={text}>
+      {out}
+    </span>
+  );
+}
 
 /**
  * 中文字旁邊加直式注音（跟課本一樣排在字的右邊）。

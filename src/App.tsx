@@ -21,6 +21,7 @@ import {
   getGrade,
   getProfile,
   getRestAfter,
+  recordSentenceStars,
   getSpecialText,
   getVolume,
   listProfiles,
@@ -53,6 +54,9 @@ import VocabRun, { type VocabItem } from './screens/VocabRun';
 import VocabSets, { type VocabTab } from './screens/VocabSets';
 import { buildSpecialRound, parseSpecial, resolveSpecial } from './lib/special';
 import { themesFor, unitGrade } from './lib/grades';
+import { buildRound, loadPatterns, patternsFor, sentenceKey, type Pattern, type SentenceQuestion } from './lib/sentences';
+import SentenceSets from './screens/SentenceSets';
+import SentenceRun from './screens/SentenceRun';
 
 setVolume(getVolume());
 
@@ -73,6 +77,8 @@ type Screen =
   | { name: 'themeRun'; mode: VocabMode; themes: Theme[]; at: number; run: number }
   | { name: 'review'; items: VocabItem[]; run: number }
   | { name: 'special'; learn: VocabWord[]; items: VocabItem[]; known: Set<string>; run: number }
+  | { name: 'sentenceSets' }
+  | { name: 'sentenceRun'; patterns: Pattern[]; at: number; questions: SentenceQuestion[]; run: number }
   | { name: 'shop' }
   | { name: 'result'; stars: number; coins: number; back: Screen; replay?: () => void; next?: () => void };
 
@@ -121,6 +127,16 @@ export default function App() {
       if (at < 0) return;
       setVocab(all);
       setScreen({ name: 'themeRun', mode, themes, at, run: ++run.current });
+    });
+  };
+
+  /** 玩一個句型：只排這個年級看得到的句型，「下一包」才不會跑到更高年級 */
+  const startSentence = (id: string) => {
+    withVocab(loadPatterns(), (all) => {
+      const patterns = avatar ? patternsFor(all, getGrade(avatar)) : all;
+      const at = patterns.findIndex((p) => p.id === id);
+      if (at < 0) return;
+      setScreen({ name: 'sentenceRun', patterns, at, questions: buildRound(patterns[at]), run: ++run.current });
     });
   };
 
@@ -204,6 +220,34 @@ export default function App() {
       ) : (
         <PhonicsLevels avatar={avatar} unit={screen.unit} onBack={() => go({ name: 'phonics' })} onStart={startLevel} />
       );
+    case 'sentenceSets':
+      return <SentenceSets avatar={avatar} onBack={hub} onStart={startSentence} />;
+    case 'sentenceRun': {
+      const { patterns, at, questions } = screen;
+      const pattern = patterns[at];
+      const next = patterns[at + 1];
+      return (
+        <SentenceRun
+          key={screen.run}
+          questions={questions}
+          onExit={() => go({ name: 'sentenceSets' })}
+          onFinish={(firstTry, total) => {
+            const stars = vocabStars(firstTry, total);
+            const coins = coinsFor(firstTry, total);
+            recordSentenceStars(avatar, sentenceKey(pattern.id), stars);
+            finishRound(coins);
+            setScreen({
+              name: 'result',
+              stars,
+              coins,
+              back: { name: 'sentenceSets' },
+              replay: () => startSentence(pattern.id),
+              next: next ? () => startSentence(next.id) : undefined,
+            });
+          }}
+        />
+      );
+    }
     case 'shop':
       return <Shop avatar={avatar} onBack={hub} />;
     case 'vocabSets':
@@ -496,7 +540,11 @@ function Hub({
             );
           })}
         </div>
-        <div className={'home-extra' + (specialCount > 0 ? '' : ' single')}>
+        <div className={'home-extra' + (specialCount > 0 ? ' n3' : '')}>
+          <button className="extra-card sentence" onClick={() => onOpen({ name: 'sentenceSets' })} aria-label="句子">
+            <span className="emoji"><Emoji e="💬" /></span>
+            <Zhuyin text="句子" zhuyin="ㄐㄩˋ ˙ㄗ" />
+          </button>
           {specialCount > 0 && (
             <button className="extra-card special" onClick={onSpecial} aria-label={`考前練習：練習指定的 ${specialCount} 個字`}>
               <span className="emoji"><Emoji e="🌟" /></span>
