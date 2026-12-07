@@ -4,3 +4,5 @@ dist
 *.local
 # 小朋友的進度存檔（vite.config.ts 的 progressFile）
 saves
+# 測試用的存檔（.claude/launch.json 的 phonics-test）
+saves-test
