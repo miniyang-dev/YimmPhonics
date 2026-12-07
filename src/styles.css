@@ -458,6 +458,34 @@ button {
 }
 
 /* ---------- 選頭像（可增減）與家長設定 ---------- */
+/* 字標：寬螢幕看高度、直立手機看寬度，兩邊都不會擠掉下面的頭像 */
+.logo {
+  display: block;
+  flex: none;
+  align-self: center;
+  width: min(62vw, 300px, 34vh);
+  height: auto;
+  user-select: none;
+  -webkit-user-drag: none;
+  pointer-events: none;
+}
+@media (min-width: 600px) {
+  .screen > .topbar + .logo {
+    /* 寬螢幕：跟長按的齒輪同一列，不要多佔一行（窄螢幕會壓到齒輪，就排在下一行） */
+    margin-top: max(-56px, -7vh);
+  }
+}
+@media (max-height: 480px) and (min-width: 600px) {
+  /* 手機橫拿：高度只夠放頭像卡，字標縮小放在最上面那條，不佔版面 */
+  .screen > .topbar + .logo {
+    position: absolute;
+    top: max(12px, env(safe-area-inset-top));
+    left: 50%;
+    transform: translateX(-50%);
+    width: 100px;
+    margin: 0;
+  }
+}
 .avatars {
   display: flex;
   flex-wrap: wrap;

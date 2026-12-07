@@ -29,6 +29,9 @@ import {
   totalStars,
 } from '../lib/storage';
 
+/** 遊戲的字標（public/logo.svg，scripts/build-logo.mjs 產生） */
+const Logo = () => <img className="logo" src="./logo.svg" alt="Yimm Phonics" draggable={false} />;
+
 /** 家長設定要長按這麼久才會打開，避免小朋友誤觸 */
 const HOLD_MS = 1200;
 
@@ -41,6 +44,7 @@ export default function Profiles({ onPick }: { onPick: (avatar: string) => void 
   if (kids.length === 0 && !settings) {
     return (
       <div className="screen center">
+        <Logo />
         <div className="avatars">
           {AVATARS.map((a) => (
             <button
@@ -65,6 +69,7 @@ export default function Profiles({ onPick }: { onPick: (avatar: string) => void 
       <header className="topbar">
         <HoldButton onHold={() => setSettings(true)} />
       </header>
+      <Logo />
       <div className="avatars grow">
         {kids.map((a) => (
           <button key={a} className="avatar kid" onClick={() => onPick(a)} aria-label={`頭像 ${a}`}>
