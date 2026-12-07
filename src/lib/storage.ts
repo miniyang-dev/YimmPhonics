@@ -361,7 +361,8 @@ export function claimChest(avatar: string, giftIds: string[]): ChestReward | nul
       p.owned = [...(p.owned ?? []), item];
       reward = { item };
     } else {
-      const coins = 15 + Math.floor(Math.random() * 16);
+      // 5～10 枚，大約是玩一、兩輪的量
+      const coins = 5 + Math.floor(Math.random() * 6);
       p.coins = (p.coins ?? 0) + coins;
       reward = { coins };
     }
