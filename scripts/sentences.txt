@@ -657,3 +657,103 @@ Can I play outside? Sure, you [can/can't/do]. | 我 可以 去 外面 玩 嗎？
 Can I go to the restroom? Sure, you [can/can't/do]. | 我 可以 去 廁所 嗎？ 當然， 可以。 | 🚻 👍
 Can I have some cake? Sorry, you [can't/can/don't]. | 我 可以 吃 蛋糕 嗎？ 對不起， 不 可以。 | 🍰 👎
 Can I play video games? Sorry, you [can't/can/don't]. | 我 可以 玩 電動 嗎？ 對不起， 不 可以。 | 🎮 👎
+
+@ was-were | 🏖️ | 昨天在哪裡 | 3
+Where were you yesterday? I [was/were/am] at the park. | 你 昨天 在 哪裡？ 我 在 公園。 | 🌳
+Where were you yesterday? I [was/were/am] at the zoo. | 你 昨天 在 哪裡？ 我 在 動物園。 | 🦁
+Where were you yesterday? I [was/were/am] at the library. | 你 昨天 在 哪裡？ 我 在 圖書館。 | 📚
+Where were you yesterday? I [was/were/am] at home. | 你 昨天 在 哪裡？ 我 在 家。 | 🏠
+Where were you yesterday? We [were/was/are] at the beach. | 你們 昨天 在 哪裡？ 我們 在 海邊。 | 🏖️
+Where were you yesterday? We [were/was/are] at school. | 你們 昨天 在 哪裡？ 我們 在 學校。 | 🏫
+Where were you yesterday? We [were/was/are] at the hospital. | 你們 昨天 在 哪裡？ 我們 在 醫院。 | 🏥
+Where were you yesterday? We [were/was/are] at the supermarket. | 你們 昨天 在 哪裡？ 我們 在 超市。 | 🛒
+
+@ past-verbs | 🎬 | 過去的動作 | 3
+I [drank/drink/drinks] milk this morning. | 我 今天 早上 喝 了 牛奶。 | 🥛
+I [saw/see/sees] a movie last night. | 我 昨天 晚上 看 了 電影。 | 🎬
+I [bought/buy/buys] a book yesterday. | 我 昨天 買 了 一 本 書。 | 📖
+I [made/make/makes] a cake yesterday. | 我 昨天 做 了 一 個 蛋糕。 | 🎂
+I [ran/run/runs] in the park yesterday. | 我 昨天 在 公園 跑步。 | 🏃
+I [slept/sleep/sleeps] early last night. | 我 昨天 晚上 很 早 睡。 | 😴
+I [wrote/write/writes] a letter yesterday. | 我 昨天 寫 了 一 封 信。 | ✉️
+I [took/take/takes] a bus yesterday. | 我 昨天 搭 了 公車。 | 🚌
+
+@ would-like | 🍜 | 想點什麼 | 3
+What would you like? I'd like some [rice/noodles/soup]. | 你 想要 什麼？ 我 想要 一些 飯。 | 🍚
+What would you like? I'd like some [noodles/rice/salad]. | 你 想要 什麼？ 我 想要 一些 麵。 | 🍜
+What would you like? I'd like some [soup/juice/pizza]. | 你 想要 什麼？ 我 想要 一些 湯。 | 🍲
+What would you like? I'd like some [juice/tea/water]. | 你 想要 什麼？ 我 想要 一些 果汁。 | 🧃
+What would you like? I'd like some [tea/juice/rice]. | 你 想要 什麼？ 我 想要 一些 茶。 | 🍵
+What would you like? I'd like some [salad/soup/noodles]. | 你 想要 什麼？ 我 想要 一些 沙拉。 | 🥗
+What would you like? I'd like some [pizza/salad/tea]. | 你 想要 什麼？ 我 想要 一些 披薩。 | 🍕
+What would you like? I'd like some [water/pizza/soup]. | 你 想要 什麼？ 我 想要 一些 水。 | 💧
+
+@ how-often | 🔁 | 多常做 | 3
+I [always/never/sometimes] wash my hands. | 我 總是 洗手。 | 🧼
+I [usually/never/sometimes] walk to school. | 我 通常 走路 上學。 | 🚶
+I [often/never/always] play basketball. | 我 常常 打 籃球。 | 🏀
+I [sometimes/always/never] eat ice cream. | 我 有時候 吃 冰淇淋。 | 🍦
+I [never/always/often] eat bugs. | 我 從來 不 吃 蟲。 | 🐛
+I [always/never/sometimes] get up early. | 我 總是 很 早 起床。 | ⏰
+I [usually/never/sometimes] read at night. | 我 通常 晚上 看書。 | 📖
+I [never/always/usually] drink coffee. | 我 從來 不 喝 咖啡。 | ☕
+
+@ jobs-do | 🩺 | 他做什麼工作 | 3
+What does he do? He's a [doctor/farmer/pilot]. | 他 做 什麼 工作？ 他 是 醫生。 | 🩺
+What does she do? She's a [cook/doctor/farmer]. | 她 做 什麼 工作？ 她 是 廚師。 | 🍳
+What does he do? He's a [firefighter/cook/pilot]. | 他 做 什麼 工作？ 他 是 消防員。 | 🚒
+What does she do? She's a [police officer/firefighter/cook]. | 她 做 什麼 工作？ 她 是 警察。 | 🚓
+What does he do? He's a [farmer/pilot/doctor]. | 他 做 什麼 工作？ 他 是 農夫。 | 🚜
+What does she do? She's a [pilot/farmer/bus driver]. | 她 做 什麼 工作？ 她 是 飛行員。 | ✈️
+What does he do? He's a [bus driver/pilot/police officer]. | 他 做 什麼 工作？ 他 是 公車 司機。 | 🚌
+What does she do? She's a [singer/doctor/farmer]. | 她 做 什麼 工作？ 她 是 歌手。 | 🎤
+
+@ have-to | 🧹 | 我必須 | 3
+I have to [do/make/play] my homework. | 我 必須 寫 功課。 | 📝
+I have to [clean/wash/feed] my room. | 我 必須 打掃 房間。 | 🧹
+I have to [wash/clean/feed] the dishes. | 我 必須 洗碗。 | 🍽️
+I have to [feed/wash/water] the dog. | 我 必須 餵 狗。 | 🐶
+I have to [water/feed/clean] the plants. | 我 必須 澆花。 | 🪴
+I have to [brush/wash/clean] my teeth. | 我 必須 刷牙。 | 🪥
+I have to [take/do/make] out the trash. | 我 必須 倒 垃圾。 | 🗑️
+I have to [go/do/take] to bed early. | 我 必須 早 一點 睡覺。 | 🛏️
+
+@ seasons | 🍂 | 春夏秋冬 | 3
+In [spring/summer/winter], I see flowers. | 春天 我 看到 花。 | 🌸
+In [summer/winter/fall], I go swimming. | 夏天 我 去 游泳。 | 🏊
+In [fall/spring/summer], the leaves fall. | 秋天 葉子 掉 下來。 | 🍂
+In [winter/summer/spring], it snows. | 冬天 會 下雪。 | ⛄
+It is hot in [summer/winter/fall]. | 夏天 很 熱。 | 🥵
+It is cold in [winter/summer/spring]. | 冬天 很 冷。 | 🥶
+It is warm in [spring/winter/fall]. | 春天 很 溫暖。 | 🌱
+It is cool in [fall/summer/winter]. | 秋天 很 涼爽。 | 🍁
+
+@ directions | 🚦 | 問路 | 3
+Turn [left/right/straight]. | 左轉。 | ⬅️
+Turn [right/left/straight]. | 右轉。 | ➡️
+Go [straight/left/right]. | 直走。 | ⬆️
+[Stop/Go/Turn] at the red light. | 紅燈 停。 | 🛑
+[Cross/Turn/Stop] the street. | 過 馬路。 | 🚸
+[Wait/Go/Turn] for the green light. | 等 綠燈。 | 🚦
+It's next to the [bank/park/school]. | 它 在 銀行 旁邊。 | 🏦
+It's across from the [park/bank/school]. | 它 在 公園 對面。 | 🌳
+
+@ like-doing | 🎣 | 喜歡做什麼 | 3
+What do you like doing? I like [swimming/swim/swims]. | 你 喜歡 做 什麼？ 我 喜歡 游泳。 | 🏊
+What do you like doing? I like [reading/read/reads]. | 你 喜歡 做 什麼？ 我 喜歡 看書。 | 📖
+What do you like doing? I like [dancing/dance/dances]. | 你 喜歡 做 什麼？ 我 喜歡 跳舞。 | 💃
+What do you like doing? I like [cooking/cook/cooks]. | 你 喜歡 做 什麼？ 我 喜歡 煮飯。 | 🍳
+What do you like doing? I like [drawing/draw/draws]. | 你 喜歡 做 什麼？ 我 喜歡 畫畫。 | 🖍️
+What do you like doing? I like [singing/sing/sings]. | 你 喜歡 做 什麼？ 我 喜歡 唱歌。 | 🎤
+What do you like doing? I like [running/run/runs]. | 你 喜歡 做 什麼？ 我 喜歡 跑步。 | 🏃
+What do you like doing? I like [fishing/fish/fishes]. | 你 喜歡 做 什麼？ 我 喜歡 釣魚。 | 🎣
+
+@ will | 🌧️ | 明天會不會 | 3
+Will it rain tomorrow? Yes, it [will/does/is]. | 明天 會 下雨 嗎？ 會， 會 下雨。 | 🌧️ 👍
+Will it snow tomorrow? No, it [won't/doesn't/isn't]. | 明天 會 下雪 嗎？ 不會， 不會 下雪。 | ❄️ 👎
+Will it be sunny tomorrow? Yes, it [will/does/is]. | 明天 會 出 太陽 嗎？ 會， 會 出 太陽。 | ☀️ 👍
+Will it be windy tomorrow? No, it [won't/doesn't/isn't]. | 明天 風 會 很 大 嗎？ 不會， 風 不會 很 大。 | 🌬️ 👎
+Will it be cloudy tomorrow? Yes, it [will/does/is]. | 明天 會 是 陰天 嗎？ 會， 會 是 陰天。 | ☁️ 👍
+Will it be hot tomorrow? No, it [won't/doesn't/isn't]. | 明天 會 很 熱 嗎？ 不會， 不會 很 熱。 | 🥵 👎
+Will it be cold tomorrow? Yes, it [will/does/is]. | 明天 會 很 冷 嗎？ 會， 會 很 冷。 | 🥶 👍
+Will it be foggy tomorrow? No, it [won't/doesn't/isn't]. | 明天 會 起霧 嗎？ 不會， 不會 起霧。 | 🌫️ 👎

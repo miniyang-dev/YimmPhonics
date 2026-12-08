@@ -7,6 +7,12 @@
 {"id":"short-o","emoji":"🦊","zh":"短音 o","zhuyin":"ㄉㄨㄢˇ ㄧㄣ","words":["fox","box",["top","陀螺","ㄊㄨㄛˊ ㄌㄨㄛˊ"],"doll","sock","dog","hot","pot","mop","frog"]},
 {"id":"short-u","emoji":"🚌","zh":"短音 u","zhuyin":"ㄉㄨㄢˇ ㄧㄣ","words":["sun","bus","cup","bug","run","cut","nut","mud","hug","duck"]},
 {"id":"toys","emoji":"🧸","zh":"玩具","zhuyin":"ㄨㄢˊ ㄐㄩˋ","words":["robot","puzzle","bear",["teddy","泰迪熊","ㄊㄞˋ ㄉㄧˊ ㄒㄩㄥˊ"],"bike","truck","train","ball","kite","toy"]},
-{"id":"more","emoji":"🦓","zh":"更多的字","zhuyin":"ㄍㄥˋ ㄉㄨㄛ ˙ㄉㄜ ㄗˋ","words":["toe","soap","tiger","zoo","zebra","yellow","umbrella","wolf"]}
+{"id":"more","emoji":"🦓","zh":"更多的字","zhuyin":"ㄍㄥˋ ㄉㄨㄛ ˙ㄉㄜ ㄗˋ","words":["toe","soap","tiger","zoo","zebra","yellow","umbrella","wolf"]},
+{"id":"long-a","emoji":"🎂","zh":"長音 a","zhuyin":"ㄔㄤˊ ㄧㄣ","words":["cake","name","game","lake","face","make","gate","tape","wave","plane"]},
+{"id":"long-i","emoji":"🪁","zh":"長音 i","zhuyin":"ㄔㄤˊ ㄧㄣ","words":["five","nine","rice","time","line","ride","smile","white","nice","hide"]},
+{"id":"long-o","emoji":"🏠","zh":"長音 o","zhuyin":"ㄔㄤˊ ㄧㄣ","words":["home","nose","rope","bone","hole","rose","note","phone","stone","joke"]},
+{"id":"long-e","emoji":"🌳","zh":"長音 e","zhuyin":"ㄔㄤˊ ㄧㄣ","words":["bee","tree","green","sleep",["feet","腳","ㄐㄧㄠˇ"],"meat","tea","sea","read","eat"]},
+{"id":"animals","emoji":"🐴","zh":"動物","zhuyin":"ㄉㄨㄥˋ ㄨˋ","words":["horse","sheep","goat","monkey","rabbit","turtle","snake","panda","mouse","lion"]},
+{"id":"food","emoji":"🍞","zh":"食物","zhuyin":"ㄕˊ ㄨˋ","words":["bread","milk","juice","water","apple","banana","candy","noodle","cookie","lemon"]}
 ]
 }

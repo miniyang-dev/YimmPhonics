@@ -8097,6 +8097,1536 @@
      }
     }
    ]
+  },
+  {
+   "id": "was-were",
+   "emoji": "🏖️",
+   "zh": "昨天在哪裡",
+   "zhuyin": "ㄗㄨㄛˊ ㄊㄧㄢ ㄗㄞˋ ㄋㄚˇ ㄌㄧˇ",
+   "grade": 3,
+   "items": [
+    {
+     "en": "Where were you yesterday? I was at the park.",
+     "zh": "你昨天在哪裡？我在公園。",
+     "zhuyin": "ㄋㄧˇ ㄗㄨㄛˊ ㄊㄧㄢ ㄗㄞˋ ㄋㄚˇ ㄌㄧˇ ㄨㄛˇ ㄗㄞˋ ㄍㄨㄥ ㄩㄢˊ",
+     "pic": "🌳",
+     "audio": "sentences/where-were-you-yesterday-i-was-at-the-park.mp3",
+     "q": "Where were you yesterday?",
+     "a": "I was at the park.",
+     "qAudio": "sentences/where-were-you-yesterday.mp3",
+     "aAudio": "sentences/i-was-at-the-park.mp3",
+     "blank": {
+      "answer": "was",
+      "options": [
+       "was",
+       "were",
+       "am"
+      ],
+      "text": "I ___ at the park."
+     }
+    },
+    {
+     "en": "Where were you yesterday? I was at the zoo.",
+     "zh": "你昨天在哪裡？我在動物園。",
+     "zhuyin": "ㄋㄧˇ ㄗㄨㄛˊ ㄊㄧㄢ ㄗㄞˋ ㄋㄚˇ ㄌㄧˇ ㄨㄛˇ ㄗㄞˋ ㄉㄨㄥˋ ㄨˋ ㄩㄢˊ",
+     "pic": "🦁",
+     "audio": "sentences/where-were-you-yesterday-i-was-at-the-zoo.mp3",
+     "q": "Where were you yesterday?",
+     "a": "I was at the zoo.",
+     "qAudio": "sentences/where-were-you-yesterday.mp3",
+     "aAudio": "sentences/i-was-at-the-zoo.mp3",
+     "blank": {
+      "answer": "was",
+      "options": [
+       "was",
+       "were",
+       "am"
+      ],
+      "text": "I ___ at the zoo."
+     }
+    },
+    {
+     "en": "Where were you yesterday? I was at the library.",
+     "zh": "你昨天在哪裡？我在圖書館。",
+     "zhuyin": "ㄋㄧˇ ㄗㄨㄛˊ ㄊㄧㄢ ㄗㄞˋ ㄋㄚˇ ㄌㄧˇ ㄨㄛˇ ㄗㄞˋ ㄊㄨˊ ㄕㄨ ㄍㄨㄢˇ",
+     "pic": "📚",
+     "audio": "sentences/where-were-you-yesterday-i-was-at-the-library.mp3",
+     "q": "Where were you yesterday?",
+     "a": "I was at the library.",
+     "qAudio": "sentences/where-were-you-yesterday.mp3",
+     "aAudio": "sentences/i-was-at-the-library.mp3",
+     "blank": {
+      "answer": "was",
+      "options": [
+       "was",
+       "were",
+       "am"
+      ],
+      "text": "I ___ at the library."
+     }
+    },
+    {
+     "en": "Where were you yesterday? I was at home.",
+     "zh": "你昨天在哪裡？我在家。",
+     "zhuyin": "ㄋㄧˇ ㄗㄨㄛˊ ㄊㄧㄢ ㄗㄞˋ ㄋㄚˇ ㄌㄧˇ ㄨㄛˇ ㄗㄞˋ ㄐㄧㄚ",
+     "pic": "🏠",
+     "audio": "sentences/where-were-you-yesterday-i-was-at-home.mp3",
+     "q": "Where were you yesterday?",
+     "a": "I was at home.",
+     "qAudio": "sentences/where-were-you-yesterday.mp3",
+     "aAudio": "sentences/i-was-at-home.mp3",
+     "blank": {
+      "answer": "was",
+      "options": [
+       "was",
+       "were",
+       "am"
+      ],
+      "text": "I ___ at home."
+     }
+    },
+    {
+     "en": "Where were you yesterday? We were at the beach.",
+     "zh": "你們昨天在哪裡？我們在海邊。",
+     "zhuyin": "ㄋㄧˇ ˙ㄇㄣ ㄗㄨㄛˊ ㄊㄧㄢ ㄗㄞˋ ㄋㄚˇ ㄌㄧˇ ㄨㄛˇ ˙ㄇㄣ ㄗㄞˋ ㄏㄞˇ ㄅㄧㄢ",
+     "pic": "🏖️",
+     "audio": "sentences/where-were-you-yesterday-we-were-at-the-beach.mp3",
+     "q": "Where were you yesterday?",
+     "a": "We were at the beach.",
+     "qAudio": "sentences/where-were-you-yesterday.mp3",
+     "aAudio": "sentences/we-were-at-the-beach.mp3",
+     "blank": {
+      "answer": "were",
+      "options": [
+       "were",
+       "was",
+       "are"
+      ],
+      "text": "We ___ at the beach."
+     }
+    },
+    {
+     "en": "Where were you yesterday? We were at school.",
+     "zh": "你們昨天在哪裡？我們在學校。",
+     "zhuyin": "ㄋㄧˇ ˙ㄇㄣ ㄗㄨㄛˊ ㄊㄧㄢ ㄗㄞˋ ㄋㄚˇ ㄌㄧˇ ㄨㄛˇ ˙ㄇㄣ ㄗㄞˋ ㄒㄩㄝˊ ㄒㄧㄠˋ",
+     "pic": "🏫",
+     "audio": "sentences/where-were-you-yesterday-we-were-at-school.mp3",
+     "q": "Where were you yesterday?",
+     "a": "We were at school.",
+     "qAudio": "sentences/where-were-you-yesterday.mp3",
+     "aAudio": "sentences/we-were-at-school.mp3",
+     "blank": {
+      "answer": "were",
+      "options": [
+       "were",
+       "was",
+       "are"
+      ],
+      "text": "We ___ at school."
+     }
+    },
+    {
+     "en": "Where were you yesterday? We were at the hospital.",
+     "zh": "你們昨天在哪裡？我們在醫院。",
+     "zhuyin": "ㄋㄧˇ ˙ㄇㄣ ㄗㄨㄛˊ ㄊㄧㄢ ㄗㄞˋ ㄋㄚˇ ㄌㄧˇ ㄨㄛˇ ˙ㄇㄣ ㄗㄞˋ ㄧ ㄩㄢˋ",
+     "pic": "🏥",
+     "audio": "sentences/where-were-you-yesterday-we-were-at-the-hospital.mp3",
+     "q": "Where were you yesterday?",
+     "a": "We were at the hospital.",
+     "qAudio": "sentences/where-were-you-yesterday.mp3",
+     "aAudio": "sentences/we-were-at-the-hospital.mp3",
+     "blank": {
+      "answer": "were",
+      "options": [
+       "were",
+       "was",
+       "are"
+      ],
+      "text": "We ___ at the hospital."
+     }
+    },
+    {
+     "en": "Where were you yesterday? We were at the supermarket.",
+     "zh": "你們昨天在哪裡？我們在超市。",
+     "zhuyin": "ㄋㄧˇ ˙ㄇㄣ ㄗㄨㄛˊ ㄊㄧㄢ ㄗㄞˋ ㄋㄚˇ ㄌㄧˇ ㄨㄛˇ ˙ㄇㄣ ㄗㄞˋ ㄔㄠ ㄕˋ",
+     "pic": "🛒",
+     "audio": "sentences/where-were-you-yesterday-we-were-at-the-supermarket.mp3",
+     "q": "Where were you yesterday?",
+     "a": "We were at the supermarket.",
+     "qAudio": "sentences/where-were-you-yesterday.mp3",
+     "aAudio": "sentences/we-were-at-the-supermarket.mp3",
+     "blank": {
+      "answer": "were",
+      "options": [
+       "were",
+       "was",
+       "are"
+      ],
+      "text": "We ___ at the supermarket."
+     }
+    }
+   ]
+  },
+  {
+   "id": "past-verbs",
+   "emoji": "🎬",
+   "zh": "過去的動作",
+   "zhuyin": "ㄍㄨㄛˋ ㄑㄩˋ ˙ㄉㄜ ㄉㄨㄥˋ ㄗㄨㄛˋ",
+   "grade": 3,
+   "items": [
+    {
+     "en": "I drank milk this morning.",
+     "zh": "我今天早上喝了牛奶。",
+     "zhuyin": "ㄨㄛˇ ㄐㄧㄣ ㄊㄧㄢ ㄗㄠˇ ㄕㄤˋ ㄏㄜ ˙ㄌㄜ ㄋㄧㄡˊ ㄋㄞˇ",
+     "pic": "🥛",
+     "audio": "sentences/i-drank-milk-this-morning.mp3",
+     "blank": {
+      "answer": "drank",
+      "options": [
+       "drank",
+       "drink",
+       "drinks"
+      ],
+      "text": "I ___ milk this morning."
+     }
+    },
+    {
+     "en": "I saw a movie last night.",
+     "zh": "我昨天晚上看了電影。",
+     "zhuyin": "ㄨㄛˇ ㄗㄨㄛˊ ㄊㄧㄢ ㄨㄢˇ ㄕㄤˋ ㄎㄢˋ ˙ㄌㄜ ㄉㄧㄢˋ ㄧㄥˇ",
+     "pic": "🎬",
+     "audio": "sentences/i-saw-a-movie-last-night.mp3",
+     "blank": {
+      "answer": "saw",
+      "options": [
+       "saw",
+       "see",
+       "sees"
+      ],
+      "text": "I ___ a movie last night."
+     }
+    },
+    {
+     "en": "I bought a book yesterday.",
+     "zh": "我昨天買了一本書。",
+     "zhuyin": "ㄨㄛˇ ㄗㄨㄛˊ ㄊㄧㄢ ㄇㄞˇ ˙ㄌㄜ ㄧ ㄅㄣˇ ㄕㄨ",
+     "pic": "📖",
+     "audio": "sentences/i-bought-a-book-yesterday.mp3",
+     "blank": {
+      "answer": "bought",
+      "options": [
+       "bought",
+       "buy",
+       "buys"
+      ],
+      "text": "I ___ a book yesterday."
+     }
+    },
+    {
+     "en": "I made a cake yesterday.",
+     "zh": "我昨天做了一個蛋糕。",
+     "zhuyin": "ㄨㄛˇ ㄗㄨㄛˊ ㄊㄧㄢ ㄗㄨㄛˋ ˙ㄌㄜ ㄧ ㄍㄜˋ ㄉㄢˋ ㄍㄠ",
+     "pic": "🎂",
+     "audio": "sentences/i-made-a-cake-yesterday.mp3",
+     "blank": {
+      "answer": "made",
+      "options": [
+       "made",
+       "make",
+       "makes"
+      ],
+      "text": "I ___ a cake yesterday."
+     }
+    },
+    {
+     "en": "I ran in the park yesterday.",
+     "zh": "我昨天在公園跑步。",
+     "zhuyin": "ㄨㄛˇ ㄗㄨㄛˊ ㄊㄧㄢ ㄗㄞˋ ㄍㄨㄥ ㄩㄢˊ ㄆㄠˇ ㄅㄨˋ",
+     "pic": "🏃",
+     "audio": "sentences/i-ran-in-the-park-yesterday.mp3",
+     "blank": {
+      "answer": "ran",
+      "options": [
+       "ran",
+       "run",
+       "runs"
+      ],
+      "text": "I ___ in the park yesterday."
+     }
+    },
+    {
+     "en": "I slept early last night.",
+     "zh": "我昨天晚上很早睡。",
+     "zhuyin": "ㄨㄛˇ ㄗㄨㄛˊ ㄊㄧㄢ ㄨㄢˇ ㄕㄤˋ ㄏㄣˇ ㄗㄠˇ ㄕㄨㄟˋ",
+     "pic": "😴",
+     "audio": "sentences/i-slept-early-last-night.mp3",
+     "blank": {
+      "answer": "slept",
+      "options": [
+       "slept",
+       "sleep",
+       "sleeps"
+      ],
+      "text": "I ___ early last night."
+     }
+    },
+    {
+     "en": "I wrote a letter yesterday.",
+     "zh": "我昨天寫了一封信。",
+     "zhuyin": "ㄨㄛˇ ㄗㄨㄛˊ ㄊㄧㄢ ㄒㄧㄝˇ ˙ㄌㄜ ㄧ ㄈㄥ ㄒㄧㄣˋ",
+     "pic": "✉️",
+     "audio": "sentences/i-wrote-a-letter-yesterday.mp3",
+     "blank": {
+      "answer": "wrote",
+      "options": [
+       "wrote",
+       "write",
+       "writes"
+      ],
+      "text": "I ___ a letter yesterday."
+     }
+    },
+    {
+     "en": "I took a bus yesterday.",
+     "zh": "我昨天搭了公車。",
+     "zhuyin": "ㄨㄛˇ ㄗㄨㄛˊ ㄊㄧㄢ ㄉㄚ ˙ㄌㄜ ㄍㄨㄥ ㄔㄜ",
+     "pic": "🚌",
+     "audio": "sentences/i-took-a-bus-yesterday.mp3",
+     "blank": {
+      "answer": "took",
+      "options": [
+       "took",
+       "take",
+       "takes"
+      ],
+      "text": "I ___ a bus yesterday."
+     }
+    }
+   ]
+  },
+  {
+   "id": "would-like",
+   "emoji": "🍜",
+   "zh": "想點什麼",
+   "zhuyin": "ㄒㄧㄤˇ ㄉㄧㄢˇ ㄕㄣˊ ˙ㄇㄜ",
+   "grade": 3,
+   "items": [
+    {
+     "en": "What would you like? I'd like some rice.",
+     "zh": "你想要什麼？我想要一些飯。",
+     "zhuyin": "ㄋㄧˇ ㄒㄧㄤˇ ㄧㄠˋ ㄕㄣˊ ˙ㄇㄜ ㄨㄛˇ ㄒㄧㄤˇ ㄧㄠˋ ㄧ ㄒㄧㄝ ㄈㄢˋ",
+     "pic": "🍚",
+     "audio": "sentences/what-would-you-like-id-like-some-rice.mp3",
+     "q": "What would you like?",
+     "a": "I'd like some rice.",
+     "qAudio": "sentences/what-would-you-like.mp3",
+     "aAudio": "sentences/id-like-some-rice.mp3",
+     "blank": {
+      "answer": "rice",
+      "options": [
+       "rice",
+       "noodles",
+       "soup"
+      ],
+      "text": "I'd like some ___."
+     }
+    },
+    {
+     "en": "What would you like? I'd like some noodles.",
+     "zh": "你想要什麼？我想要一些麵。",
+     "zhuyin": "ㄋㄧˇ ㄒㄧㄤˇ ㄧㄠˋ ㄕㄣˊ ˙ㄇㄜ ㄨㄛˇ ㄒㄧㄤˇ ㄧㄠˋ ㄧ ㄒㄧㄝ ㄇㄧㄢˋ",
+     "pic": "🍜",
+     "audio": "sentences/what-would-you-like-id-like-some-noodles.mp3",
+     "q": "What would you like?",
+     "a": "I'd like some noodles.",
+     "qAudio": "sentences/what-would-you-like.mp3",
+     "aAudio": "sentences/id-like-some-noodles.mp3",
+     "blank": {
+      "answer": "noodles",
+      "options": [
+       "noodles",
+       "rice",
+       "salad"
+      ],
+      "text": "I'd like some ___."
+     }
+    },
+    {
+     "en": "What would you like? I'd like some soup.",
+     "zh": "你想要什麼？我想要一些湯。",
+     "zhuyin": "ㄋㄧˇ ㄒㄧㄤˇ ㄧㄠˋ ㄕㄣˊ ˙ㄇㄜ ㄨㄛˇ ㄒㄧㄤˇ ㄧㄠˋ ㄧ ㄒㄧㄝ ㄊㄤ",
+     "pic": "🍲",
+     "audio": "sentences/what-would-you-like-id-like-some-soup.mp3",
+     "q": "What would you like?",
+     "a": "I'd like some soup.",
+     "qAudio": "sentences/what-would-you-like.mp3",
+     "aAudio": "sentences/id-like-some-soup.mp3",
+     "blank": {
+      "answer": "soup",
+      "options": [
+       "soup",
+       "juice",
+       "pizza"
+      ],
+      "text": "I'd like some ___."
+     }
+    },
+    {
+     "en": "What would you like? I'd like some juice.",
+     "zh": "你想要什麼？我想要一些果汁。",
+     "zhuyin": "ㄋㄧˇ ㄒㄧㄤˇ ㄧㄠˋ ㄕㄣˊ ˙ㄇㄜ ㄨㄛˇ ㄒㄧㄤˇ ㄧㄠˋ ㄧ ㄒㄧㄝ ㄍㄨㄛˇ ㄓ",
+     "pic": "🧃",
+     "audio": "sentences/what-would-you-like-id-like-some-juice.mp3",
+     "q": "What would you like?",
+     "a": "I'd like some juice.",
+     "qAudio": "sentences/what-would-you-like.mp3",
+     "aAudio": "sentences/id-like-some-juice.mp3",
+     "blank": {
+      "answer": "juice",
+      "options": [
+       "juice",
+       "tea",
+       "water"
+      ],
+      "text": "I'd like some ___."
+     }
+    },
+    {
+     "en": "What would you like? I'd like some tea.",
+     "zh": "你想要什麼？我想要一些茶。",
+     "zhuyin": "ㄋㄧˇ ㄒㄧㄤˇ ㄧㄠˋ ㄕㄣˊ ˙ㄇㄜ ㄨㄛˇ ㄒㄧㄤˇ ㄧㄠˋ ㄧ ㄒㄧㄝ ㄔㄚˊ",
+     "pic": "🍵",
+     "audio": "sentences/what-would-you-like-id-like-some-tea.mp3",
+     "q": "What would you like?",
+     "a": "I'd like some tea.",
+     "qAudio": "sentences/what-would-you-like.mp3",
+     "aAudio": "sentences/id-like-some-tea.mp3",
+     "blank": {
+      "answer": "tea",
+      "options": [
+       "tea",
+       "juice",
+       "rice"
+      ],
+      "text": "I'd like some ___."
+     }
+    },
+    {
+     "en": "What would you like? I'd like some salad.",
+     "zh": "你想要什麼？我想要一些沙拉。",
+     "zhuyin": "ㄋㄧˇ ㄒㄧㄤˇ ㄧㄠˋ ㄕㄣˊ ˙ㄇㄜ ㄨㄛˇ ㄒㄧㄤˇ ㄧㄠˋ ㄧ ㄒㄧㄝ ㄕㄚ ㄌㄚ",
+     "pic": "🥗",
+     "audio": "sentences/what-would-you-like-id-like-some-salad.mp3",
+     "q": "What would you like?",
+     "a": "I'd like some salad.",
+     "qAudio": "sentences/what-would-you-like.mp3",
+     "aAudio": "sentences/id-like-some-salad.mp3",
+     "blank": {
+      "answer": "salad",
+      "options": [
+       "salad",
+       "soup",
+       "noodles"
+      ],
+      "text": "I'd like some ___."
+     }
+    },
+    {
+     "en": "What would you like? I'd like some pizza.",
+     "zh": "你想要什麼？我想要一些披薩。",
+     "zhuyin": "ㄋㄧˇ ㄒㄧㄤˇ ㄧㄠˋ ㄕㄣˊ ˙ㄇㄜ ㄨㄛˇ ㄒㄧㄤˇ ㄧㄠˋ ㄧ ㄒㄧㄝ ㄆㄧ ㄙㄚˋ",
+     "pic": "🍕",
+     "audio": "sentences/what-would-you-like-id-like-some-pizza.mp3",
+     "q": "What would you like?",
+     "a": "I'd like some pizza.",
+     "qAudio": "sentences/what-would-you-like.mp3",
+     "aAudio": "sentences/id-like-some-pizza.mp3",
+     "blank": {
+      "answer": "pizza",
+      "options": [
+       "pizza",
+       "salad",
+       "tea"
+      ],
+      "text": "I'd like some ___."
+     }
+    },
+    {
+     "en": "What would you like? I'd like some water.",
+     "zh": "你想要什麼？我想要一些水。",
+     "zhuyin": "ㄋㄧˇ ㄒㄧㄤˇ ㄧㄠˋ ㄕㄣˊ ˙ㄇㄜ ㄨㄛˇ ㄒㄧㄤˇ ㄧㄠˋ ㄧ ㄒㄧㄝ ㄕㄨㄟˇ",
+     "pic": "💧",
+     "audio": "sentences/what-would-you-like-id-like-some-water.mp3",
+     "q": "What would you like?",
+     "a": "I'd like some water.",
+     "qAudio": "sentences/what-would-you-like.mp3",
+     "aAudio": "sentences/id-like-some-water.mp3",
+     "blank": {
+      "answer": "water",
+      "options": [
+       "water",
+       "pizza",
+       "soup"
+      ],
+      "text": "I'd like some ___."
+     }
+    }
+   ]
+  },
+  {
+   "id": "how-often",
+   "emoji": "🔁",
+   "zh": "多常做",
+   "zhuyin": "ㄉㄨㄛ ㄔㄤˊ ㄗㄨㄛˋ",
+   "grade": 3,
+   "items": [
+    {
+     "en": "I always wash my hands.",
+     "zh": "我總是洗手。",
+     "zhuyin": "ㄨㄛˇ ㄗㄨㄥˇ ㄕˋ ㄒㄧˇ ㄕㄡˇ",
+     "pic": "🧼",
+     "audio": "sentences/i-always-wash-my-hands.mp3",
+     "blank": {
+      "answer": "always",
+      "options": [
+       "always",
+       "never",
+       "sometimes"
+      ],
+      "text": "I ___ wash my hands."
+     }
+    },
+    {
+     "en": "I usually walk to school.",
+     "zh": "我通常走路上學。",
+     "zhuyin": "ㄨㄛˇ ㄊㄨㄥ ㄔㄤˊ ㄗㄡˇ ㄌㄨˋ ㄕㄤˋ ㄒㄩㄝˊ",
+     "pic": "🚶",
+     "audio": "sentences/i-usually-walk-to-school.mp3",
+     "blank": {
+      "answer": "usually",
+      "options": [
+       "usually",
+       "never",
+       "sometimes"
+      ],
+      "text": "I ___ walk to school."
+     }
+    },
+    {
+     "en": "I often play basketball.",
+     "zh": "我常常打籃球。",
+     "zhuyin": "ㄨㄛˇ ㄔㄤˊ ㄔㄤˊ ㄉㄚˇ ㄌㄢˊ ㄑㄧㄡˊ",
+     "pic": "🏀",
+     "audio": "sentences/i-often-play-basketball.mp3",
+     "blank": {
+      "answer": "often",
+      "options": [
+       "often",
+       "never",
+       "always"
+      ],
+      "text": "I ___ play basketball."
+     }
+    },
+    {
+     "en": "I sometimes eat ice cream.",
+     "zh": "我有時候吃冰淇淋。",
+     "zhuyin": "ㄨㄛˇ ㄧㄡˇ ㄕˊ ˙ㄏㄡ ㄔ ㄅㄧㄥ ㄑㄧˊ ㄌㄧㄣˊ",
+     "pic": "🍦",
+     "audio": "sentences/i-sometimes-eat-ice-cream.mp3",
+     "blank": {
+      "answer": "sometimes",
+      "options": [
+       "sometimes",
+       "always",
+       "never"
+      ],
+      "text": "I ___ eat ice cream."
+     }
+    },
+    {
+     "en": "I never eat bugs.",
+     "zh": "我從來不吃蟲。",
+     "zhuyin": "ㄨㄛˇ ㄘㄨㄥˊ ㄌㄞˊ ㄅㄨˋ ㄔ ㄔㄨㄥˊ",
+     "pic": "🐛",
+     "audio": "sentences/i-never-eat-bugs.mp3",
+     "blank": {
+      "answer": "never",
+      "options": [
+       "never",
+       "always",
+       "often"
+      ],
+      "text": "I ___ eat bugs."
+     }
+    },
+    {
+     "en": "I always get up early.",
+     "zh": "我總是很早起床。",
+     "zhuyin": "ㄨㄛˇ ㄗㄨㄥˇ ㄕˋ ㄏㄣˇ ㄗㄠˇ ㄑㄧˇ ㄔㄨㄤˊ",
+     "pic": "⏰",
+     "audio": "sentences/i-always-get-up-early.mp3",
+     "blank": {
+      "answer": "always",
+      "options": [
+       "always",
+       "never",
+       "sometimes"
+      ],
+      "text": "I ___ get up early."
+     }
+    },
+    {
+     "en": "I usually read at night.",
+     "zh": "我通常晚上看書。",
+     "zhuyin": "ㄨㄛˇ ㄊㄨㄥ ㄔㄤˊ ㄨㄢˇ ㄕㄤˋ ㄎㄢˋ ㄕㄨ",
+     "pic": "📖",
+     "audio": "sentences/i-usually-read-at-night.mp3",
+     "blank": {
+      "answer": "usually",
+      "options": [
+       "usually",
+       "never",
+       "sometimes"
+      ],
+      "text": "I ___ read at night."
+     }
+    },
+    {
+     "en": "I never drink coffee.",
+     "zh": "我從來不喝咖啡。",
+     "zhuyin": "ㄨㄛˇ ㄘㄨㄥˊ ㄌㄞˊ ㄅㄨˋ ㄏㄜ ㄎㄚ ㄈㄟ",
+     "pic": "☕",
+     "audio": "sentences/i-never-drink-coffee.mp3",
+     "blank": {
+      "answer": "never",
+      "options": [
+       "never",
+       "always",
+       "usually"
+      ],
+      "text": "I ___ drink coffee."
+     }
+    }
+   ]
+  },
+  {
+   "id": "jobs-do",
+   "emoji": "🩺",
+   "zh": "他做什麼工作",
+   "zhuyin": "ㄊㄚ ㄗㄨㄛˋ ㄕㄣˊ ˙ㄇㄜ ㄍㄨㄥ ㄗㄨㄛˋ",
+   "grade": 3,
+   "items": [
+    {
+     "en": "What does he do? He's a doctor.",
+     "zh": "他做什麼工作？他是醫生。",
+     "zhuyin": "ㄊㄚ ㄗㄨㄛˋ ㄕㄣˊ ˙ㄇㄜ ㄍㄨㄥ ㄗㄨㄛˋ ㄊㄚ ㄕˋ ㄧ ㄕㄥ",
+     "pic": "🩺",
+     "audio": "sentences/what-does-he-do-hes-a-doctor.mp3",
+     "q": "What does he do?",
+     "a": "He's a doctor.",
+     "qAudio": "sentences/what-does-he-do.mp3",
+     "aAudio": "sentences/hes-a-doctor.mp3",
+     "blank": {
+      "answer": "doctor",
+      "options": [
+       "doctor",
+       "farmer",
+       "pilot"
+      ],
+      "text": "He's a ___."
+     }
+    },
+    {
+     "en": "What does she do? She's a cook.",
+     "zh": "她做什麼工作？她是廚師。",
+     "zhuyin": "ㄊㄚ ㄗㄨㄛˋ ㄕㄣˊ ˙ㄇㄜ ㄍㄨㄥ ㄗㄨㄛˋ ㄊㄚ ㄕˋ ㄔㄨˊ ㄕ",
+     "pic": "🍳",
+     "audio": "sentences/what-does-she-do-shes-a-cook.mp3",
+     "q": "What does she do?",
+     "a": "She's a cook.",
+     "qAudio": "sentences/what-does-she-do.mp3",
+     "aAudio": "sentences/shes-a-cook.mp3",
+     "blank": {
+      "answer": "cook",
+      "options": [
+       "cook",
+       "doctor",
+       "farmer"
+      ],
+      "text": "She's a ___."
+     }
+    },
+    {
+     "en": "What does he do? He's a firefighter.",
+     "zh": "他做什麼工作？他是消防員。",
+     "zhuyin": "ㄊㄚ ㄗㄨㄛˋ ㄕㄣˊ ˙ㄇㄜ ㄍㄨㄥ ㄗㄨㄛˋ ㄊㄚ ㄕˋ ㄒㄧㄠ ㄈㄤˊ ㄩㄢˊ",
+     "pic": "🚒",
+     "audio": "sentences/what-does-he-do-hes-a-firefighter.mp3",
+     "q": "What does he do?",
+     "a": "He's a firefighter.",
+     "qAudio": "sentences/what-does-he-do.mp3",
+     "aAudio": "sentences/hes-a-firefighter.mp3",
+     "blank": {
+      "answer": "firefighter",
+      "options": [
+       "firefighter",
+       "cook",
+       "pilot"
+      ],
+      "text": "He's a ___."
+     }
+    },
+    {
+     "en": "What does she do? She's a police officer.",
+     "zh": "她做什麼工作？她是警察。",
+     "zhuyin": "ㄊㄚ ㄗㄨㄛˋ ㄕㄣˊ ˙ㄇㄜ ㄍㄨㄥ ㄗㄨㄛˋ ㄊㄚ ㄕˋ ㄐㄧㄥˇ ㄔㄚˊ",
+     "pic": "🚓",
+     "audio": "sentences/what-does-she-do-shes-a-police-officer.mp3",
+     "q": "What does she do?",
+     "a": "She's a police officer.",
+     "qAudio": "sentences/what-does-she-do.mp3",
+     "aAudio": "sentences/shes-a-police-officer.mp3",
+     "blank": {
+      "answer": "police officer",
+      "options": [
+       "police officer",
+       "firefighter",
+       "cook"
+      ],
+      "text": "She's a ___."
+     }
+    },
+    {
+     "en": "What does he do? He's a farmer.",
+     "zh": "他做什麼工作？他是農夫。",
+     "zhuyin": "ㄊㄚ ㄗㄨㄛˋ ㄕㄣˊ ˙ㄇㄜ ㄍㄨㄥ ㄗㄨㄛˋ ㄊㄚ ㄕˋ ㄋㄨㄥˊ ㄈㄨ",
+     "pic": "🚜",
+     "audio": "sentences/what-does-he-do-hes-a-farmer.mp3",
+     "q": "What does he do?",
+     "a": "He's a farmer.",
+     "qAudio": "sentences/what-does-he-do.mp3",
+     "aAudio": "sentences/hes-a-farmer.mp3",
+     "blank": {
+      "answer": "farmer",
+      "options": [
+       "farmer",
+       "pilot",
+       "doctor"
+      ],
+      "text": "He's a ___."
+     }
+    },
+    {
+     "en": "What does she do? She's a pilot.",
+     "zh": "她做什麼工作？她是飛行員。",
+     "zhuyin": "ㄊㄚ ㄗㄨㄛˋ ㄕㄣˊ ˙ㄇㄜ ㄍㄨㄥ ㄗㄨㄛˋ ㄊㄚ ㄕˋ ㄈㄟ ㄒㄧㄥˊ ㄩㄢˊ",
+     "pic": "✈️",
+     "audio": "sentences/what-does-she-do-shes-a-pilot.mp3",
+     "q": "What does she do?",
+     "a": "She's a pilot.",
+     "qAudio": "sentences/what-does-she-do.mp3",
+     "aAudio": "sentences/shes-a-pilot.mp3",
+     "blank": {
+      "answer": "pilot",
+      "options": [
+       "pilot",
+       "farmer",
+       "bus driver"
+      ],
+      "text": "She's a ___."
+     }
+    },
+    {
+     "en": "What does he do? He's a bus driver.",
+     "zh": "他做什麼工作？他是公車司機。",
+     "zhuyin": "ㄊㄚ ㄗㄨㄛˋ ㄕㄣˊ ˙ㄇㄜ ㄍㄨㄥ ㄗㄨㄛˋ ㄊㄚ ㄕˋ ㄍㄨㄥ ㄔㄜ ㄙ ㄐㄧ",
+     "pic": "🚌",
+     "audio": "sentences/what-does-he-do-hes-a-bus-driver.mp3",
+     "q": "What does he do?",
+     "a": "He's a bus driver.",
+     "qAudio": "sentences/what-does-he-do.mp3",
+     "aAudio": "sentences/hes-a-bus-driver.mp3",
+     "blank": {
+      "answer": "bus driver",
+      "options": [
+       "bus driver",
+       "pilot",
+       "police officer"
+      ],
+      "text": "He's a ___."
+     }
+    },
+    {
+     "en": "What does she do? She's a singer.",
+     "zh": "她做什麼工作？她是歌手。",
+     "zhuyin": "ㄊㄚ ㄗㄨㄛˋ ㄕㄣˊ ˙ㄇㄜ ㄍㄨㄥ ㄗㄨㄛˋ ㄊㄚ ㄕˋ ㄍㄜ ㄕㄡˇ",
+     "pic": "🎤",
+     "audio": "sentences/what-does-she-do-shes-a-singer.mp3",
+     "q": "What does she do?",
+     "a": "She's a singer.",
+     "qAudio": "sentences/what-does-she-do.mp3",
+     "aAudio": "sentences/shes-a-singer.mp3",
+     "blank": {
+      "answer": "singer",
+      "options": [
+       "singer",
+       "doctor",
+       "farmer"
+      ],
+      "text": "She's a ___."
+     }
+    }
+   ]
+  },
+  {
+   "id": "have-to",
+   "emoji": "🧹",
+   "zh": "我必須",
+   "zhuyin": "ㄨㄛˇ ㄅㄧˋ ㄒㄩ",
+   "grade": 3,
+   "items": [
+    {
+     "en": "I have to do my homework.",
+     "zh": "我必須寫功課。",
+     "zhuyin": "ㄨㄛˇ ㄅㄧˋ ㄒㄩ ㄒㄧㄝˇ ㄍㄨㄥ ㄎㄜˋ",
+     "pic": "📝",
+     "audio": "sentences/i-have-to-do-my-homework.mp3",
+     "blank": {
+      "answer": "do",
+      "options": [
+       "do",
+       "make",
+       "play"
+      ],
+      "text": "I have to ___ my homework."
+     }
+    },
+    {
+     "en": "I have to clean my room.",
+     "zh": "我必須打掃房間。",
+     "zhuyin": "ㄨㄛˇ ㄅㄧˋ ㄒㄩ ㄉㄚˇ ㄙㄠˇ ㄈㄤˊ ㄐㄧㄢ",
+     "pic": "🧹",
+     "audio": "sentences/i-have-to-clean-my-room.mp3",
+     "blank": {
+      "answer": "clean",
+      "options": [
+       "clean",
+       "wash",
+       "feed"
+      ],
+      "text": "I have to ___ my room."
+     }
+    },
+    {
+     "en": "I have to wash the dishes.",
+     "zh": "我必須洗碗。",
+     "zhuyin": "ㄨㄛˇ ㄅㄧˋ ㄒㄩ ㄒㄧˇ ㄨㄢˇ",
+     "pic": "🍽️",
+     "audio": "sentences/i-have-to-wash-the-dishes.mp3",
+     "blank": {
+      "answer": "wash",
+      "options": [
+       "wash",
+       "clean",
+       "feed"
+      ],
+      "text": "I have to ___ the dishes."
+     }
+    },
+    {
+     "en": "I have to feed the dog.",
+     "zh": "我必須餵狗。",
+     "zhuyin": "ㄨㄛˇ ㄅㄧˋ ㄒㄩ ㄨㄟˋ ㄍㄡˇ",
+     "pic": "🐶",
+     "audio": "sentences/i-have-to-feed-the-dog.mp3",
+     "blank": {
+      "answer": "feed",
+      "options": [
+       "feed",
+       "wash",
+       "water"
+      ],
+      "text": "I have to ___ the dog."
+     }
+    },
+    {
+     "en": "I have to water the plants.",
+     "zh": "我必須澆花。",
+     "zhuyin": "ㄨㄛˇ ㄅㄧˋ ㄒㄩ ㄐㄧㄠ ㄏㄨㄚ",
+     "pic": "🪴",
+     "audio": "sentences/i-have-to-water-the-plants.mp3",
+     "blank": {
+      "answer": "water",
+      "options": [
+       "water",
+       "feed",
+       "clean"
+      ],
+      "text": "I have to ___ the plants."
+     }
+    },
+    {
+     "en": "I have to brush my teeth.",
+     "zh": "我必須刷牙。",
+     "zhuyin": "ㄨㄛˇ ㄅㄧˋ ㄒㄩ ㄕㄨㄚ ㄧㄚˊ",
+     "pic": "🪥",
+     "audio": "sentences/i-have-to-brush-my-teeth.mp3",
+     "blank": {
+      "answer": "brush",
+      "options": [
+       "brush",
+       "wash",
+       "clean"
+      ],
+      "text": "I have to ___ my teeth."
+     }
+    },
+    {
+     "en": "I have to take out the trash.",
+     "zh": "我必須倒垃圾。",
+     "zhuyin": "ㄨㄛˇ ㄅㄧˋ ㄒㄩ ㄉㄠˋ ㄌㄜˋ ㄙㄜˋ",
+     "pic": "🗑️",
+     "audio": "sentences/i-have-to-take-out-the-trash.mp3",
+     "blank": {
+      "answer": "take",
+      "options": [
+       "take",
+       "do",
+       "make"
+      ],
+      "text": "I have to ___ out the trash."
+     }
+    },
+    {
+     "en": "I have to go to bed early.",
+     "zh": "我必須早一點睡覺。",
+     "zhuyin": "ㄨㄛˇ ㄅㄧˋ ㄒㄩ ㄗㄠˇ ㄧ ㄉㄧㄢˇ ㄕㄨㄟˋ ㄐㄧㄠˋ",
+     "pic": "🛏️",
+     "audio": "sentences/i-have-to-go-to-bed-early.mp3",
+     "blank": {
+      "answer": "go",
+      "options": [
+       "go",
+       "do",
+       "take"
+      ],
+      "text": "I have to ___ to bed early."
+     }
+    }
+   ]
+  },
+  {
+   "id": "seasons",
+   "emoji": "🍂",
+   "zh": "春夏秋冬",
+   "zhuyin": "ㄔㄨㄣ ㄒㄧㄚˋ ㄑㄧㄡ ㄉㄨㄥ",
+   "grade": 3,
+   "items": [
+    {
+     "en": "In spring, I see flowers.",
+     "zh": "春天我看到花。",
+     "zhuyin": "ㄔㄨㄣ ㄊㄧㄢ ㄨㄛˇ ㄎㄢˋ ㄉㄠˋ ㄏㄨㄚ",
+     "pic": "🌸",
+     "audio": "sentences/in-spring-i-see-flowers.mp3",
+     "blank": {
+      "answer": "spring",
+      "options": [
+       "spring",
+       "summer",
+       "winter"
+      ],
+      "text": "In ___, I see flowers."
+     }
+    },
+    {
+     "en": "In summer, I go swimming.",
+     "zh": "夏天我去游泳。",
+     "zhuyin": "ㄒㄧㄚˋ ㄊㄧㄢ ㄨㄛˇ ㄑㄩˋ ㄧㄡˊ ㄩㄥˇ",
+     "pic": "🏊",
+     "audio": "sentences/in-summer-i-go-swimming.mp3",
+     "blank": {
+      "answer": "summer",
+      "options": [
+       "summer",
+       "winter",
+       "fall"
+      ],
+      "text": "In ___, I go swimming."
+     }
+    },
+    {
+     "en": "In fall, the leaves fall.",
+     "zh": "秋天葉子掉下來。",
+     "zhuyin": "ㄑㄧㄡ ㄊㄧㄢ ㄧㄝˋ ˙ㄗ ㄉㄧㄠˋ ㄒㄧㄚˋ ㄌㄞˊ",
+     "pic": "🍂",
+     "audio": "sentences/in-fall-the-leaves-fall.mp3",
+     "blank": {
+      "answer": "fall",
+      "options": [
+       "fall",
+       "spring",
+       "summer"
+      ],
+      "text": "In ___, the leaves fall."
+     }
+    },
+    {
+     "en": "In winter, it snows.",
+     "zh": "冬天會下雪。",
+     "zhuyin": "ㄉㄨㄥ ㄊㄧㄢ ㄏㄨㄟˋ ㄒㄧㄚˋ ㄒㄩㄝˇ",
+     "pic": "⛄",
+     "audio": "sentences/in-winter-it-snows.mp3",
+     "blank": {
+      "answer": "winter",
+      "options": [
+       "winter",
+       "summer",
+       "spring"
+      ],
+      "text": "In ___, it snows."
+     }
+    },
+    {
+     "en": "It is hot in summer.",
+     "zh": "夏天很熱。",
+     "zhuyin": "ㄒㄧㄚˋ ㄊㄧㄢ ㄏㄣˇ ㄖㄜˋ",
+     "pic": "🥵",
+     "audio": "sentences/it-is-hot-in-summer.mp3",
+     "blank": {
+      "answer": "summer",
+      "options": [
+       "summer",
+       "winter",
+       "fall"
+      ],
+      "text": "It is hot in ___."
+     }
+    },
+    {
+     "en": "It is cold in winter.",
+     "zh": "冬天很冷。",
+     "zhuyin": "ㄉㄨㄥ ㄊㄧㄢ ㄏㄣˇ ㄌㄥˇ",
+     "pic": "🥶",
+     "audio": "sentences/it-is-cold-in-winter.mp3",
+     "blank": {
+      "answer": "winter",
+      "options": [
+       "winter",
+       "summer",
+       "spring"
+      ],
+      "text": "It is cold in ___."
+     }
+    },
+    {
+     "en": "It is warm in spring.",
+     "zh": "春天很溫暖。",
+     "zhuyin": "ㄔㄨㄣ ㄊㄧㄢ ㄏㄣˇ ㄨㄣ ㄋㄨㄢˇ",
+     "pic": "🌱",
+     "audio": "sentences/it-is-warm-in-spring.mp3",
+     "blank": {
+      "answer": "spring",
+      "options": [
+       "spring",
+       "winter",
+       "fall"
+      ],
+      "text": "It is warm in ___."
+     }
+    },
+    {
+     "en": "It is cool in fall.",
+     "zh": "秋天很涼爽。",
+     "zhuyin": "ㄑㄧㄡ ㄊㄧㄢ ㄏㄣˇ ㄌㄧㄤˊ ㄕㄨㄤˇ",
+     "pic": "🍁",
+     "audio": "sentences/it-is-cool-in-fall.mp3",
+     "blank": {
+      "answer": "fall",
+      "options": [
+       "fall",
+       "summer",
+       "winter"
+      ],
+      "text": "It is cool in ___."
+     }
+    }
+   ]
+  },
+  {
+   "id": "directions",
+   "emoji": "🚦",
+   "zh": "問路",
+   "zhuyin": "ㄨㄣˋ ㄌㄨˋ",
+   "grade": 3,
+   "items": [
+    {
+     "en": "Turn left.",
+     "zh": "左轉。",
+     "zhuyin": "ㄗㄨㄛˇ ㄓㄨㄢˇ",
+     "pic": "⬅️",
+     "audio": "sentences/turn-left.mp3",
+     "blank": {
+      "answer": "left",
+      "options": [
+       "left",
+       "right",
+       "straight"
+      ],
+      "text": "Turn ___."
+     }
+    },
+    {
+     "en": "Turn right.",
+     "zh": "右轉。",
+     "zhuyin": "ㄧㄡˋ ㄓㄨㄢˇ",
+     "pic": "➡️",
+     "audio": "sentences/turn-right.mp3",
+     "blank": {
+      "answer": "right",
+      "options": [
+       "right",
+       "left",
+       "straight"
+      ],
+      "text": "Turn ___."
+     }
+    },
+    {
+     "en": "Go straight.",
+     "zh": "直走。",
+     "zhuyin": "ㄓˊ ㄗㄡˇ",
+     "pic": "⬆️",
+     "audio": "sentences/go-straight.mp3",
+     "blank": {
+      "answer": "straight",
+      "options": [
+       "straight",
+       "left",
+       "right"
+      ],
+      "text": "Go ___."
+     }
+    },
+    {
+     "en": "Stop at the red light.",
+     "zh": "紅燈停。",
+     "zhuyin": "ㄏㄨㄥˊ ㄉㄥ ㄊㄧㄥˊ",
+     "pic": "🛑",
+     "audio": "sentences/stop-at-the-red-light.mp3",
+     "blank": {
+      "answer": "Stop",
+      "options": [
+       "Stop",
+       "Go",
+       "Turn"
+      ],
+      "text": "___ at the red light."
+     }
+    },
+    {
+     "en": "Cross the street.",
+     "zh": "過馬路。",
+     "zhuyin": "ㄍㄨㄛˋ ㄇㄚˇ ㄌㄨˋ",
+     "pic": "🚸",
+     "audio": "sentences/cross-the-street.mp3",
+     "blank": {
+      "answer": "Cross",
+      "options": [
+       "Cross",
+       "Turn",
+       "Stop"
+      ],
+      "text": "___ the street."
+     }
+    },
+    {
+     "en": "Wait for the green light.",
+     "zh": "等綠燈。",
+     "zhuyin": "ㄉㄥˇ ㄌㄩˋ ㄉㄥ",
+     "pic": "🚦",
+     "audio": "sentences/wait-for-the-green-light.mp3",
+     "blank": {
+      "answer": "Wait",
+      "options": [
+       "Wait",
+       "Go",
+       "Turn"
+      ],
+      "text": "___ for the green light."
+     }
+    },
+    {
+     "en": "It's next to the bank.",
+     "zh": "它在銀行旁邊。",
+     "zhuyin": "ㄊㄚ ㄗㄞˋ ㄧㄣˊ ㄏㄤˊ ㄆㄤˊ ㄅㄧㄢ",
+     "pic": "🏦",
+     "audio": "sentences/its-next-to-the-bank.mp3",
+     "blank": {
+      "answer": "bank",
+      "options": [
+       "bank",
+       "park",
+       "school"
+      ],
+      "text": "It's next to the ___."
+     }
+    },
+    {
+     "en": "It's across from the park.",
+     "zh": "它在公園對面。",
+     "zhuyin": "ㄊㄚ ㄗㄞˋ ㄍㄨㄥ ㄩㄢˊ ㄉㄨㄟˋ ㄇㄧㄢˋ",
+     "pic": "🌳",
+     "audio": "sentences/its-across-from-the-park.mp3",
+     "blank": {
+      "answer": "park",
+      "options": [
+       "park",
+       "bank",
+       "school"
+      ],
+      "text": "It's across from the ___."
+     }
+    }
+   ]
+  },
+  {
+   "id": "like-doing",
+   "emoji": "🎣",
+   "zh": "喜歡做什麼",
+   "zhuyin": "ㄒㄧˇ ㄏㄨㄢ ㄗㄨㄛˋ ㄕㄣˊ ˙ㄇㄜ",
+   "grade": 3,
+   "items": [
+    {
+     "en": "What do you like doing? I like swimming.",
+     "zh": "你喜歡做什麼？我喜歡游泳。",
+     "zhuyin": "ㄋㄧˇ ㄒㄧˇ ㄏㄨㄢ ㄗㄨㄛˋ ㄕㄣˊ ˙ㄇㄜ ㄨㄛˇ ㄒㄧˇ ㄏㄨㄢ ㄧㄡˊ ㄩㄥˇ",
+     "pic": "🏊",
+     "audio": "sentences/what-do-you-like-doing-i-like-swimming.mp3",
+     "q": "What do you like doing?",
+     "a": "I like swimming.",
+     "qAudio": "sentences/what-do-you-like-doing.mp3",
+     "aAudio": "sentences/i-like-swimming.mp3",
+     "blank": {
+      "answer": "swimming",
+      "options": [
+       "swimming",
+       "swim",
+       "swims"
+      ],
+      "text": "I like ___."
+     }
+    },
+    {
+     "en": "What do you like doing? I like reading.",
+     "zh": "你喜歡做什麼？我喜歡看書。",
+     "zhuyin": "ㄋㄧˇ ㄒㄧˇ ㄏㄨㄢ ㄗㄨㄛˋ ㄕㄣˊ ˙ㄇㄜ ㄨㄛˇ ㄒㄧˇ ㄏㄨㄢ ㄎㄢˋ ㄕㄨ",
+     "pic": "📖",
+     "audio": "sentences/what-do-you-like-doing-i-like-reading.mp3",
+     "q": "What do you like doing?",
+     "a": "I like reading.",
+     "qAudio": "sentences/what-do-you-like-doing.mp3",
+     "aAudio": "sentences/i-like-reading.mp3",
+     "blank": {
+      "answer": "reading",
+      "options": [
+       "reading",
+       "read",
+       "reads"
+      ],
+      "text": "I like ___."
+     }
+    },
+    {
+     "en": "What do you like doing? I like dancing.",
+     "zh": "你喜歡做什麼？我喜歡跳舞。",
+     "zhuyin": "ㄋㄧˇ ㄒㄧˇ ㄏㄨㄢ ㄗㄨㄛˋ ㄕㄣˊ ˙ㄇㄜ ㄨㄛˇ ㄒㄧˇ ㄏㄨㄢ ㄊㄧㄠˋ ㄨˇ",
+     "pic": "💃",
+     "audio": "sentences/what-do-you-like-doing-i-like-dancing.mp3",
+     "q": "What do you like doing?",
+     "a": "I like dancing.",
+     "qAudio": "sentences/what-do-you-like-doing.mp3",
+     "aAudio": "sentences/i-like-dancing.mp3",
+     "blank": {
+      "answer": "dancing",
+      "options": [
+       "dancing",
+       "dance",
+       "dances"
+      ],
+      "text": "I like ___."
+     }
+    },
+    {
+     "en": "What do you like doing? I like cooking.",
+     "zh": "你喜歡做什麼？我喜歡煮飯。",
+     "zhuyin": "ㄋㄧˇ ㄒㄧˇ ㄏㄨㄢ ㄗㄨㄛˋ ㄕㄣˊ ˙ㄇㄜ ㄨㄛˇ ㄒㄧˇ ㄏㄨㄢ ㄓㄨˇ ㄈㄢˋ",
+     "pic": "🍳",
+     "audio": "sentences/what-do-you-like-doing-i-like-cooking.mp3",
+     "q": "What do you like doing?",
+     "a": "I like cooking.",
+     "qAudio": "sentences/what-do-you-like-doing.mp3",
+     "aAudio": "sentences/i-like-cooking.mp3",
+     "blank": {
+      "answer": "cooking",
+      "options": [
+       "cooking",
+       "cook",
+       "cooks"
+      ],
+      "text": "I like ___."
+     }
+    },
+    {
+     "en": "What do you like doing? I like drawing.",
+     "zh": "你喜歡做什麼？我喜歡畫畫。",
+     "zhuyin": "ㄋㄧˇ ㄒㄧˇ ㄏㄨㄢ ㄗㄨㄛˋ ㄕㄣˊ ˙ㄇㄜ ㄨㄛˇ ㄒㄧˇ ㄏㄨㄢ ㄏㄨㄚˋ ㄏㄨㄚˋ",
+     "pic": "🖍️",
+     "audio": "sentences/what-do-you-like-doing-i-like-drawing.mp3",
+     "q": "What do you like doing?",
+     "a": "I like drawing.",
+     "qAudio": "sentences/what-do-you-like-doing.mp3",
+     "aAudio": "sentences/i-like-drawing.mp3",
+     "blank": {
+      "answer": "drawing",
+      "options": [
+       "drawing",
+       "draw",
+       "draws"
+      ],
+      "text": "I like ___."
+     }
+    },
+    {
+     "en": "What do you like doing? I like singing.",
+     "zh": "你喜歡做什麼？我喜歡唱歌。",
+     "zhuyin": "ㄋㄧˇ ㄒㄧˇ ㄏㄨㄢ ㄗㄨㄛˋ ㄕㄣˊ ˙ㄇㄜ ㄨㄛˇ ㄒㄧˇ ㄏㄨㄢ ㄔㄤˋ ㄍㄜ",
+     "pic": "🎤",
+     "audio": "sentences/what-do-you-like-doing-i-like-singing.mp3",
+     "q": "What do you like doing?",
+     "a": "I like singing.",
+     "qAudio": "sentences/what-do-you-like-doing.mp3",
+     "aAudio": "sentences/i-like-singing.mp3",
+     "blank": {
+      "answer": "singing",
+      "options": [
+       "singing",
+       "sing",
+       "sings"
+      ],
+      "text": "I like ___."
+     }
+    },
+    {
+     "en": "What do you like doing? I like running.",
+     "zh": "你喜歡做什麼？我喜歡跑步。",
+     "zhuyin": "ㄋㄧˇ ㄒㄧˇ ㄏㄨㄢ ㄗㄨㄛˋ ㄕㄣˊ ˙ㄇㄜ ㄨㄛˇ ㄒㄧˇ ㄏㄨㄢ ㄆㄠˇ ㄅㄨˋ",
+     "pic": "🏃",
+     "audio": "sentences/what-do-you-like-doing-i-like-running.mp3",
+     "q": "What do you like doing?",
+     "a": "I like running.",
+     "qAudio": "sentences/what-do-you-like-doing.mp3",
+     "aAudio": "sentences/i-like-running.mp3",
+     "blank": {
+      "answer": "running",
+      "options": [
+       "running",
+       "run",
+       "runs"
+      ],
+      "text": "I like ___."
+     }
+    },
+    {
+     "en": "What do you like doing? I like fishing.",
+     "zh": "你喜歡做什麼？我喜歡釣魚。",
+     "zhuyin": "ㄋㄧˇ ㄒㄧˇ ㄏㄨㄢ ㄗㄨㄛˋ ㄕㄣˊ ˙ㄇㄜ ㄨㄛˇ ㄒㄧˇ ㄏㄨㄢ ㄉㄧㄠˋ ㄩˊ",
+     "pic": "🎣",
+     "audio": "sentences/what-do-you-like-doing-i-like-fishing.mp3",
+     "q": "What do you like doing?",
+     "a": "I like fishing.",
+     "qAudio": "sentences/what-do-you-like-doing.mp3",
+     "aAudio": "sentences/i-like-fishing.mp3",
+     "blank": {
+      "answer": "fishing",
+      "options": [
+       "fishing",
+       "fish",
+       "fishes"
+      ],
+      "text": "I like ___."
+     }
+    }
+   ]
+  },
+  {
+   "id": "will",
+   "emoji": "🌧️",
+   "zh": "明天會不會",
+   "zhuyin": "ㄇㄧㄥˊ ㄊㄧㄢ ㄏㄨㄟˋ ㄅㄨˋ ㄏㄨㄟˋ",
+   "grade": 3,
+   "items": [
+    {
+     "en": "Will it rain tomorrow? Yes, it will.",
+     "zh": "明天會下雨嗎？會，會下雨。",
+     "zhuyin": "ㄇㄧㄥˊ ㄊㄧㄢ ㄏㄨㄟˋ ㄒㄧㄚˋ ㄩˇ ˙ㄇㄚ ㄏㄨㄟˋ ㄏㄨㄟˋ ㄒㄧㄚˋ ㄩˇ",
+     "pic": "🌧️ 👍",
+     "audio": "sentences/will-it-rain-tomorrow-yes-it-will.mp3",
+     "q": "Will it rain tomorrow?",
+     "a": "Yes, it will.",
+     "qAudio": "sentences/will-it-rain-tomorrow.mp3",
+     "aAudio": "sentences/yes-it-will.mp3",
+     "blank": {
+      "answer": "will",
+      "options": [
+       "will",
+       "does",
+       "is"
+      ],
+      "text": "Yes, it ___."
+     }
+    },
+    {
+     "en": "Will it snow tomorrow? No, it won't.",
+     "zh": "明天會下雪嗎？不會，不會下雪。",
+     "zhuyin": "ㄇㄧㄥˊ ㄊㄧㄢ ㄏㄨㄟˋ ㄒㄧㄚˋ ㄒㄩㄝˇ ˙ㄇㄚ ㄅㄨˋ ㄏㄨㄟˋ ㄅㄨˋ ㄏㄨㄟˋ ㄒㄧㄚˋ ㄒㄩㄝˇ",
+     "pic": "❄️ 👎",
+     "audio": "sentences/will-it-snow-tomorrow-no-it-wont.mp3",
+     "q": "Will it snow tomorrow?",
+     "a": "No, it won't.",
+     "qAudio": "sentences/will-it-snow-tomorrow.mp3",
+     "aAudio": "sentences/no-it-wont.mp3",
+     "blank": {
+      "answer": "won't",
+      "options": [
+       "won't",
+       "doesn't",
+       "isn't"
+      ],
+      "text": "No, it ___."
+     }
+    },
+    {
+     "en": "Will it be sunny tomorrow? Yes, it will.",
+     "zh": "明天會出太陽嗎？會，會出太陽。",
+     "zhuyin": "ㄇㄧㄥˊ ㄊㄧㄢ ㄏㄨㄟˋ ㄔㄨ ㄊㄞˋ ㄧㄤˊ ˙ㄇㄚ ㄏㄨㄟˋ ㄏㄨㄟˋ ㄔㄨ ㄊㄞˋ ㄧㄤˊ",
+     "pic": "☀️ 👍",
+     "audio": "sentences/will-it-be-sunny-tomorrow-yes-it-will.mp3",
+     "q": "Will it be sunny tomorrow?",
+     "a": "Yes, it will.",
+     "qAudio": "sentences/will-it-be-sunny-tomorrow.mp3",
+     "aAudio": "sentences/yes-it-will.mp3",
+     "blank": {
+      "answer": "will",
+      "options": [
+       "will",
+       "does",
+       "is"
+      ],
+      "text": "Yes, it ___."
+     }
+    },
+    {
+     "en": "Will it be windy tomorrow? No, it won't.",
+     "zh": "明天風會很大嗎？不會，風不會很大。",
+     "zhuyin": "ㄇㄧㄥˊ ㄊㄧㄢ ㄈㄥ ㄏㄨㄟˋ ㄏㄣˇ ㄉㄚˋ ˙ㄇㄚ ㄅㄨˋ ㄏㄨㄟˋ ㄈㄥ ㄅㄨˋ ㄏㄨㄟˋ ㄏㄣˇ ㄉㄚˋ",
+     "pic": "🌬️ 👎",
+     "audio": "sentences/will-it-be-windy-tomorrow-no-it-wont.mp3",
+     "q": "Will it be windy tomorrow?",
+     "a": "No, it won't.",
+     "qAudio": "sentences/will-it-be-windy-tomorrow.mp3",
+     "aAudio": "sentences/no-it-wont.mp3",
+     "blank": {
+      "answer": "won't",
+      "options": [
+       "won't",
+       "doesn't",
+       "isn't"
+      ],
+      "text": "No, it ___."
+     }
+    },
+    {
+     "en": "Will it be cloudy tomorrow? Yes, it will.",
+     "zh": "明天會是陰天嗎？會，會是陰天。",
+     "zhuyin": "ㄇㄧㄥˊ ㄊㄧㄢ ㄏㄨㄟˋ ㄕˋ ㄧㄣ ㄊㄧㄢ ˙ㄇㄚ ㄏㄨㄟˋ ㄏㄨㄟˋ ㄕˋ ㄧㄣ ㄊㄧㄢ",
+     "pic": "☁️ 👍",
+     "audio": "sentences/will-it-be-cloudy-tomorrow-yes-it-will.mp3",
+     "q": "Will it be cloudy tomorrow?",
+     "a": "Yes, it will.",
+     "qAudio": "sentences/will-it-be-cloudy-tomorrow.mp3",
+     "aAudio": "sentences/yes-it-will.mp3",
+     "blank": {
+      "answer": "will",
+      "options": [
+       "will",
+       "does",
+       "is"
+      ],
+      "text": "Yes, it ___."
+     }
+    },
+    {
+     "en": "Will it be hot tomorrow? No, it won't.",
+     "zh": "明天會很熱嗎？不會，不會很熱。",
+     "zhuyin": "ㄇㄧㄥˊ ㄊㄧㄢ ㄏㄨㄟˋ ㄏㄣˇ ㄖㄜˋ ˙ㄇㄚ ㄅㄨˋ ㄏㄨㄟˋ ㄅㄨˋ ㄏㄨㄟˋ ㄏㄣˇ ㄖㄜˋ",
+     "pic": "🥵 👎",
+     "audio": "sentences/will-it-be-hot-tomorrow-no-it-wont.mp3",
+     "q": "Will it be hot tomorrow?",
+     "a": "No, it won't.",
+     "qAudio": "sentences/will-it-be-hot-tomorrow.mp3",
+     "aAudio": "sentences/no-it-wont.mp3",
+     "blank": {
+      "answer": "won't",
+      "options": [
+       "won't",
+       "doesn't",
+       "isn't"
+      ],
+      "text": "No, it ___."
+     }
+    },
+    {
+     "en": "Will it be cold tomorrow? Yes, it will.",
+     "zh": "明天會很冷嗎？會，會很冷。",
+     "zhuyin": "ㄇㄧㄥˊ ㄊㄧㄢ ㄏㄨㄟˋ ㄏㄣˇ ㄌㄥˇ ˙ㄇㄚ ㄏㄨㄟˋ ㄏㄨㄟˋ ㄏㄣˇ ㄌㄥˇ",
+     "pic": "🥶 👍",
+     "audio": "sentences/will-it-be-cold-tomorrow-yes-it-will.mp3",
+     "q": "Will it be cold tomorrow?",
+     "a": "Yes, it will.",
+     "qAudio": "sentences/will-it-be-cold-tomorrow.mp3",
+     "aAudio": "sentences/yes-it-will.mp3",
+     "blank": {
+      "answer": "will",
+      "options": [
+       "will",
+       "does",
+       "is"
+      ],
+      "text": "Yes, it ___."
+     }
+    },
+    {
+     "en": "Will it be foggy tomorrow? No, it won't.",
+     "zh": "明天會起霧嗎？不會，不會起霧。",
+     "zhuyin": "ㄇㄧㄥˊ ㄊㄧㄢ ㄏㄨㄟˋ ㄑㄧˇ ㄨˋ ˙ㄇㄚ ㄅㄨˋ ㄏㄨㄟˋ ㄅㄨˋ ㄏㄨㄟˋ ㄑㄧˇ ㄨˋ",
+     "pic": "🌫️ 👎",
+     "audio": "sentences/will-it-be-foggy-tomorrow-no-it-wont.mp3",
+     "q": "Will it be foggy tomorrow?",
+     "a": "No, it won't.",
+     "qAudio": "sentences/will-it-be-foggy-tomorrow.mp3",
+     "aAudio": "sentences/no-it-wont.mp3",
+     "blank": {
+      "answer": "won't",
+      "options": [
+       "won't",
+       "doesn't",
+       "isn't"
+      ],
+      "text": "No, it ___."
+     }
+    }
+   ]
   }
  ]
 }
