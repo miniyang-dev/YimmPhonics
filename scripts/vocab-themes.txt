@@ -94,7 +94,7 @@ in on under up down out outside over front back=後面
 @ shopping | 🛒 | 買東西
 buy pay give get take put make use need want
 @ thinking | 💭 | 想一想
-like love know think feel learn teach study ask answer
+like love know think feel learn teach study ask answer=回答
 @ doing | 🏃 | 做做看
 wait meet call join try start stop let follow build
 @ doing2 | 🎬 | 試試看
@@ -106,15 +106,15 @@ map mask photo ring tool money dollar oil gas=瓦斯 glasses
 @ things3 | 📰 | 東西三
 watch file mail news movie joke job plan size line
 @ hello | 👋 | 打招呼
-hello goodbye please thank dear party joy dream idea
+hello goodbye please thank dear party
 @ how-many | 🧮 | 多和少
 all any some many more both every only half
 @ sure | ✅ | 對不對
 full dry deep far near wrong right true sure ready
 @ small-words | 🔗 | 小字一
-a the and but or so if of to for
+a the=那個 and but or so if of to for
 @ small-words2 | 🧩 | 小字二
-at by from into as also very really just
+at by=搭乘 from into as also very really just
 @ small-words3 | 🧷 | 小字三
 here there again maybe well can must do have
 @ living | 🌱 | 生活
@@ -138,7 +138,7 @@ clerk salesman waiter waitress shopkeeper boss housewife officer worker leader
 @ classroom | 🎒 | 教室裡
 classroom blackboard chalk classmate grade uniform playground course subject dictionary
 @ lesson | 📝 | 上課
-question sentence example mistake practice spell copy explain repeat report
+question sentence example mistake practice spell copy=抄寫 explain repeat report
 @ knowledge | 🔬 | 學科與知識
 science history English language knowledge topic list item blank
 @ countries | 🌐 | 國家與外國
@@ -152,7 +152,7 @@ town street sidewalk corner bridge traffic gate bench metro people
 @ nature2 | 🏞️ | 山和海
 mountain river sea beach island rock root seed nature
 @ earth | 🌍 | 地球和太空
-earth planet world space rainbow earthquake typhoon ground heat
+earth planet world space=太空 rainbow earthquake typhoon ground heat
 @ directions | 🧭 | 方向
 east west south north side middle top
 @ shapes | 🔷 | 形狀和比較
@@ -172,13 +172,13 @@ clothes sweater jeans belt glove tie
 @ measure | 📐 | 單位
 gram kilogram centimeter mile pound dozen cent quarter million
 @ time2 | ⏰ | 時間（一）
-hour minute second moment month season weekend holiday vacation autumn
+hour minute second=秒 moment month season weekend holiday vacation autumn
 @ when | 🗓️ | 什麼時候
 yesterday tomorrow tonight ago later soon early future past
 @ often | 🔁 | 多常
 always usually often sometimes seldom never once twice ever
 @ festivals | 🎃 | 節日
-Halloween Easter festival eve celebrate present ghost trick
+Halloween Easter festival eve celebrate present ghost trick joy
 @ food2 | 🍝 | 食物（二）
 beef steak cheese spaghetti bun fries toast popcorn snack honey
 @ veggies | 🥕 | 蔬菜和水果（二）
@@ -192,7 +192,7 @@ shoulder stomach throat toe voice sight hear smell taste touch
 @ health | 💊 | 健康
 headache fever medicine sore health exercise weak strong
 @ sports2 | 🏸 | 運動（二）
-badminton tennis surf race team win lose sports
+badminton tennis surf race team win lose=輸 sports
 @ music | 🎸 | 音樂和聲音
 guitar violin drum band sound loud quiet noise noisy
 @ fun | 🛝 | 玩樂
@@ -200,9 +200,9 @@ seesaw slide swing block magic picnic hobby club comic
 @ vehicles2 | 🛵 | 交通和旅行
 motorcycle scooter truck sail ticket seat trip
 @ buy-sell | 🏷️ | 買和賣
-sell price cheap expensive sale order cost change pack
+sell price cheap expensive sale=特價 order=點餐 cost change=零錢 pack
 @ money | 💰 | 錢
-rich poor save total business deal spend
+rich poor save=存錢 total business deal spend
 @ feelings2 | 😨 | 心情（二）
 afraid bored excited surprised glad lonely proud shy thirsty fine
 @ feelings3 | 🤔 | 感覺
@@ -218,31 +218,31 @@ important simple difficult possible dangerous safe convenient useful helpful rea
 @ describe5 | 🆕 | 形容（四）
 modern common main public serious quick dead born medium blind
 @ describe6 | 🧹 | 形容（五）
-healthy terrible tidy giant successful light mean hard-working correct
+healthy terrible tidy giant successful light=輕的 mean=壞心的 hard-working correct
 @ actions1 | 🤲 | 動作（一）
-bring carry throw drop pick raise reach hang paste
+bring carry=搬 throw drop pick raise reach hang paste
 @ actions2 | 👏 | 動作（二）
-clap wave bow knock shake shout laugh smile cheer
+clap wave=揮手 bow=鞠躬 knock shake shout laugh smile cheer
 @ actions3 | 🚪 | 動作（三）
 arrive leave enter cross move turn hurry stay rest
 @ actions4 | 🔥 | 動作（四）
-blow burn roll rise row fill cover wake grow
+blow burn roll rise row=划船 fill cover wake grow
 @ think | 🧠 | 動腦想
-believe remember forget understand decide guess choose notice enjoy
+believe remember forget understand decide guess choose notice enjoy dream
 @ together | 🤝 | 和別人一起
 agree share invite visit welcome lend borrow tell
 @ get-done | 🏁 | 做事情
 begin finish fail fix prepare collect count find
 @ actions5 | 🙈 | 動作（五）
-hide fight attack cheat lie smoke pray wish
+hide fight attack cheat lie=說謊 smoke pray wish
 @ actions6 | 📮 | 動作（六）
-send sign mark keep own lead rule treat
+send sign=簽名 mark keep own lead rule treat
 @ words1 | 🔤 | 常用字（一）
 able allow appear become belong happen should will much
 @ position | ↕️ | 位置
 above below behind beside between inside around across along through
 @ when2 | ⏳ | 時間的小字
-after before during since until while already yet still finally
+after before during since until while=同時 already yet still finally
 @ amount | 📊 | 多少
 few a_few a_little a_lot enough most least less each several
 @ linking | ➕ | 連接的小字
@@ -252,8 +252,8 @@ which another other anything everything something nothing somewhere perhaps quit
 @ words3 | ➡️ | 常用字（三）
 about ahead almost away actually even first last together could
 @ ideas | 💡 | 想法
-chance choice fact reason problem trouble matter way habit
+chance choice fact reason problem trouble matter way habit idea
 @ life | 🎯 | 生活和經驗
 interest experience excuse pleasure life death age member group meeting
 @ stuff | 🏆 | 各種東西
-prize set piece pair action service tip garbage
+prize set=一套 piece pair action service tip=小費 garbage

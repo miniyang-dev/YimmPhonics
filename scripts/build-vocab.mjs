@@ -246,6 +246,28 @@ for (const [word, zh] of EXTRA) {
   extraCount++;
 }
 
+// ---------- 音標 ----------
+// ECDICT 的音標有幾種毛病：兩個讀音黏在一起（dæns. dɑ:ns）、用了長得像的別的字母（西里爾字母 ә、є）、
+// 少數字亂碼（^ 是壞掉的 g）。這裡只留第一個讀音並換成正確的符號；整個壞掉的字用 IPA_FIX 人工寫。
+const IPA_FIX = {
+  workbook: "'wә:kbuk", this: 'ðis', use: 'ju:z', hungry: "'hʌŋgri", socks: 'sɒks', consider: "kәn'sidә",
+  particularly: "pә'tikjulәli", shut: 'ʃʌt', rich: 'ritʃ', God: 'gɒd', guava: "'gwɑ:vә", August: "'ɒ:gәst",
+  Taiwan: "'tai'wɑ:n", grandpa: "'grænpɑ:", kilometre: "'kilә,mi:tә", outsider: ",aut'saidә", beautiful: "'bju:tifәl", bath: 'bæθ', simultaneously: ",siməl'teiniəsli",
+};
+function cleanIpa(word, ipa) {
+  let s = IPA_FIX[word] ?? ipa ?? '';
+  s = s.split(/[.,;]\s+|\s*\(\?/)[0]; // 只留第一個讀音（「. 」「, 」「; 」加空白，後面是第二個讀音）
+  return s
+    .replace(/\s+/g, '')
+    .replace(/[()]/g, '')
+    .replace(/\^/g, 'g')
+    .replace(/ɡ/g, 'g')
+    .replace(/ә/g, 'ə')
+    .replace(/[єε]/g, 'ɛ')
+    .replace(/[.,]/g, 'ˌ'); // 字典用 . 和 , 標次重音
+}
+for (const w of words) w[1] = cleanIpa(w[0], w[1]);
+
 // ---------- 主題包 ----------
 // vocab-themes.txt：「@ 代號 | 圖 | 名稱」開一包，下面列字。字要在詞庫裡；
 // 寫「March=三月」表示這一包裡用這個中文（詞庫的意思在這個主題不合適時用）。

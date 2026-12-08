@@ -258,3 +258,14 @@ haunt=常去 valve=閥門 teen=青少年 intake=攝取量 kindness=善良 abnorm
 citizenship=公民身分
 # 同一個主題包裡不能有兩個中文一樣的字（選項會有兩個對的答案）
 shop=小店 kid=小朋友 not=不是 out=出去 study=讀書
+# 2026-12 全面檢查後的修正（以國小學童最常用的意思為準）
+trash=垃圾 sports=運動 interview=訪問 pen=原子筆 plan=計畫 project=計畫 secretary=祕書 pin=大頭針 dish=碟子
+laugh=大笑 helpful=樂於助人的 borrow=借來 another=再一個 several=好幾個 a_few=幾個 real=真實的 terrible=糟糕的
+grandfather=爺爺 grandmother=奶奶 smell=聞 taste=嚐 across=在對面 bench=長椅 flying=會飛的
+yacht=遊艇 risk=風險 pressure=壓力 unit=單元 monitor=螢幕 bar=條 advise=勸告 condition=狀況 information=資訊
+code=代碼 evolution=演化 definitely=一定 tractor=曳引機 congregation=會眾 costume=戲服 laundry=要洗的衣服
+tick=打勾 vein=靜脈 lover=愛好者 continent=洲 exact=確切的 inch=英吋 render=呈現 activist=社運人士
+confess=坦白 concede=讓步 gross=噁心的 institute=研究機構 among=在其中 passage=段落 expression=表情
+initiative=主動 supposed=應該 latter=後者 whereas=而 bury=埋 chapter=章節 frame=框 haunt=出沒
+creep=悄悄地走 punch=用拳頭打 planner=規劃者 proclaim=宣布 partially=局部地 brow=額頭
+toilet=馬桶 whistle=哨子 recorder=直笛 swing=鞦韆 slide=溜滑梯

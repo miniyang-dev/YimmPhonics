@@ -23,6 +23,8 @@ from kokoro_onnx import Kokoro
 
 VOICE = 'af_heart'  # 美式英語女聲（Kokoro 評分最高的聲音）
 SPEED = 0.9  # 稍微慢一點，小朋友比較聽得清楚
+# 用 check-sentence-audio.py 檢查時聽不清楚的句子（例如 cleaned 的 -ed 被吃掉）：念慢一點
+SPEED_FOR = {'I cleaned my room.': 0.85, 'Open your book.': 0.85}
 MODELS = Path(os.path.expanduser('~/tts/models'))
 
 root = Path(__file__).resolve().parent.parent
@@ -44,7 +46,7 @@ if not todo:
 
 kokoro = Kokoro(str(MODELS / 'kokoro-v1.0.onnx'), str(MODELS / 'voices-v1.0.bin'))
 for i, (file, text) in enumerate(sorted(todo.items()), 1):
-    samples, rate = kokoro.create(text, voice=VOICE, speed=SPEED, lang='en-us')
+    samples, rate = kokoro.create(text, voice=VOICE, speed=SPEED_FOR.get(text, SPEED), lang='en-us')
     # 前後留一點點空白，開頭才不會被切掉
     pad = np.zeros(int(rate * 0.08), dtype=samples.dtype)
     out = root / 'public/audio' / file

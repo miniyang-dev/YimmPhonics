@@ -22,13 +22,13 @@ noodle=麵條 candy=糖果 cookie=餅乾 ice=冰 cream=奶油 cheese=起司 pizz
 chocolate=巧克力 sugar=糖 salt=鹽 vegetable=蔬菜 tomato=番茄 potato=馬鈴薯 carrot=紅蘿蔔 corn=玉米 food=食物
 breakfast=早餐 lunch=午餐 dinner=晚餐
 # 學校
-school=學校 teacher=老師 student=學生 class=班級 book=書 pen=筆 pencil=鉛筆 eraser=橡皮擦 ruler=尺 bag=袋子
+school=學校 teacher=老師 student=學生 class=班級 book=書 pen=原子筆 pencil=鉛筆 eraser=橡皮擦 ruler=尺 bag=袋子
 desk=書桌 chair=椅子 table=桌子 paper=紙 box=盒子 map=地圖 picture=圖畫 homework=作業 test=考試
 classroom=教室 computer=電腦
 # 家裡的東西
 house=房子 home=家 room=房間 door=門 window=窗戶 bed=床 lamp=檯燈 clock=時鐘 watch=手錶 phone=電話 key=鑰匙
 cup=杯子 bowl=碗 plate=盤子 spoon=湯匙 fork=叉子 knife=刀子 bottle=瓶子 umbrella=雨傘 toy=玩具 ball=球
-doll=洋娃娃 kite=風箏 pin=圖釘 pan=平底鍋 tap=水龍頭
+doll=洋娃娃 kite=風箏 pin=大頭針 pan=平底鍋 tap=水龍頭
 # 交通
 bike=腳踏車 car=汽車 bus=公車 train=火車 boat=小船 ship=船 plane=飛機 taxi=計程車 truck=卡車
 # 衣服
@@ -51,8 +51,8 @@ funny=好笑的 sweet=甜的 wet=濕的 dry=乾的
 eat=吃 drink=喝 sleep=睡覺 run=跑 jump=跳 walk=走路 swim=游泳 fly=飛 sing=唱歌 dance=跳舞 draw=畫畫
 read=讀 write=寫 play=玩 cook=煮 wash=洗 sit=坐 stand=站 open=打開 close=關上 look=看 listen=聽 say=說
 see=看見 go=去 come=來 like=喜歡 love=愛 want=想要 have=有 give=給 take=拿 make=做 help=幫忙 buy=買
-ride=騎 cry=哭 laugh=笑 smile=微笑 hug=擁抱 kick=踢 catch=接住 throw=丟 push=推 pull=拉 clap=拍手
+ride=騎 cry=哭 laugh=大笑 smile=微笑 hug=擁抱 kick=踢 catch=接住 throw=丟 push=推 pull=拉 clap=拍手
 # 招呼
 hello=哈囉 hi=嗨 bye=再見 goodbye=再見 please=請 thank=謝謝 sorry=對不起 yes=是的 no=不 name=名字
 # 安親班補充（詞庫原本沒有的字）
-yacht=帆船 yarn=毛線球 zipper=拉鍊 koala=無尾熊
+yacht=遊艇 yarn=毛線球 zipper=拉鍊 koala=無尾熊

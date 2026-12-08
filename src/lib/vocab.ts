@@ -61,13 +61,38 @@ export function shuffle<T>(arr: T[]): T[] {
   return a;
 }
 
-/** 每題的三個選項：正確答案＋同一組裡另外兩個（中文意思不能跟答案一樣，免得兩個都對） */
+// 意思太接近、看英文選中文時兩個都算對的字：不會同時出現在選項裡
+const SYNONYMS = [
+  'child kid', 'look see', 'say talk', 'no not', 'on over', 'out outside', 'learn study', 'nice great',
+  'place area', 'sofa couch', 'boss shopkeeper', 'string rope', 'pin nail', 'earth world', 'country national',
+  'foreign abroad', 'holiday vacation', 'ago past', 'smell taste', 'coat jacket', 'mouse rat', 'store shop',
+  'market supermarket', 'boat ship', 'cup glass', 'run jog', 'motorcycle scooter', 'waiter waitress',
+  'actor actress', 'loud noisy', 'course subject', 'little small', 'big large', 'happy glad', 'sad unhappy',
+  'begin start', 'end finish', 'fast quick', 'gift present', 'speak talk', 'say speak', 'hear listen',
+  'country national', 'sofa couch', 'mouse rat', 'laugh smile', 'kid friend', 'beach sea',
+].map((g) => g.split(' '));
+const synonymOf = new Map<string, Set<string>>();
+for (const g of SYNONYMS)
+  for (const w of g) {
+    const s = synonymOf.get(w) ?? new Set<string>();
+    g.forEach((x) => x !== w && s.add(x));
+    synonymOf.set(w, s);
+  }
+
+/** 兩個字的中文會不會讓人分不出來：一樣、去掉詞尾的「的」後一樣，或列在同義字裡 */
+export function sameMeaning(a: VocabWord, b: VocabWord): boolean {
+  if (synonymOf.get(a.word.toLowerCase())?.has(b.word.toLowerCase())) return true;
+  const core = (w: VocabWord) => (w.zh.length > 1 ? w.zh.replace(/[的地]$/, '') : w.zh);
+  return core(a) === core(b);
+}
+
+/** 每題的三個選項：正確答案＋同一組裡另外兩個（意思不能跟答案或彼此太像，免得兩個都對） */
 export function optionsFor(target: VocabWord, set: VocabWord[]): VocabWord[] {
-  const others = shuffle(set.filter((w) => w.word !== target.word && w.zh !== target.zh));
+  const others = shuffle(set.filter((w) => w.word !== target.word && !sameMeaning(w, target)));
   const picked: VocabWord[] = [];
   for (const w of others) {
     if (picked.length >= 2) break;
-    if (!picked.some((p) => p.zh === w.zh)) picked.push(w);
+    if (!picked.some((p) => sameMeaning(p, w))) picked.push(w);
   }
   return shuffle([target, ...picked]);
 }

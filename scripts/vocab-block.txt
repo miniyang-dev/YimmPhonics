@@ -4,3 +4,5 @@ pub lewis lee taylor oct thatcher nov gloucester ben sept ken ruth
 champagne feb kong hong iv newcastle zealand re terry san jimmy gary
 smoker oliver billy mike don
 sheffield bob
+# 英式拼法（詞庫已有美式拼法的字）、重複的字
+tyre colour centre theatre programme organisation organise recognise neighbour metre criticise realise jean
