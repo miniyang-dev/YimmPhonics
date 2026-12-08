@@ -219,10 +219,10 @@ Close [the/a] window. | 關上 那 扇 窗戶。 | 🪟
 
 @ g-his-her | 👧 | 誰的 | 1
 Sam plays with [his/her] toy car. | 山姆 玩 他 的 玩具車。 | 🚗
-[My/Your] hair is brown. | 我 的 頭髮 是 棕色 的。 | 💇‍♀️
-[Your/My] eyes are blue. | 你 的 眼睛 是 藍色 的。 | 👀
-[His/Her] foot is black. | 他 的 腳 是 黑色 的。 | 🦶
-[Her/His] hands are yellow. | 她 的 手 是 黃色 的。 | 🙌
+[My/Your] hair is brown. | 我 的 頭髮 是 棕色 的。 | 💇‍♀️ 🟤
+[Your/My] eyes are blue. | 你 的 眼睛 是 藍色 的。 | 👀 🔵
+[His/Her] foot is black. | 他 的 腳 是 黑色 的。 | 🦶 ⚫
+[Her/His] hands are yellow. | 她 的 手 是 黃色 的。 | 🙌 🟡
 # 延伸
 This is [my/your] bag. | 這 是 我 的 書包。 | 🎒
 Is this [your/my] pen? | 這 是 你 的 筆 嗎？ | 🖊️

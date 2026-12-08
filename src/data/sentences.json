@@ -1583,7 +1583,7 @@
      "en": "My hair is brown.",
      "zh": "我的頭髮是棕色的。",
      "zhuyin": "ㄨㄛˇ ˙ㄉㄜ ㄊㄡˊ ㄈㄚˇ ㄕˋ ㄗㄨㄥ ㄙㄜˋ ˙ㄉㄜ",
-     "pic": "💇‍♀️",
+     "pic": "💇‍♀️ 🟤",
      "audio": "sentences/my-hair-is-brown.mp3",
      "blank": {
       "answer": "My",
@@ -1598,7 +1598,7 @@
      "en": "Your eyes are blue.",
      "zh": "你的眼睛是藍色的。",
      "zhuyin": "ㄋㄧˇ ˙ㄉㄜ ㄧㄢˇ ㄐㄧㄥ ㄕˋ ㄌㄢˊ ㄙㄜˋ ˙ㄉㄜ",
-     "pic": "👀",
+     "pic": "👀 🔵",
      "audio": "sentences/your-eyes-are-blue.mp3",
      "blank": {
       "answer": "Your",
@@ -1613,7 +1613,7 @@
      "en": "His foot is black.",
      "zh": "他的腳是黑色的。",
      "zhuyin": "ㄊㄚ ˙ㄉㄜ ㄐㄧㄠˇ ㄕˋ ㄏㄟ ㄙㄜˋ ˙ㄉㄜ",
-     "pic": "🦶",
+     "pic": "🦶 ⚫",
      "audio": "sentences/his-foot-is-black.mp3",
      "blank": {
       "answer": "His",
@@ -1628,7 +1628,7 @@
      "en": "Her hands are yellow.",
      "zh": "她的手是黃色的。",
      "zhuyin": "ㄊㄚ ˙ㄉㄜ ㄕㄡˇ ㄕˋ ㄏㄨㄤˊ ㄙㄜˋ ˙ㄉㄜ",
-     "pic": "🙌",
+     "pic": "🙌 🟡",
      "audio": "sentences/her-hands-are-yellow.mp3",
      "blank": {
       "answer": "Her",
