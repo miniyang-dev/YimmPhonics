@@ -30,10 +30,17 @@
  *   iPad 主畫面的 App、LINE 內建瀏覽器跟 Safari 的資料是分開的，點連結不一定開在要的地方，
  *   所以讓家長在新裝置上輸入 6 位數字就能接上。為了防止有人亂猜：
  *   同一個來源 10 分鐘內猜錯 8 次就先擋住，全部來源加起來 10 分鐘內錯 100 次也先暫停。
+ *
+ * 管理密碼（管理者不用記長連結）：
+ *   GET  /__admin/password    有沒有設過密碼 { set }（要帶 X-Admin）
+ *   POST /__admin/password    設定或修改密碼 { password }（要帶 X-Admin，至少 8 個字）
+ *   POST /__admin/login       用密碼換管理頁的鑰匙 { password } → { token }
+ *   密碼只存 scrypt 雜湊（<dir>/admin-password.json）。同一個來源 15 分鐘內錯 5 次、全部錯 30 次就先暫停。
+ *   忘記密碼：用 <dir>/admin-token 組出管理連結（#admin=鑰匙）進去重設。
  */
 import { copyFileSync, existsSync, mkdirSync, readFileSync, readdirSync, renameSync, rmSync, statSync, writeFileSync } from 'node:fs';
 import type { IncomingMessage, ServerResponse } from 'node:http';
-import { randomBytes, randomInt, timingSafeEqual } from 'node:crypto';
+import { randomBytes, randomInt, scryptSync, timingSafeEqual } from 'node:crypto';
 import { join } from 'node:path';
 
 const MAX_BODY = 5_000_000;
@@ -280,6 +287,80 @@ function handleClaim(req: IncomingMessage, res: ServerResponse, dir: string) {
   });
 }
 
+// ---------- 管理密碼 ----------
+const LOGIN_MS = 15 * 60 * 1000;
+const LOGIN_FAIL_PER_SOURCE = 5;
+const LOGIN_FAIL_TOTAL = 30;
+let loginFails: { src: string; at: number }[] = [];
+const passwordFile = (dir: string) => join(dir, 'admin-password.json');
+const hashPassword = (pw: string, salt: string) => scryptSync(pw.normalize('NFC'), salt, 32).toString('hex');
+
+function readPassword(dir: string): { salt: string; hash: string } | null {
+  try {
+    const p = JSON.parse(readFileSync(passwordFile(dir), 'utf8')) as { salt?: unknown; hash?: unknown };
+    return typeof p.salt === 'string' && typeof p.hash === 'string' ? { salt: p.salt, hash: p.hash } : null;
+  } catch {
+    return null;
+  }
+}
+function readJsonBody<T>(req: IncomingMessage, res: ServerResponse, done: (body: Partial<T>) => void) {
+  readBody(req, res, MAX_ADMIN_BODY, (text) => {
+    let body: Partial<T> = {};
+    try {
+      const v = JSON.parse(text) as unknown;
+      if (v && typeof v === 'object') body = v as Partial<T>;
+    } catch {
+      // 當作空的
+    }
+    done(body);
+  });
+}
+
+/** GET 有沒有設過、POST 設定或修改（都要已經是管理者） */
+function handlePassword(req: IncomingMessage, res: ServerResponse, dir: string) {
+  if (!sameSecret(header(req, 'x-admin'), adminToken(dir))) {
+    res.statusCode = 403;
+    return res.end();
+  }
+  if (req.method === 'GET') return sendJson(res, 200, JSON.stringify({ set: !!readPassword(dir) }));
+  if (req.method !== 'POST') {
+    res.statusCode = 405;
+    return res.end();
+  }
+  readJsonBody<{ password: unknown }>(req, res, (body) => {
+    const pw = typeof body.password === 'string' ? body.password : '';
+    if ([...pw].length < 8 || pw.length > 200) return sendJson(res, 400, '{"error":"length"}');
+    const salt = randomBytes(16).toString('hex');
+    mkdirSync(dir, { recursive: true });
+    writeAtomic(passwordFile(dir), JSON.stringify({ salt, hash: hashPassword(pw, salt) }));
+    sendJson(res, 200, '{"set":true}');
+  });
+}
+
+/** 用密碼換管理頁的鑰匙 */
+function handleLogin(req: IncomingMessage, res: ServerResponse, dir: string) {
+  if (req.method !== 'POST') {
+    res.statusCode = 405;
+    return res.end();
+  }
+  const now = Date.now();
+  loginFails = loginFails.filter((f) => now - f.at < LOGIN_MS);
+  const src = sourceOf(req);
+  if (loginFails.length >= LOGIN_FAIL_TOTAL || loginFails.filter((f) => f.src === src).length >= LOGIN_FAIL_PER_SOURCE) {
+    return sendJson(res, 429, '{"error":"wait"}');
+  }
+  readJsonBody<{ password: unknown }>(req, res, (body) => {
+    const saved = readPassword(dir);
+    const pw = typeof body.password === 'string' ? body.password : '';
+    const ok = !!saved && pw.length <= 200 && sameSecret(hashPassword(pw, saved.salt), saved.hash);
+    if (!ok) {
+      loginFails.push({ src, at: now });
+      return sendJson(res, 403, saved ? '{"error":"password"}' : '{"error":"unset"}');
+    }
+    sendJson(res, 200, JSON.stringify({ token: adminToken(dir) }));
+  });
+}
+
 export function savesMiddleware(dir: string, families: boolean) {
   if (families) adminToken(dir);
   return (req: IncomingMessage, res: ServerResponse, next: () => void) => {
@@ -289,13 +370,16 @@ export function savesMiddleware(dir: string, families: boolean) {
       res.statusCode = 404;
       return res.end();
     }
-    if (!['/__progress', '/__family', '/__admin/families', '/__admin/pair', '/__pair', '/__pair/claim'].includes(path)) return next();
+    const known = ['/__progress', '/__family', '/__admin/families', '/__admin/pair', '/__admin/password', '/__admin/login', '/__pair', '/__pair/claim'];
+    if (!known.includes(path)) return next();
     res.setHeader('Cache-Control', 'no-store');
     if (!families) {
       if (path !== '/__progress') return next();
       return handleProgress(req, res, dir, null);
     }
     if (path === '/__admin/families') return handleAdmin(req, res, dir);
+    if (path === '/__admin/password') return handlePassword(req, res, dir);
+    if (path === '/__admin/login') return handleLogin(req, res, dir);
     if (path === '/__admin/pair') {
       if (!sameSecret(header(req, 'x-admin'), adminToken(dir)) || req.method !== 'POST') {
         res.statusCode = 403;

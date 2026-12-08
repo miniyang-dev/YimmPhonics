@@ -3175,3 +3175,23 @@ img.char-body {
 .choice .zhuyin {
   font-size: min(8.5vw, 40px, calc((100cqw - 8px) / var(--zn, 1) / 1.9));
 }
+/* 家長設定最下面「我是網站管理者」：一行小字，不搶眼 */
+.link-btn {
+  padding: 6px 0;
+  background: none;
+  color: #5b6f8c;
+  font-size: 15px;
+  text-decoration: underline;
+}
+.admin-password {
+  margin: 16px 0;
+  padding: 12px 16px;
+  border-radius: 16px;
+  background: var(--card);
+  box-shadow: var(--shadow);
+}
+.admin-password summary {
+  font-size: 18px;
+  font-weight: 700;
+  cursor: pointer;
+}

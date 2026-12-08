@@ -99,6 +99,55 @@ export async function claimPairCode(code: string): Promise<string | 'wait' | nul
   }
 }
 
+/** 用管理密碼登入：成功就把鑰匙記在這台。回傳 'ok'、'wait'（錯太多次）、'unset'（還沒設密碼）或 'wrong' */
+export async function adminLogin(password: string): Promise<'ok' | 'wait' | 'unset' | 'wrong'> {
+  try {
+    const res = await fetch('./__admin/login', {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify({ password }),
+      cache: 'no-store',
+    });
+    if (res.status === 429) return 'wait';
+    const body = (await res.json().catch(() => ({}))) as { token?: string; error?: string };
+    if (res.ok && body.token) {
+      set(ADMIN_KEY, body.token);
+      return 'ok';
+    }
+    return body.error === 'unset' ? 'unset' : 'wrong';
+  } catch {
+    return 'wrong';
+  }
+}
+
+/** 管理頁：有沒有設過管理密碼（null 是讀不到） */
+export async function adminPasswordSet(): Promise<boolean | null> {
+  try {
+    const res = await fetch('./__admin/password', { headers: { 'X-Admin': adminToken() ?? '' }, cache: 'no-store' });
+    return res.ok ? ((await res.json()) as { set: boolean }).set : null;
+  } catch {
+    return null;
+  }
+}
+export async function setAdminPassword(password: string): Promise<boolean> {
+  try {
+    const res = await fetch('./__admin/password', {
+      method: 'POST',
+      headers: { 'X-Admin': adminToken() ?? '', 'Content-Type': 'application/json' },
+      body: JSON.stringify({ password }),
+      cache: 'no-store',
+    });
+    return res.ok;
+  } catch {
+    return false;
+  }
+}
+
+/** 打開管理頁（main.tsx 收到 #admin 會重新載入成管理頁） */
+export function openAdmin() {
+  location.hash = 'admin';
+}
+
 /** 加入某個家庭：跟點邀請連結一樣走 #f=（main.tsx 收到會重新載入，清掉這台原本的進度再讀那家的） */
 export function joinFamily(id: string) {
   location.hash = 'f=' + id;

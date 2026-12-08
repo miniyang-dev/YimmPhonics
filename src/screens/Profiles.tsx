@@ -9,7 +9,7 @@ import { SPECIAL_MAX, SPECIAL_ROUND, parseSpecial, resolveSpecial, type SpecialW
 import { loadVocab } from '../lib/vocab';
 import { fileSaveStatus } from '../lib/sync';
 import { familyId } from '../lib/family';
-import { FamilySection } from './Family';
+import { AdminEntry, FamilySection } from './Family';
 import { GRADES, unitGrade, type Grade } from '../lib/grades';
 import {
   AVATARS,
@@ -266,6 +266,7 @@ export function ParentSettings({
 
         <FamilySection />
         <Backup onRestored={onChange} />
+        <AdminEntry />
 
         <p className="hint">
           字母音錄音：margo_heston「English Phonemes」(Freesound)，CC BY-NC 4.0，經裁剪。

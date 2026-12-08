@@ -4,7 +4,20 @@
 //   FamilySection  家長設定裡的「我家的連結」
 import { useEffect, useState } from 'react';
 import Emoji from '../Emoji';
-import { adminToken, claimPairCode, familyId, familyLink, familyName, joinFamily, makePairCode, type PairCode } from '../lib/family';
+import {
+  adminLogin,
+  adminPasswordSet,
+  adminToken,
+  claimPairCode,
+  familyId,
+  familyLink,
+  familyName,
+  joinFamily,
+  makePairCode,
+  openAdmin,
+  setAdminPassword,
+  type PairCode,
+} from '../lib/family';
 
 async function copyText(text: string): Promise<boolean> {
   try {
@@ -158,6 +171,142 @@ export function FamilySection() {
   );
 }
 
+/**
+ * 家長設定最下面：網站管理者的入口。這台登入過就直接有「家庭管理」按鈕；
+ * 沒有的話收起來，一般家長看到的只是一行小字。
+ */
+/** 管理密碼登入框（家長設定、沒有鑰匙時的管理頁都用這個） */
+function AdminLogin({ onDone }: { onDone: () => void }) {
+  const [pw, setPw] = useState('');
+  const [msg, setMsg] = useState('');
+  const [busy, setBusy] = useState(false);
+  const login = async () => {
+    setBusy(true);
+    const r = await adminLogin(pw);
+    setBusy(false);
+    if (r === 'ok') return onDone();
+    setMsg(
+      r === 'wait'
+        ? '錯太多次了，請過 15 分鐘再試。'
+        : r === 'unset'
+          ? '還沒設定管理密碼：請先用管理連結打開管理頁設定一組。'
+          : '密碼不對。',
+    );
+  };
+  return (
+    <>
+      <div className="admin-new">
+        <input
+          type="password"
+          value={pw}
+          onChange={(e) => {
+            setPw(e.target.value);
+            setMsg('');
+          }}
+          onKeyDown={(e) => e.key === 'Enter' && pw && void login()}
+          placeholder="管理密碼"
+          aria-label="管理密碼"
+          autoComplete="current-password"
+        />
+        <button className="backup-btn primary" onClick={() => void login()} disabled={!pw || busy}>
+          登入
+        </button>
+      </div>
+      {msg && <p className="hint warn">{msg}</p>}
+    </>
+  );
+}
+
+/**
+ * 家長設定最下面：網站管理者的入口。這台登入過就直接有「家庭管理」按鈕；
+ * 沒有的話收起來，一般家長看到的只是一行小字。
+ */
+export function AdminEntry() {
+  const [open, setOpen] = useState(false);
+  if (!familyId() && !adminToken()) return null; // 家裡的一般模式沒有家庭管理
+  if (adminToken()) {
+    return (
+      <section>
+        <h3>網站管理</h3>
+        <div className="backup-row">
+          <button className="backup-btn primary" onClick={openAdmin}>
+            家庭管理
+          </button>
+        </div>
+        <p className="hint">新增家庭、把邀請連結或配對碼給朋友。</p>
+      </section>
+    );
+  }
+  return (
+    <section>
+      {!open ? (
+        <button className="link-btn" onClick={() => setOpen(true)}>
+          我是網站管理者
+        </button>
+      ) : (
+        <>
+          <h3>網站管理者登入</h3>
+          <p className="hint">一般家長不用理這裡。</p>
+          <AdminLogin onDone={openAdmin} />
+        </>
+      )}
+    </section>
+  );
+}
+
+/** 管理頁：設定或修改管理密碼 */
+function PasswordSection() {
+  const [isSet, setIsSet] = useState<boolean | null>(null);
+  const [pw, setPw] = useState('');
+  const [pw2, setPw2] = useState('');
+  const [msg, setMsg] = useState('');
+  const [expanded, setExpanded] = useState(false);
+  useEffect(() => {
+    void adminPasswordSet().then((v) => {
+      setIsSet(v);
+      setExpanded(v === false); // 還沒設就先打開；設好之後不自動收起來，才看得到「已經存好了」
+    });
+  }, []);
+  const save = async () => {
+    if ([...pw].length < 8) return setMsg('至少 8 個字。');
+    if (pw !== pw2) return setMsg('兩次輸入的不一樣。');
+    if (!(await setAdminPassword(pw))) return setMsg('沒有存成功，請再試一次。');
+    setPw('');
+    setPw2('');
+    setIsSet(true);
+    setMsg('已經存好了。之後在任何裝置的「家長設定」→「我是網站管理者」輸入這組密碼就能進來。');
+  };
+  return (
+    <details className="admin-password" open={expanded} onToggle={(e) => setExpanded(e.currentTarget.open)}>
+      <summary>
+        管理密碼{isSet === null ? '' : isSet ? '（已設定）' : '（還沒設定，建議先設）'}
+      </summary>
+      <p className="hint">
+        設好之後，換電腦或用手機也能從「家長設定」→「我是網站管理者」登入，不用記管理連結。
+        請用至少 8 個字、別人猜不到的密碼。
+      </p>
+      <div className="admin-new">
+        <input type="password" value={pw} onChange={(e) => setPw(e.target.value)} placeholder="新密碼" aria-label="新密碼" autoComplete="new-password" />
+      </div>
+      <div className="admin-new">
+        <input
+          type="password"
+          value={pw2}
+          onChange={(e) => setPw2(e.target.value)}
+          onKeyDown={(e) => e.key === 'Enter' && void save()}
+          placeholder="再輸入一次"
+          aria-label="再輸入一次新密碼"
+          autoComplete="new-password"
+        />
+        <button className="backup-btn primary" onClick={() => void save()} disabled={!pw || !pw2}>
+          {isSet ? '修改' : '設定'}
+        </button>
+      </div>
+      {msg && <p className="hint ok">{msg}</p>}
+    </details>
+  );
+}
+
 type FamilyRow = { id: string; name: string; createdAt: string; disabled?: boolean; savedAt?: string; kids: string[] };
 
 const when = (iso?: string) => {
@@ -182,8 +331,11 @@ export function Admin() {
         headers: { 'X-Admin': token ?? '', ...(body ? { 'Content-Type': 'application/json' } : {}) },
         body: body ? JSON.stringify(body) : undefined,
       });
-      if (res.status === 403) setError('管理頁的鑰匙不對。請用完整的管理連結（#admin=…）重新打開。');
-      else if (!res.ok) setError(`伺服器回應 ${res.status}`);
+      if (res.status === 403) {
+        // 鑰匙換過了（或是舊的）：清掉，改顯示密碼登入
+        localStorage.removeItem('yimm-admin');
+        location.reload();
+      } else if (!res.ok) setError(`伺服器回應 ${res.status}`);
       else return res;
     } catch {
       setError('連不上伺服器');
@@ -224,7 +376,12 @@ export function Admin() {
       <h2>
         <Emoji e="🏠" /> 家庭管理
       </h2>
-      {!token && <p className="hint warn">這台裝置沒有管理頁的鑰匙。請用完整的管理連結（#admin=…）打開。</p>}
+      {!token && (
+        <>
+          <p className="hint">請輸入管理密碼。</p>
+          <AdminLogin onDone={() => location.reload()} />
+        </>
+      )}
       {error && <p className="hint warn">{error}</p>}
       {token && (
         <>
@@ -285,6 +442,7 @@ export function Admin() {
               </li>
             ))}
           </ul>
+          <PasswordSection />
           <p className="hint">
             要回到遊戲：<a href="./">回首頁</a>
           </p>
