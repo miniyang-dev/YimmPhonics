@@ -3634,3 +3634,120 @@ img.char-body {
     display: none;
   }
 }
+
+/* ---------- 補字母（看中文、聽發音，選出挖掉的母音） ---------- */
+.k-spell,
+.menu.k-spell {
+  --tint: #cfe8ff;
+  --edge: #8fbbe6;
+}
+.play.k-spell {
+  --tint: #cfe8ff;
+}
+.extra-card.spell {
+  background: #e3f1ff;
+  box-shadow: 0 6px 0 #9cc4ea;
+}
+/* 首頁加強練習有四張（句子、補字母、考前練習、錯字本）：手機直放排兩排，其他排一排 */
+.home-extra.n4 {
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+}
+@media (orientation: portrait) and (max-width: 599px) {
+  .home-extra.n4 {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+.spell-word {
+  letter-spacing: 0.06em;
+  white-space: nowrap;
+}
+.spell-gap {
+  display: inline-block;
+  min-width: 0.75em;
+  margin: 0 0.08em;
+  border-bottom: 0.09em solid var(--ink);
+  line-height: 1.05;
+  text-align: center;
+  white-space: pre;
+}
+.spell-gap.filled {
+  color: #1f7a3d;
+  border-bottom-color: var(--leaf);
+}
+/* 選項只有一個字母：三顆排一排，不用撐到整個寬度 */
+.game.spell .choices.row {
+  width: min(100%, 460px);
+  gap: 14px;
+}
+.game.spell .choices.row .choice {
+  font-size: min(11vw, 56px);
+  padding: 6px;
+}
+@media (orientation: landscape) and (max-height: 520px) {
+  .game.spell .choices.row .choice {
+    font-size: min(12vh, 48px);
+  }
+}
+@media (orientation: portrait) and (min-width: 600px) and (min-height: 800px) {
+  .game.spell .choices.row {
+    width: min(100%, 620px);
+    gap: 20px;
+  }
+  .game.spell .choices.row .choice {
+    font-size: 72px;
+    min-height: 120px;
+  }
+}
+/* 四張小卡、平板以上：一排四張比較窄，圖示放上面、字放下面，字才不會小到看不清楚 */
+@media (min-width: 600px) and (min-height: 521px) {
+  .home-extra.n4 .extra-card {
+    flex-wrap: wrap;
+    align-content: center;
+    min-height: 96px;
+  }
+  .home-extra.n4 .extra-card .zhuyin {
+    flex: 0 0 100%;
+    font-size: min(12cqw, 26px);
+  }
+  .home-extra.n4 .extra-card .emoji {
+    font-size: 32px;
+  }
+}
+/* 四張小卡、比較矮的手機直放：排兩排會擠到上面的三張大卡，所以拿掉圖示、壓成兩排矮的 */
+@media (orientation: portrait) and (max-width: 599px) and (max-height: 720px) {
+  .home-extra.n4 .extra-card {
+    min-height: 48px;
+    flex-wrap: nowrap;
+    padding: 4px 8px;
+  }
+  .home-extra.n4 .extra-card .emoji {
+    display: none;
+  }
+  .home-extra.n4 .extra-card .zhuyin {
+    flex: none;
+    width: auto;
+    padding-inline: 0;
+    flex-wrap: nowrap;
+    font-size: min(4.6vw, 20px);
+  }
+}
+@media (orientation: portrait) and (max-width: 599px) and (max-height: 660px) {
+  .home:has(.home-extra.n4) .home-plays {
+    grid-auto-rows: minmax(62px, 1fr);
+  }
+}
+/* 四張小卡、手機橫放：一張很窄，字和數字再小一點，數字才不會被切掉 */
+@media (orientation: landscape) and (max-height: 520px) {
+  .home-extra.n4 .extra-card {
+    gap: 4px;
+    padding: 4px;
+  }
+  .home-extra.n4 .extra-card .zhuyin {
+    font-size: 15px;
+  }
+  .home-extra.n4 .extra-card .review-count {
+    font-size: 14px;
+    min-width: 0;
+    padding: 1px 6px;
+  }
+}

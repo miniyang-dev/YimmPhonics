@@ -5,7 +5,9 @@ import Zhuyin from '../Zhuyin';
 import { chime, playSeq, type Clip } from '../lib/audio';
 import type { VocabMode } from '../lib/storage';
 import { photoOf } from '../lib/photos';
-import { optionsFor, shuffle, similarOptions, type VocabWord } from '../lib/vocab';
+import { optionsFor, shuffle, similarOptions, spellOf, type VocabWord } from '../lib/vocab';
+
+const KIND_ICON: Record<VocabMode, string> = { listen: '👂', cards: '📖', spell: '🔡' };
 
 const say = (w: VocabWord): Clip => ({ text: w.word, lang: 'en-US', rate: 0.8 });
 
@@ -27,6 +29,7 @@ type Props = {
  * 一輪單字練習。
  * listen 題（聽音選字）：念一個英文字，從三個英文字裡選。
  * cards 題（單字）：看英文選中文。前面可以先一張張看學習卡（英文、音標、發音、中文注音）。
+ * spell 題（補字母）：看中文和圖、聽發音，選出挖掉的那個母音（c_t → a）。
  * 錯字本的複習也用這個元件：每一題照它當初錯的題型出。
  */
 export default function VocabRun({ learn, items, onExit, onWrong, onRight, onFinish }: Props) {
@@ -72,7 +75,7 @@ export default function VocabRun({ learn, items, onExit, onWrong, onRight, onFin
           ))}
         </div>
         <span className="play-kind emoji" aria-hidden="true">
-          <Emoji e={kind === 'listen' ? '👂' : '📖'} />
+          <Emoji e={KIND_ICON[kind]} />
         </span>
       </header>
       {learning && learn ? (
@@ -138,7 +141,10 @@ function Question({
   onWrong: () => void;
   onDone: (firstTry: boolean) => void;
 }) {
-  const { target, mode, pool } = item;
+  const { target, pool } = item;
+  // 補字母：這個字沒有母音可以挖（my、fly）就改出看字選中文
+  const spell = useMemo(() => (item.mode === 'spell' ? spellOf(target.word) : null), [item.mode, target]);
+  const mode = item.mode === 'spell' ? 'cards' : item.mode;
   const options = useMemo(
     () => (mode === 'listen' ? similarOptions(target, pool) : optionsFor(target, pool)),
     [mode, target, pool],
@@ -161,9 +167,9 @@ function Question({
 
   const replay = () => void playSeq([say(target)]);
 
-  const pick = (w: VocabWord, i: number) => {
+  const pick = (right: boolean, i: number) => {
     if (solved) return;
-    if (w.word !== target.word) {
+    if (!right) {
       if (firstTry.current) onWrong();
       firstTry.current = false;
       setShaking(i);
@@ -181,6 +187,40 @@ function Question({
       timers.current.push(window.setTimeout(() => onDone(firstTry.current), 250));
     })();
   };
+
+  if (spell) {
+    const photo = target.plain ? undefined : photoOf(target.word);
+    return (
+      <div className="game spell">
+        <button className="vocab-card small spell-card" onClick={replay} aria-label="再聽一次">
+          {photo ? (
+            <img className="vocab-photo" src={photo} alt="" draggable={false} />
+          ) : (
+            !target.plain && target.emoji && <span className="vocab-emoji emoji"><Emoji e={target.emoji} /></span>
+          )}
+          <Zhuyin text={target.zh} zhuyin={target.zhuyin} />
+          <span className="vocab-word letter spell-word">
+            {spell.before}
+            <span className={'spell-gap' + (solved ? ' filled' : '')}>{solved ? spell.answer : ' '}</span>
+            {spell.after}
+          </span>
+          <span className="picture-speaker"><Emoji e="🔊" /></span>
+        </button>
+        <div className="choices row">
+          {spell.options.map((o, i) => (
+            <button
+              key={o}
+              className={'choice' + (shaking === i ? ' shake' : '') + (solved ? (o === spell.answer ? ' right' : ' fade') : '')}
+              onClick={() => pick(o === spell.answer, i)}
+              aria-label={`字母 ${o}`}
+            >
+              <span className="letter">{o}</span>
+            </button>
+          ))}
+        </div>
+      </div>
+    );
+  }
 
   return (
     <div className="game">
@@ -203,7 +243,7 @@ function Question({
               (shaking === i ? ' shake' : '') +
               (solved ? (w.word === target.word ? ' right' : ' fade') : '')
             }
-            onClick={() => pick(w, i)}
+            onClick={() => pick(w.word === target.word, i)}
           >
             {mode === 'listen' ? (
               <span className="letter">{w.word}</span>

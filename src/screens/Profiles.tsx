@@ -364,6 +364,8 @@ function KidCard({ avatar, onRemove }: { avatar: string; onRemove: () => void })
             <dd>練過 {done(p.vocab?.listen)} 組</dd>
             <dt>單字</dt>
             <dd>練過 {done(p.vocab?.cards)} 組</dd>
+            <dt>補字母</dt>
+            <dd>練過 {done(p.vocab?.spell)} 包</dd>
             <dt>常錯的字</dt>
             <dd className="en">{missed.length ? missed.map(([w, n]) => `${w} ×${n}`).join('、') : '—'}</dd>
             <dt>弱的音</dt>

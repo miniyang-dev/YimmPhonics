@@ -29,7 +29,7 @@ function mergeProfile(newer: Profile, older: Profile): Profile {
     if (!sounds[k] || v.seen >= sounds[k].seen) sounds[k] = v;
   }
   const vocab: Profile['vocab'] = {};
-  for (const mode of ['listen', 'cards'] as const) {
+  for (const mode of ['listen', 'cards', 'spell'] as const) {
     if (newer.vocab?.[mode] || older.vocab?.[mode]) vocab[mode] = maxOf(newer.vocab?.[mode], older.vocab?.[mode]);
   }
   return {

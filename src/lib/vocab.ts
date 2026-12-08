@@ -17,21 +17,26 @@ export const SET_SIZE = 10;
 export type Theme = { id: string; emoji: string; zh: string; zhuyin: string; words: VocabWord[] };
 type RawTheme = { id: string; emoji: string; zh: string; zhuyin: string; words: (string | string[])[] };
 
+/** 主題包裡的字換成詞庫的資料；另外指定中文的（May=五月、wig=假髮）用指定的，不配圖 */
+function resolveThemes(raw: RawTheme[], index: Map<string, VocabWord>): Theme[] {
+  return raw.map((t) => ({
+    ...t,
+    words: t.words.flatMap((e): VocabWord[] => {
+      const [word, zh, zhuyin] = typeof e === 'string' ? [e] : e;
+      const base = index.get(word.toLowerCase());
+      // 照片和圖是配詞庫原本意思的，所以不顯示
+      if (zh) return [{ ipa: '', ...base, word, zh, zhuyin, emoji: undefined, plain: true }];
+      return base ? [base] : [];
+    }),
+  }));
+}
+
 let cache: Promise<{ all: VocabWord[]; themes: Theme[] }> | null = null;
 function load() {
   cache ??= import('../data/vocab.json').then((m) => {
     const all = (m.default.words as string[][]).map(([word, ipa, zh, zhuyin, emoji]) => ({ word, ipa, zh, zhuyin, emoji }));
     const index = new Map(all.map((w) => [w.word.toLowerCase(), w]));
-    const themes = ((m.default as { themes?: RawTheme[] }).themes ?? []).map((t) => ({
-      ...t,
-      words: t.words.flatMap((e): VocabWord[] => {
-        const [word, zh, zhuyin] = typeof e === 'string' ? [e] : e;
-        const base = index.get(word.toLowerCase());
-        if (!base) return [];
-        // 這一包另外指定了中文（May=五月）：照片和圖是配原本意思的，所以不顯示
-        return [zh ? { ...base, word, zh, zhuyin, emoji: undefined, plain: true } : base];
-      }),
-    }));
+    const themes = resolveThemes((m.default as { themes?: RawTheme[] }).themes ?? [], index);
     return { all, themes };
   });
   return cache;
@@ -41,6 +46,28 @@ export function loadVocab(): Promise<VocabWord[]> {
 }
 export function loadThemes(): Promise<Theme[]> {
   return load().then((d) => d.themes);
+}
+/** 補字母的題庫（scripts/spell.txt）：格式跟主題包一樣，一包玩一輪 */
+let spellCache: Promise<Theme[]> | null = null;
+export function loadSpellPacks(): Promise<Theme[]> {
+  spellCache ??= Promise.all([load(), import('../data/spell.json')]).then(([d, m]) =>
+    resolveThemes(m.default.packs as RawTheme[], new Map(d.all.map((w) => [w.word.toLowerCase(), w]))),
+  );
+  return spellCache;
+}
+/** 這種練習用哪些主題包：補字母有自己的題庫（不分年級），其他的用單字主題包 */
+export const packsFor = (mode: 'listen' | 'cards' | 'spell') => (mode === 'spell' ? loadSpellPacks() : loadThemes());
+
+export type SpellQuestion = { before: string; after: string; answer: string; options: string[] };
+const VOWELS = ['a', 'e', 'i', 'o', 'u'];
+/** 補字母：隨機挖掉一個母音，選項是答案加另外兩個母音。沒有母音、或不是單一個字的出不了（回傳 null） */
+export function spellOf(word: string): SpellQuestion | null {
+  if (!/^[a-z]+$/i.test(word)) return null;
+  const at = shuffle([...word].flatMap((c, i) => (VOWELS.includes(c.toLowerCase()) ? [i] : [])))[0];
+  if (at === undefined) return null;
+  const answer = word[at].toLowerCase();
+  const options = shuffle([answer, ...shuffle(VOWELS.filter((v) => v !== answer)).slice(0, 2)]);
+  return { before: word.slice(0, at), after: word.slice(at + 1), answer, options };
 }
 /** 主題包的星星存在哪個欄位（跟編號的組別放在同一張表，用前綴分開） */
 export const themeKey = (id: string) => 't:' + id;

@@ -847,6 +847,1159 @@
    ]
   },
   {
+   "id": "g-a-the",
+   "emoji": "🔤",
+   "zh": "一個那個",
+   "zhuyin": "ㄧ ˙ㄍㄜ ㄋㄚˋ ˙ㄍㄜ",
+   "grade": 1,
+   "items": [
+    {
+     "en": "I see a big dog in the park.",
+     "zh": "我在公園裡看到一隻大狗。",
+     "zhuyin": "ㄨㄛˇ ㄗㄞˋ ㄍㄨㄥ ㄩㄢˊ ㄌㄧˇ ㄎㄢˋ ㄉㄠˋ ㄧ ㄓ ㄉㄚˋ ㄍㄡˇ",
+     "pic": "🐕 🌳",
+     "audio": "sentences/i-see-a-big-dog-in-the-park.mp3",
+     "blank": {
+      "answer": "a",
+      "options": [
+       "a",
+       "the"
+      ],
+      "text": "I see ___ big dog in the park."
+     }
+    },
+    {
+     "en": "Look at the map on the desk!",
+     "zh": "看書桌上的那張地圖！",
+     "zhuyin": "ㄎㄢˋ ㄕㄨ ㄓㄨㄛ ㄕㄤˋ ˙ㄉㄜ ㄋㄚˋ ㄓㄤ ㄉㄧˋ ㄊㄨˊ",
+     "pic": "🗺️",
+     "audio": "sentences/look-at-the-map-on-the-desk.mp3",
+     "blank": {
+      "answer": "the",
+      "options": [
+       "the",
+       "a"
+      ],
+      "text": "Look at ___ map on the desk!"
+     }
+    },
+    {
+     "en": "I have a cat.",
+     "zh": "我有一隻貓。",
+     "zhuyin": "ㄨㄛˇ ㄧㄡˇ ㄧ ㄓ ㄇㄠ",
+     "pic": "🐱",
+     "audio": "sentences/i-have-a-cat.mp3",
+     "blank": {
+      "answer": "a",
+      "options": [
+       "a",
+       "the"
+      ],
+      "text": "I have ___ cat."
+     }
+    },
+    {
+     "en": "Look at the moon!",
+     "zh": "看那個月亮！",
+     "zhuyin": "ㄎㄢˋ ㄋㄚˋ ㄍㄜˋ ㄩㄝˋ ㄌㄧㄤˋ",
+     "pic": "🌙",
+     "audio": "sentences/look-at-the-moon.mp3",
+     "blank": {
+      "answer": "the",
+      "options": [
+       "the",
+       "a"
+      ],
+      "text": "Look at ___ moon!"
+     }
+    },
+    {
+     "en": "She has an apple.",
+     "zh": "她有一顆蘋果。",
+     "zhuyin": "ㄊㄚ ㄧㄡˇ ㄧ ㄎㄜ ㄆㄧㄥˊ ㄍㄨㄛˇ",
+     "pic": "🍎",
+     "audio": "sentences/she-has-an-apple.mp3",
+     "blank": {
+      "answer": "an",
+      "options": [
+       "an",
+       "a"
+      ],
+      "text": "She has ___ apple."
+     }
+    },
+    {
+     "en": "Open the door.",
+     "zh": "打開那扇門。",
+     "zhuyin": "ㄉㄚˇ ㄎㄞ ㄋㄚˋ ㄕㄢˋ ㄇㄣˊ",
+     "pic": "🚪",
+     "audio": "sentences/open-the-door.mp3",
+     "blank": {
+      "answer": "the",
+      "options": [
+       "the",
+       "a"
+      ],
+      "text": "Open ___ door."
+     }
+    },
+    {
+     "en": "I see a bird.",
+     "zh": "我看到一隻鳥。",
+     "zhuyin": "ㄨㄛˇ ㄎㄢˋ ㄉㄠˋ ㄧ ㄓ ㄋㄧㄠˇ",
+     "pic": "🐦",
+     "audio": "sentences/i-see-a-bird.mp3",
+     "blank": {
+      "answer": "a",
+      "options": [
+       "a",
+       "the"
+      ],
+      "text": "I see ___ bird."
+     }
+    },
+    {
+     "en": "Look at the big tree!",
+     "zh": "看那棵大樹！",
+     "zhuyin": "ㄎㄢˋ ㄋㄚˋ ㄎㄜ ㄉㄚˋ ㄕㄨˋ",
+     "pic": "🌳",
+     "audio": "sentences/look-at-the-big-tree.mp3",
+     "blank": {
+      "answer": "the",
+      "options": [
+       "the",
+       "a"
+      ],
+      "text": "Look at ___ big tree!"
+     }
+    },
+    {
+     "en": "He has an egg.",
+     "zh": "他有一顆蛋。",
+     "zhuyin": "ㄊㄚ ㄧㄡˇ ㄧ ㄎㄜ ㄉㄢˋ",
+     "pic": "🥚",
+     "audio": "sentences/he-has-an-egg.mp3",
+     "blank": {
+      "answer": "an",
+      "options": [
+       "an",
+       "a"
+      ],
+      "text": "He has ___ egg."
+     }
+    },
+    {
+     "en": "Close the window.",
+     "zh": "關上那扇窗戶。",
+     "zhuyin": "ㄍㄨㄢ ㄕㄤˋ ㄋㄚˋ ㄕㄢˋ ㄔㄨㄤ ㄏㄨˋ",
+     "pic": "🪟",
+     "audio": "sentences/close-the-window.mp3",
+     "blank": {
+      "answer": "the",
+      "options": [
+       "the",
+       "a"
+      ],
+      "text": "Close ___ window."
+     }
+    }
+   ]
+  },
+  {
+   "id": "g-his-her",
+   "emoji": "👧",
+   "zh": "誰的",
+   "zhuyin": "ㄕㄟˊ ˙ㄉㄜ",
+   "grade": 1,
+   "items": [
+    {
+     "en": "Sam plays with his toy car.",
+     "zh": "山姆玩他的玩具車。",
+     "zhuyin": "ㄕㄢ ㄇㄨˇ ㄨㄢˊ ㄊㄚ ˙ㄉㄜ ㄨㄢˊ ㄐㄩˋ ㄔㄜ",
+     "pic": "🚗",
+     "audio": "sentences/sam-plays-with-his-toy-car.mp3",
+     "blank": {
+      "answer": "his",
+      "options": [
+       "his",
+       "her"
+      ],
+      "text": "Sam plays with ___ toy car."
+     }
+    },
+    {
+     "en": "My hair is brown.",
+     "zh": "我的頭髮是棕色的。",
+     "zhuyin": "ㄨㄛˇ ˙ㄉㄜ ㄊㄡˊ ㄈㄚˇ ㄕˋ ㄗㄨㄥ ㄙㄜˋ ˙ㄉㄜ",
+     "pic": "💇‍♀️",
+     "audio": "sentences/my-hair-is-brown.mp3",
+     "blank": {
+      "answer": "My",
+      "options": [
+       "My",
+       "Your"
+      ],
+      "text": "___ hair is brown."
+     }
+    },
+    {
+     "en": "Your eyes are blue.",
+     "zh": "你的眼睛是藍色的。",
+     "zhuyin": "ㄋㄧˇ ˙ㄉㄜ ㄧㄢˇ ㄐㄧㄥ ㄕˋ ㄌㄢˊ ㄙㄜˋ ˙ㄉㄜ",
+     "pic": "👀",
+     "audio": "sentences/your-eyes-are-blue.mp3",
+     "blank": {
+      "answer": "Your",
+      "options": [
+       "Your",
+       "My"
+      ],
+      "text": "___ eyes are blue."
+     }
+    },
+    {
+     "en": "His foot is black.",
+     "zh": "他的腳是黑色的。",
+     "zhuyin": "ㄊㄚ ˙ㄉㄜ ㄐㄧㄠˇ ㄕˋ ㄏㄟ ㄙㄜˋ ˙ㄉㄜ",
+     "pic": "🦶",
+     "audio": "sentences/his-foot-is-black.mp3",
+     "blank": {
+      "answer": "His",
+      "options": [
+       "His",
+       "Her"
+      ],
+      "text": "___ foot is black."
+     }
+    },
+    {
+     "en": "Her hands are yellow.",
+     "zh": "她的手是黃色的。",
+     "zhuyin": "ㄊㄚ ˙ㄉㄜ ㄕㄡˇ ㄕˋ ㄏㄨㄤˊ ㄙㄜˋ ˙ㄉㄜ",
+     "pic": "🙌",
+     "audio": "sentences/her-hands-are-yellow.mp3",
+     "blank": {
+      "answer": "Her",
+      "options": [
+       "Her",
+       "His"
+      ],
+      "text": "___ hands are yellow."
+     }
+    },
+    {
+     "en": "This is my bag.",
+     "zh": "這是我的書包。",
+     "zhuyin": "ㄓㄜˋ ㄕˋ ㄨㄛˇ ˙ㄉㄜ ㄕㄨ ㄅㄠ",
+     "pic": "🎒",
+     "audio": "sentences/this-is-my-bag.mp3",
+     "blank": {
+      "answer": "my",
+      "options": [
+       "my",
+       "your"
+      ],
+      "text": "This is ___ bag."
+     }
+    },
+    {
+     "en": "Is this your pen?",
+     "zh": "這是你的筆嗎？",
+     "zhuyin": "ㄓㄜˋ ㄕˋ ㄋㄧˇ ˙ㄉㄜ ㄅㄧˇ ˙ㄇㄚ",
+     "pic": "🖊️",
+     "audio": "sentences/is-this-your-pen.mp3",
+     "blank": {
+      "answer": "your",
+      "options": [
+       "your",
+       "my"
+      ],
+      "text": "Is this ___ pen?"
+     }
+    },
+    {
+     "en": "Tom likes his dog.",
+     "zh": "湯姆喜歡他的狗。",
+     "zhuyin": "ㄊㄤ ㄇㄨˇ ㄒㄧˇ ㄏㄨㄢ ㄊㄚ ˙ㄉㄜ ㄍㄡˇ",
+     "pic": "👦 🐶",
+     "audio": "sentences/tom-likes-his-dog.mp3",
+     "blank": {
+      "answer": "his",
+      "options": [
+       "his",
+       "her"
+      ],
+      "text": "Tom likes ___ dog."
+     }
+    },
+    {
+     "en": "Amy likes her cat.",
+     "zh": "艾咪喜歡她的貓。",
+     "zhuyin": "ㄞˋ ㄇㄧ ㄒㄧˇ ㄏㄨㄢ ㄊㄚ ˙ㄉㄜ ㄇㄠ",
+     "pic": "👧 🐱",
+     "audio": "sentences/amy-likes-her-cat.mp3",
+     "blank": {
+      "answer": "her",
+      "options": [
+       "her",
+       "his"
+      ],
+      "text": "Amy likes ___ cat."
+     }
+    },
+    {
+     "en": "His hat is red.",
+     "zh": "他的帽子是紅色的。",
+     "zhuyin": "ㄊㄚ ˙ㄉㄜ ㄇㄠˋ ˙ㄗ ㄕˋ ㄏㄨㄥˊ ㄙㄜˋ ˙ㄉㄜ",
+     "pic": "👦 🧢",
+     "audio": "sentences/his-hat-is-red.mp3",
+     "blank": {
+      "answer": "His",
+      "options": [
+       "His",
+       "Her"
+      ],
+      "text": "___ hat is red."
+     }
+    },
+    {
+     "en": "Her dress is pink.",
+     "zh": "她的洋裝是粉紅色的。",
+     "zhuyin": "ㄊㄚ ˙ㄉㄜ ㄧㄤˊ ㄓㄨㄤ ㄕˋ ㄈㄣˇ ㄏㄨㄥˊ ㄙㄜˋ ˙ㄉㄜ",
+     "pic": "👗",
+     "audio": "sentences/her-dress-is-pink.mp3",
+     "blank": {
+      "answer": "Her",
+      "options": [
+       "Her",
+       "His"
+      ],
+      "text": "___ dress is pink."
+     }
+    },
+    {
+     "en": "My nose is small.",
+     "zh": "我的鼻子很小。",
+     "zhuyin": "ㄨㄛˇ ˙ㄉㄜ ㄅㄧˊ ˙ㄗ ㄏㄣˇ ㄒㄧㄠˇ",
+     "pic": "👃",
+     "audio": "sentences/my-nose-is-small.mp3",
+     "blank": {
+      "answer": "My",
+      "options": [
+       "My",
+       "Your"
+      ],
+      "text": "___ nose is small."
+     }
+    },
+    {
+     "en": "Your ears are big.",
+     "zh": "你的耳朵很大。",
+     "zhuyin": "ㄋㄧˇ ˙ㄉㄜ ㄦˇ ㄉㄨㄛˇ ㄏㄣˇ ㄉㄚˋ",
+     "pic": "👂",
+     "audio": "sentences/your-ears-are-big.mp3",
+     "blank": {
+      "answer": "Your",
+      "options": [
+       "Your",
+       "My"
+      ],
+      "text": "___ ears are big."
+     }
+    }
+   ]
+  },
+  {
+   "id": "g-have-has",
+   "emoji": "🦴",
+   "zh": "有什麼",
+   "zhuyin": "ㄧㄡˇ ㄕㄣˊ ˙ㄇㄜ",
+   "grade": 1,
+   "items": [
+    {
+     "en": "Tom has a new bag.",
+     "zh": "湯姆有一個新書包。",
+     "zhuyin": "ㄊㄤ ㄇㄨˇ ㄧㄡˇ ㄧ ㄍㄜˋ ㄒㄧㄣ ㄕㄨ ㄅㄠ",
+     "pic": "🎒",
+     "audio": "sentences/tom-has-a-new-bag.mp3",
+     "blank": {
+      "answer": "has",
+      "options": [
+       "has",
+       "have"
+      ],
+      "text": "Tom ___ a new bag."
+     }
+    },
+    {
+     "en": "I have a kite.",
+     "zh": "我有一個風箏。",
+     "zhuyin": "ㄨㄛˇ ㄧㄡˇ ㄧ ㄍㄜˋ ㄈㄥ ㄓㄥ",
+     "pic": "🪁",
+     "audio": "sentences/i-have-a-kite.mp3",
+     "blank": {
+      "answer": "have",
+      "options": [
+       "have",
+       "has"
+      ],
+      "text": "I ___ a kite."
+     }
+    },
+    {
+     "en": "She has a doll.",
+     "zh": "她有一個洋娃娃。",
+     "zhuyin": "ㄊㄚ ㄧㄡˇ ㄧ ㄍㄜˋ ㄧㄤˊ ㄨㄚˊ ˙ㄨㄚ",
+     "pic": "👧 🪆",
+     "audio": "sentences/she-has-a-doll.mp3",
+     "blank": {
+      "answer": "has",
+      "options": [
+       "has",
+       "have"
+      ],
+      "text": "She ___ a doll."
+     }
+    },
+    {
+     "en": "He has a robot.",
+     "zh": "他有一個機器人。",
+     "zhuyin": "ㄊㄚ ㄧㄡˇ ㄧ ㄍㄜˋ ㄐㄧ ㄑㄧˋ ㄖㄣˊ",
+     "pic": "👦 🤖",
+     "audio": "sentences/he-has-a-robot.mp3",
+     "blank": {
+      "answer": "has",
+      "options": [
+       "has",
+       "have"
+      ],
+      "text": "He ___ a robot."
+     }
+    },
+    {
+     "en": "I have two eyes.",
+     "zh": "我有兩隻眼睛。",
+     "zhuyin": "ㄨㄛˇ ㄧㄡˇ ㄌㄧㄤˇ ㄓ ㄧㄢˇ ㄐㄧㄥ",
+     "pic": "👀",
+     "audio": "sentences/i-have-two-eyes.mp3",
+     "blank": {
+      "answer": "have",
+      "options": [
+       "have",
+       "has"
+      ],
+      "text": "I ___ two eyes."
+     }
+    },
+    {
+     "en": "Amy has a cat.",
+     "zh": "艾咪有一隻貓。",
+     "zhuyin": "ㄞˋ ㄇㄧ ㄧㄡˇ ㄧ ㄓ ㄇㄠ",
+     "pic": "🐱",
+     "audio": "sentences/amy-has-a-cat.mp3",
+     "blank": {
+      "answer": "has",
+      "options": [
+       "has",
+       "have"
+      ],
+      "text": "Amy ___ a cat."
+     }
+    },
+    {
+     "en": "They have a dog.",
+     "zh": "他們有一隻狗。",
+     "zhuyin": "ㄊㄚ ˙ㄇㄣ ㄧㄡˇ ㄧ ㄓ ㄍㄡˇ",
+     "pic": "🐶",
+     "audio": "sentences/they-have-a-dog.mp3",
+     "blank": {
+      "answer": "have",
+      "options": [
+       "have",
+       "has"
+      ],
+      "text": "They ___ a dog."
+     }
+    },
+    {
+     "en": "The dog has a bone.",
+     "zh": "那隻狗有一根骨頭。",
+     "zhuyin": "ㄋㄚˋ ㄓ ㄍㄡˇ ㄧㄡˇ ㄧ ㄍㄣ ㄍㄨˊ ˙ㄊㄡ",
+     "pic": "🦴",
+     "audio": "sentences/the-dog-has-a-bone.mp3",
+     "blank": {
+      "answer": "has",
+      "options": [
+       "has",
+       "have"
+      ],
+      "text": "The dog ___ a bone."
+     }
+    },
+    {
+     "en": "You have a bike.",
+     "zh": "你有一台腳踏車。",
+     "zhuyin": "ㄋㄧˇ ㄧㄡˇ ㄧ ㄊㄞˊ ㄐㄧㄠˇ ㄊㄚˋ ㄔㄜ",
+     "pic": "🚲",
+     "audio": "sentences/you-have-a-bike.mp3",
+     "blank": {
+      "answer": "have",
+      "options": [
+       "have",
+       "has"
+      ],
+      "text": "You ___ a bike."
+     }
+    }
+   ]
+  },
+  {
+   "id": "g-do-does",
+   "emoji": "🙋",
+   "zh": "想要嗎",
+   "zhuyin": "ㄒㄧㄤˇ ㄧㄠˋ ˙ㄇㄚ",
+   "grade": 1,
+   "items": [
+    {
+     "en": "Do you want a kite?",
+     "zh": "你想要一個風箏嗎？",
+     "zhuyin": "ㄋㄧˇ ㄒㄧㄤˇ ㄧㄠˋ ㄧ ㄍㄜˋ ㄈㄥ ㄓㄥ ˙ㄇㄚ",
+     "pic": "🪁",
+     "audio": "sentences/do-you-want-a-kite.mp3",
+     "blank": {
+      "answer": "Do",
+      "options": [
+       "Do",
+       "Does"
+      ],
+      "text": "___ you want a kite?"
+     }
+    },
+    {
+     "en": "Does she want a ball?",
+     "zh": "她想要一顆球嗎？",
+     "zhuyin": "ㄊㄚ ㄒㄧㄤˇ ㄧㄠˋ ㄧ ㄎㄜ ㄑㄧㄡˊ ˙ㄇㄚ",
+     "pic": "👧 ⚽",
+     "audio": "sentences/does-she-want-a-ball.mp3",
+     "blank": {
+      "answer": "Does",
+      "options": [
+       "Does",
+       "Do"
+      ],
+      "text": "___ she want a ball?"
+     }
+    },
+    {
+     "en": "Does he want a robot?",
+     "zh": "他想要一個機器人嗎？",
+     "zhuyin": "ㄊㄚ ㄒㄧㄤˇ ㄧㄠˋ ㄧ ㄍㄜˋ ㄐㄧ ㄑㄧˋ ㄖㄣˊ ˙ㄇㄚ",
+     "pic": "👦 🤖",
+     "audio": "sentences/does-he-want-a-robot.mp3",
+     "blank": {
+      "answer": "Does",
+      "options": [
+       "Does",
+       "Do",
+       "Is"
+      ],
+      "text": "___ he want a robot?"
+     }
+    },
+    {
+     "en": "Do you want a bike? Yes, I do.",
+     "zh": "你想要一台腳踏車嗎？是的，我想要。",
+     "zhuyin": "ㄋㄧˇ ㄒㄧㄤˇ ㄧㄠˋ ㄧ ㄊㄞˊ ㄐㄧㄠˇ ㄊㄚˋ ㄔㄜ ˙ㄇㄚ ㄕˋ ˙ㄉㄜ ㄨㄛˇ ㄒㄧㄤˇ ㄧㄠˋ",
+     "pic": "🚲 👍",
+     "audio": "sentences/do-you-want-a-bike-yes-i-do.mp3",
+     "q": "Do you want a bike?",
+     "a": "Yes, I do.",
+     "qAudio": "sentences/do-you-want-a-bike.mp3",
+     "aAudio": "sentences/yes-i-do.mp3",
+     "blank": {
+      "answer": "do",
+      "options": [
+       "do",
+       "does"
+      ],
+      "text": "Yes, I ___."
+     }
+    },
+    {
+     "en": "Do you want a car? No, I don't.",
+     "zh": "你想要一台汽車嗎？不，我不想要。",
+     "zhuyin": "ㄋㄧˇ ㄒㄧㄤˇ ㄧㄠˋ ㄧ ㄊㄞˊ ㄑㄧˋ ㄔㄜ ˙ㄇㄚ ㄅㄨˋ ㄨㄛˇ ㄅㄨˋ ㄒㄧㄤˇ ㄧㄠˋ",
+     "pic": "🚗 👎",
+     "audio": "sentences/do-you-want-a-car-no-i-dont.mp3",
+     "q": "Do you want a car?",
+     "a": "No, I don't.",
+     "qAudio": "sentences/do-you-want-a-car.mp3",
+     "aAudio": "sentences/no-i-dont.mp3",
+     "blank": {
+      "answer": "don't",
+      "options": [
+       "don't",
+       "doesn't"
+      ],
+      "text": "No, I ___."
+     }
+    },
+    {
+     "en": "Does she want a top? No, she doesn't.",
+     "zh": "她想要一個陀螺嗎？不，她不想要。",
+     "zhuyin": "ㄊㄚ ㄒㄧㄤˇ ㄧㄠˋ ㄧ ㄍㄜˋ ㄊㄨㄛˊ ㄌㄨㄛˊ ˙ㄇㄚ ㄅㄨˋ ㄊㄚ ㄅㄨˋ ㄒㄧㄤˇ ㄧㄠˋ",
+     "pic": "👧 👎",
+     "audio": "sentences/does-she-want-a-top-no-she-doesnt.mp3",
+     "q": "Does she want a top?",
+     "a": "No, she doesn't.",
+     "qAudio": "sentences/does-she-want-a-top.mp3",
+     "aAudio": "sentences/no-she-doesnt.mp3",
+     "blank": {
+      "answer": "doesn't",
+      "options": [
+       "doesn't",
+       "don't"
+      ],
+      "text": "No, she ___."
+     }
+    },
+    {
+     "en": "Do you like milk?",
+     "zh": "你喜歡牛奶嗎？",
+     "zhuyin": "ㄋㄧˇ ㄒㄧˇ ㄏㄨㄢ ㄋㄧㄡˊ ㄋㄞˇ ˙ㄇㄚ",
+     "pic": "🥛",
+     "audio": "sentences/do-you-like-milk.mp3",
+     "blank": {
+      "answer": "Do",
+      "options": [
+       "Do",
+       "Does"
+      ],
+      "text": "___ you like milk?"
+     }
+    },
+    {
+     "en": "Does he like cake?",
+     "zh": "他喜歡蛋糕嗎？",
+     "zhuyin": "ㄊㄚ ㄒㄧˇ ㄏㄨㄢ ㄉㄢˋ ㄍㄠ ˙ㄇㄚ",
+     "pic": "🍰",
+     "audio": "sentences/does-he-like-cake.mp3",
+     "blank": {
+      "answer": "Does",
+      "options": [
+       "Does",
+       "Do"
+      ],
+      "text": "___ he like cake?"
+     }
+    },
+    {
+     "en": "Do they want a ball?",
+     "zh": "他們想要一顆球嗎？",
+     "zhuyin": "ㄊㄚ ˙ㄇㄣ ㄒㄧㄤˇ ㄧㄠˋ ㄧ ㄎㄜ ㄑㄧㄡˊ ˙ㄇㄚ",
+     "pic": "⚽",
+     "audio": "sentences/do-they-want-a-ball.mp3",
+     "blank": {
+      "answer": "Do",
+      "options": [
+       "Do",
+       "Does"
+      ],
+      "text": "___ they want a ball?"
+     }
+    },
+    {
+     "en": "Does she have a dog?",
+     "zh": "她有一隻狗嗎？",
+     "zhuyin": "ㄊㄚ ㄧㄡˇ ㄧ ㄓ ㄍㄡˇ ˙ㄇㄚ",
+     "pic": "🐕",
+     "audio": "sentences/does-she-have-a-dog.mp3",
+     "blank": {
+      "answer": "Does",
+      "options": [
+       "Does",
+       "Do"
+      ],
+      "text": "___ she have a dog?"
+     }
+    },
+    {
+     "en": "Do you have a cat? Yes, I do.",
+     "zh": "你有貓嗎？有，我有。",
+     "zhuyin": "ㄋㄧˇ ㄧㄡˇ ㄇㄠ ˙ㄇㄚ ㄧㄡˇ ㄨㄛˇ ㄧㄡˇ",
+     "pic": "🐱 👍",
+     "audio": "sentences/do-you-have-a-cat-yes-i-do.mp3",
+     "q": "Do you have a cat?",
+     "a": "Yes, I do.",
+     "qAudio": "sentences/do-you-have-a-cat.mp3",
+     "aAudio": "sentences/yes-i-do.mp3",
+     "blank": {
+      "answer": "do",
+      "options": [
+       "do",
+       "does"
+      ],
+      "text": "Yes, I ___."
+     }
+    },
+    {
+     "en": "Does he like fish? No, he doesn't.",
+     "zh": "他喜歡魚嗎？不，他不喜歡。",
+     "zhuyin": "ㄊㄚ ㄒㄧˇ ㄏㄨㄢ ㄩˊ ˙ㄇㄚ ㄅㄨˋ ㄊㄚ ㄅㄨˋ ㄒㄧˇ ㄏㄨㄢ",
+     "pic": "🐟 👎",
+     "audio": "sentences/does-he-like-fish-no-he-doesnt.mp3",
+     "q": "Does he like fish?",
+     "a": "No, he doesn't.",
+     "qAudio": "sentences/does-he-like-fish.mp3",
+     "aAudio": "sentences/no-he-doesnt.mp3",
+     "blank": {
+      "answer": "doesn't",
+      "options": [
+       "doesn't",
+       "don't"
+      ],
+      "text": "No, he ___."
+     }
+    },
+    {
+     "en": "Do you want an apple? No, I don't.",
+     "zh": "你想要一顆蘋果嗎？不，我不想要。",
+     "zhuyin": "ㄋㄧˇ ㄒㄧㄤˇ ㄧㄠˋ ㄧ ㄎㄜ ㄆㄧㄥˊ ㄍㄨㄛˇ ˙ㄇㄚ ㄅㄨˋ ㄨㄛˇ ㄅㄨˋ ㄒㄧㄤˇ ㄧㄠˋ",
+     "pic": "🍎 👎",
+     "audio": "sentences/do-you-want-an-apple-no-i-dont.mp3",
+     "q": "Do you want an apple?",
+     "a": "No, I don't.",
+     "qAudio": "sentences/do-you-want-an-apple.mp3",
+     "aAudio": "sentences/no-i-dont.mp3",
+     "blank": {
+      "answer": "don't",
+      "options": [
+       "don't",
+       "doesn't"
+      ],
+      "text": "No, I ___."
+     }
+    },
+    {
+     "en": "Does she like bananas? Yes, she does.",
+     "zh": "她喜歡香蕉嗎？是的，她喜歡。",
+     "zhuyin": "ㄊㄚ ㄒㄧˇ ㄏㄨㄢ ㄒㄧㄤ ㄐㄧㄠ ˙ㄇㄚ ㄕˋ ˙ㄉㄜ ㄊㄚ ㄒㄧˇ ㄏㄨㄢ",
+     "pic": "🍌 👍",
+     "audio": "sentences/does-she-like-bananas-yes-she-does.mp3",
+     "q": "Does she like bananas?",
+     "a": "Yes, she does.",
+     "qAudio": "sentences/does-she-like-bananas.mp3",
+     "aAudio": "sentences/yes-she-does.mp3",
+     "blank": {
+      "answer": "does",
+      "options": [
+       "does",
+       "do"
+      ],
+      "text": "Yes, she ___."
+     }
+    }
+   ]
+  },
+  {
+   "id": "g-is-are",
+   "emoji": "🧸",
+   "zh": "是不是",
+   "zhuyin": "ㄕˋ ㄅㄨˋ ㄕˋ",
+   "grade": 1,
+   "items": [
+    {
+     "en": "Are these your toys?",
+     "zh": "這些是你的玩具嗎？",
+     "zhuyin": "ㄓㄜˋ ㄒㄧㄝ ㄕˋ ㄋㄧˇ ˙ㄉㄜ ㄨㄢˊ ㄐㄩˋ ˙ㄇㄚ",
+     "pic": "🧸 🪀",
+     "audio": "sentences/are-these-your-toys.mp3",
+     "blank": {
+      "answer": "Are",
+      "options": [
+       "Are",
+       "Is",
+       "Does"
+      ],
+      "text": "___ these your toys?"
+     }
+    },
+    {
+     "en": "Is this your teddy bear? No, it isn't.",
+     "zh": "這是你的泰迪熊嗎？不，它不是。",
+     "zhuyin": "ㄓㄜˋ ㄕˋ ㄋㄧˇ ˙ㄉㄜ ㄊㄞˋ ㄉㄧˊ ㄒㄩㄥˊ ˙ㄇㄚ ㄅㄨˋ ㄊㄚ ㄅㄨˋ ㄕˋ",
+     "pic": "🧸 👎",
+     "audio": "sentences/is-this-your-teddy-bear-no-it-isnt.mp3",
+     "q": "Is this your teddy bear?",
+     "a": "No, it isn't.",
+     "qAudio": "sentences/is-this-your-teddy-bear.mp3",
+     "aAudio": "sentences/no-it-isnt.mp3",
+     "blank": {
+      "answer": "isn't",
+      "options": [
+       "isn't",
+       "aren't",
+       "doesn't"
+      ],
+      "text": "No, it ___."
+     }
+    },
+    {
+     "en": "Are these your toys? Yes, they are.",
+     "zh": "這些是你的玩具嗎？是的，它們是。",
+     "zhuyin": "ㄓㄜˋ ㄒㄧㄝ ㄕˋ ㄋㄧˇ ˙ㄉㄜ ㄨㄢˊ ㄐㄩˋ ˙ㄇㄚ ㄕˋ ˙ㄉㄜ ㄊㄚ ˙ㄇㄣ ㄕˋ",
+     "pic": "🧸 🪀 👍",
+     "audio": "sentences/are-these-your-toys-yes-they-are.mp3",
+     "q": "Are these your toys?",
+     "a": "Yes, they are.",
+     "qAudio": "sentences/are-these-your-toys.mp3",
+     "aAudio": "sentences/yes-they-are.mp3",
+     "blank": {
+      "answer": "are",
+      "options": [
+       "are",
+       "is",
+       "do"
+      ],
+      "text": "Yes, they ___."
+     }
+    },
+    {
+     "en": "This is my toe.",
+     "zh": "這是我的腳趾。",
+     "zhuyin": "ㄓㄜˋ ㄕˋ ㄨㄛˇ ˙ㄉㄜ ㄐㄧㄠˇ ㄓˇ",
+     "pic": "👣",
+     "audio": "sentences/this-is-my-toe.mp3"
+    },
+    {
+     "en": "They are boxes.",
+     "zh": "它們是盒子。",
+     "zhuyin": "ㄊㄚ ˙ㄇㄣ ㄕˋ ㄏㄜˊ ˙ㄗ",
+     "pic": "📦*3",
+     "audio": "sentences/they-are-boxes.mp3"
+    },
+    {
+     "en": "They are yachts.",
+     "zh": "它們是遊艇。",
+     "zhuyin": "ㄊㄚ ˙ㄇㄣ ㄕˋ ㄧㄡˊ ㄊㄧㄥˇ",
+     "pic": "⛵*2",
+     "audio": "sentences/they-are-yachts.mp3"
+    },
+    {
+     "en": "This is my doll.",
+     "zh": "這是我的娃娃。",
+     "zhuyin": "ㄓㄜˋ ㄕˋ ㄨㄛˇ ˙ㄉㄜ ㄨㄚˊ ˙ㄨㄚ",
+     "pic": "🪆",
+     "audio": "sentences/this-is-my-doll.mp3",
+     "blank": {
+      "answer": "is",
+      "options": [
+       "is",
+       "are"
+      ],
+      "text": "This ___ my doll."
+     }
+    },
+    {
+     "en": "These are my books.",
+     "zh": "這些是我的書。",
+     "zhuyin": "ㄓㄜˋ ㄒㄧㄝ ㄕˋ ㄨㄛˇ ˙ㄉㄜ ㄕㄨ",
+     "pic": "📚",
+     "audio": "sentences/these-are-my-books.mp3",
+     "blank": {
+      "answer": "are",
+      "options": [
+       "are",
+       "is"
+      ],
+      "text": "These ___ my books."
+     }
+    },
+    {
+     "en": "The cat is black.",
+     "zh": "那隻貓是黑色的。",
+     "zhuyin": "ㄋㄚˋ ㄓ ㄇㄠ ㄕˋ ㄏㄟ ㄙㄜˋ ˙ㄉㄜ",
+     "pic": "🐈‍⬛",
+     "audio": "sentences/the-cat-is-black.mp3",
+     "blank": {
+      "answer": "is",
+      "options": [
+       "is",
+       "are"
+      ],
+      "text": "The cat ___ black."
+     }
+    },
+    {
+     "en": "The apples are red.",
+     "zh": "那些蘋果是紅色的。",
+     "zhuyin": "ㄋㄚˋ ㄒㄧㄝ ㄆㄧㄥˊ ㄍㄨㄛˇ ㄕˋ ㄏㄨㄥˊ ㄙㄜˋ ˙ㄉㄜ",
+     "pic": "🍎*3",
+     "audio": "sentences/the-apples-are-red.mp3",
+     "blank": {
+      "answer": "are",
+      "options": [
+       "are",
+       "is"
+      ],
+      "text": "The apples ___ red."
+     }
+    },
+    {
+     "en": "Is this your ball?",
+     "zh": "這是你的球嗎？",
+     "zhuyin": "ㄓㄜˋ ㄕˋ ㄋㄧˇ ˙ㄉㄜ ㄑㄧㄡˊ ˙ㄇㄚ",
+     "pic": "⚽",
+     "audio": "sentences/is-this-your-ball.mp3",
+     "blank": {
+      "answer": "Is",
+      "options": [
+       "Is",
+       "Are"
+      ],
+      "text": "___ this your ball?"
+     }
+    },
+    {
+     "en": "Are these your shoes?",
+     "zh": "這些是你的鞋子嗎？",
+     "zhuyin": "ㄓㄜˋ ㄒㄧㄝ ㄕˋ ㄋㄧˇ ˙ㄉㄜ ㄒㄧㄝˊ ˙ㄗ ˙ㄇㄚ",
+     "pic": "👟",
+     "audio": "sentences/are-these-your-shoes.mp3",
+     "blank": {
+      "answer": "Are",
+      "options": [
+       "Are",
+       "Is"
+      ],
+      "text": "___ these your shoes?"
+     }
+    },
+    {
+     "en": "Is this your hat? Yes, it is.",
+     "zh": "這是你的帽子嗎？是的，它是。",
+     "zhuyin": "ㄓㄜˋ ㄕˋ ㄋㄧˇ ˙ㄉㄜ ㄇㄠˋ ˙ㄗ ˙ㄇㄚ ㄕˋ ˙ㄉㄜ ㄊㄚ ㄕˋ",
+     "pic": "🎩 👍",
+     "audio": "sentences/is-this-your-hat-yes-it-is.mp3",
+     "q": "Is this your hat?",
+     "a": "Yes, it is.",
+     "qAudio": "sentences/is-this-your-hat.mp3",
+     "aAudio": "sentences/yes-it-is.mp3",
+     "blank": {
+      "answer": "is",
+      "options": [
+       "is",
+       "are"
+      ],
+      "text": "Yes, it ___."
+     }
+    },
+    {
+     "en": "Are these your socks? No, they aren't.",
+     "zh": "這些是你的襪子嗎？不，它們不是。",
+     "zhuyin": "ㄓㄜˋ ㄒㄧㄝ ㄕˋ ㄋㄧˇ ˙ㄉㄜ ㄨㄚˋ ˙ㄗ ˙ㄇㄚ ㄅㄨˋ ㄊㄚ ˙ㄇㄣ ㄅㄨˋ ㄕˋ",
+     "pic": "🧦 👎",
+     "audio": "sentences/are-these-your-socks-no-they-arent.mp3",
+     "q": "Are these your socks?",
+     "a": "No, they aren't.",
+     "qAudio": "sentences/are-these-your-socks.mp3",
+     "aAudio": "sentences/no-they-arent.mp3",
+     "blank": {
+      "answer": "aren't",
+      "options": [
+       "aren't",
+       "isn't"
+      ],
+      "text": "No, they ___."
+     }
+    }
+   ]
+  },
+  {
+   "id": "g-place",
+   "emoji": "📦",
+   "zh": "裡面上面",
+   "zhuyin": "ㄌㄧˇ ㄇㄧㄢˋ ㄕㄤˋ ㄇㄧㄢˋ",
+   "grade": 1,
+   "items": [
+    {
+     "en": "The cat sits by the window.",
+     "zh": "那隻貓坐在窗戶旁邊。",
+     "zhuyin": "ㄋㄚˋ ㄓ ㄇㄠ ㄗㄨㄛˋ ㄗㄞˋ ㄔㄨㄤ ㄏㄨˋ ㄆㄤˊ ㄅㄧㄢ",
+     "pic": "🐱 🪟",
+     "audio": "sentences/the-cat-sits-by-the-window.mp3",
+     "blank": {
+      "answer": "by",
+      "options": [
+       "by",
+       "on"
+      ],
+      "text": "The cat sits ___ the window."
+     }
+    },
+    {
+     "en": "A dog is in the van.",
+     "zh": "一隻狗在廂型車裡面。",
+     "zhuyin": "ㄧ ㄓ ㄍㄡˇ ㄗㄞˋ ㄒㄧㄤ ㄒㄧㄥˊ ㄔㄜ ㄌㄧˇ ㄇㄧㄢˋ",
+     "pic": "🐶@🚐",
+     "audio": "sentences/a-dog-is-in-the-van.mp3",
+     "blank": {
+      "answer": "in",
+      "options": [
+       "in",
+       "on",
+       "up"
+      ],
+      "text": "A dog is ___ the van."
+     }
+    },
+    {
+     "en": "A bird is on the umbrella.",
+     "zh": "一隻鳥在雨傘上面。",
+     "zhuyin": "ㄧ ㄓ ㄋㄧㄠˇ ㄗㄞˋ ㄩˇ ㄙㄢˇ ㄕㄤˋ ㄇㄧㄢˋ",
+     "pic": "🐦^☂️",
+     "audio": "sentences/a-bird-is-on-the-umbrella.mp3",
+     "blank": {
+      "answer": "on",
+      "options": [
+       "on",
+       "in",
+       "up"
+      ],
+      "text": "A bird is ___ the umbrella."
+     }
+    },
+    {
+     "en": "The cat is in the box.",
+     "zh": "貓在箱子裡面。",
+     "zhuyin": "ㄇㄠ ㄗㄞˋ ㄒㄧㄤ ˙ㄗ ㄌㄧˇ ㄇㄧㄢˋ",
+     "pic": "🐱@📦",
+     "audio": "sentences/the-cat-is-in-the-box.mp3",
+     "blank": {
+      "answer": "in",
+      "options": [
+       "in",
+       "on",
+       "under"
+      ],
+      "text": "The cat is ___ the box."
+     }
+    },
+    {
+     "en": "The ball is on the bed.",
+     "zh": "球在床上面。",
+     "zhuyin": "ㄑㄧㄡˊ ㄗㄞˋ ㄔㄨㄤˊ ㄕㄤˋ ㄇㄧㄢˋ",
+     "pic": "⚽^🛏️",
+     "audio": "sentences/the-ball-is-on-the-bed.mp3",
+     "blank": {
+      "answer": "on",
+      "options": [
+       "on",
+       "in",
+       "under"
+      ],
+      "text": "The ball is ___ the bed."
+     }
+    },
+    {
+     "en": "The dog is under the chair.",
+     "zh": "狗在椅子下面。",
+     "zhuyin": "ㄍㄡˇ ㄗㄞˋ ㄧˇ ˙ㄗ ㄒㄧㄚˋ ㄇㄧㄢˋ",
+     "pic": "🐶_🪑",
+     "audio": "sentences/the-dog-is-under-the-chair.mp3",
+     "blank": {
+      "answer": "under",
+      "options": [
+       "under",
+       "in",
+       "on"
+      ],
+      "text": "The dog is ___ the chair."
+     }
+    },
+    {
+     "en": "The bird is on the tree.",
+     "zh": "鳥在樹上面。",
+     "zhuyin": "ㄋㄧㄠˇ ㄗㄞˋ ㄕㄨˋ ㄕㄤˋ ㄇㄧㄢˋ",
+     "pic": "🐦^🌳",
+     "audio": "sentences/the-bird-is-on-the-tree.mp3",
+     "blank": {
+      "answer": "on",
+      "options": [
+       "on",
+       "in",
+       "under"
+      ],
+      "text": "The bird is ___ the tree."
+     }
+    },
+    {
+     "en": "The fish is in the bowl.",
+     "zh": "魚在碗裡面。",
+     "zhuyin": "ㄩˊ ㄗㄞˋ ㄨㄢˇ ㄌㄧˇ ㄇㄧㄢˋ",
+     "pic": "🐟@🥣",
+     "audio": "sentences/the-fish-is-in-the-bowl.mp3",
+     "blank": {
+      "answer": "in",
+      "options": [
+       "in",
+       "on",
+       "under"
+      ],
+      "text": "The fish is ___ the bowl."
+     }
+    },
+    {
+     "en": "The shoes are under the bed.",
+     "zh": "鞋子在床下面。",
+     "zhuyin": "ㄒㄧㄝˊ ˙ㄗ ㄗㄞˋ ㄔㄨㄤˊ ㄒㄧㄚˋ ㄇㄧㄢˋ",
+     "pic": "👟_🛏️",
+     "audio": "sentences/the-shoes-are-under-the-bed.mp3",
+     "blank": {
+      "answer": "under",
+      "options": [
+       "under",
+       "in",
+       "on"
+      ],
+      "text": "The shoes are ___ the bed."
+     }
+    },
+    {
+     "en": "The cup is on the box.",
+     "zh": "杯子在箱子上面。",
+     "zhuyin": "ㄅㄟ ˙ㄗ ㄗㄞˋ ㄒㄧㄤ ˙ㄗ ㄕㄤˋ ㄇㄧㄢˋ",
+     "pic": "☕^📦",
+     "audio": "sentences/the-cup-is-on-the-box.mp3",
+     "blank": {
+      "answer": "on",
+      "options": [
+       "on",
+       "in",
+       "under"
+      ],
+      "text": "The cup is ___ the box."
+     }
+    },
+    {
+     "en": "The toy is in the bag.",
+     "zh": "玩具在書包裡面。",
+     "zhuyin": "ㄨㄢˊ ㄐㄩˋ ㄗㄞˋ ㄕㄨ ㄅㄠ ㄌㄧˇ ㄇㄧㄢˋ",
+     "pic": "🧸@🎒",
+     "audio": "sentences/the-toy-is-in-the-bag.mp3",
+     "blank": {
+      "answer": "in",
+      "options": [
+       "in",
+       "on",
+       "under"
+      ],
+      "text": "The toy is ___ the bag."
+     }
+    }
+   ]
+  },
+  {
    "id": "do-you-like",
    "emoji": "🤔",
    "zh": "你喜歡嗎",

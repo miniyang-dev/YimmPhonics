@@ -3,7 +3,13 @@ import Emoji from '../Emoji';
 import { useEffect, useState } from 'react';
 import { getGrade, getProfile, type VocabMode } from '../lib/storage';
 import { showAllWords, themesFor } from '../lib/grades';
-import { SET_SIZE, loadThemes, loadVocab, setCount, themeKey, type Theme, type VocabWord } from '../lib/vocab';
+import { SET_SIZE, loadVocab, packsFor, setCount, themeKey, type Theme, type VocabWord } from '../lib/vocab';
+
+const TITLE: Record<VocabMode, { icon: string; zh: string; zhuyin: string }> = {
+  listen: { icon: '👂', zh: '聽音選字', zhuyin: 'ㄊㄧㄥ ㄧㄣ ㄒㄩㄢˇ ㄗˋ' },
+  cards: { icon: '📖', zh: '單字', zhuyin: 'ㄉㄢ ㄗˋ' },
+  spell: { icon: '🔡', zh: '補字母', zhuyin: 'ㄅㄨˇ ㄗˋ ㄇㄨˇ' },
+};
 
 const PAGE = 12;
 /**
@@ -34,14 +40,15 @@ export default function VocabSets({
   const [page, setPage] = useState<number | null>(null);
 
   useEffect(() => {
-    void Promise.all([loadVocab(), loadThemes()]).then(([all, themes]) => setData({ all, themes }));
-  }, []);
+    void Promise.all([loadVocab(), packsFor(mode)]).then(([all, themes]) => setData({ all, themes }));
+  }, [mode]);
 
   if (!data) return <div className="screen center"><Emoji e="⏳" /></div>;
   const grade = getGrade(avatar);
   const all = data.all;
-  const themes = themesFor(data.themes, grade);
-  const allowAll = showAllWords(grade);
+  // 補字母有自己的題庫，不分年級，也沒有「全部」
+  const themes = mode === 'spell' ? data.themes : themesFor(data.themes, grade);
+  const allowAll = mode !== 'spell' && showAllWords(grade);
 
   const showThemes = (tab === 'themes' || !allowAll) && themes.length > 0;
   const total = showThemes ? themes.length : setCount(all.length);
@@ -63,12 +70,8 @@ export default function VocabSets({
           <Emoji e="🏠" />
         </button>
         <div className="page-title">
-          <span className="emoji"><Emoji e={mode === 'listen' ? '👂' : '📖'} /></span>
-          {mode === 'listen' ? (
-            <Zhuyin text="聽音選字" zhuyin="ㄊㄧㄥ ㄧㄣ ㄒㄩㄢˇ ㄗˋ" />
-          ) : (
-            <Zhuyin text="單字" zhuyin="ㄉㄢ ㄗˋ" />
-          )}
+          <span className="emoji"><Emoji e={TITLE[mode].icon} /></span>
+          <Zhuyin text={TITLE[mode].zh} zhuyin={TITLE[mode].zhuyin} />
         </div>
         {themes.length > 0 && allowAll && (
           <div className="seg" role="tablist" aria-label="要練哪一種">

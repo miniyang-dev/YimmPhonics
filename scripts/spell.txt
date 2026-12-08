@@ -1,0 +1,29 @@
+# 補字母（看中文和圖，聽發音，選出挖掉的那個母音）的題庫。
+# 「@ 代號 | 圖 | 名稱」開一包，下面列字，一包 6～10 個。代號是存星星用的，定了就不要改。
+# 字要在詞庫（src/data/vocab.json）裡；詞庫沒有、或詞庫的中文不合適的，寫「wig=假髮」自己給中文（這種字不配圖、不進錯字本）。
+# 改完跑 node scripts/build-spell.mjs。
+#
+# 依母音分包。每包第一行是安親班週考出現過的字（2026-11-23～12-07；Sounds Great 2、Phonics Show 1、Our World 1），
+# 第二行是從詞庫挑的同一個母音的字（延伸練習，不是課本或考卷的內容）。
+
+@ short-a | 🍎 | 短音 a
+cat jam fan van
+hat bag map cap bat dad
+@ short-e | 🥚 | 短音 e
+pen bed egg vet=獸醫
+red ten hen leg net wet
+@ short-i1 | 🐷 | 短音 i（一）
+pig rip hit mix sit six lip sip=小口喝 pit fix
+@ short-i2 | 🐟 | 短音 i（二）
+rib bib=圍兜 lid kid wig=假髮 big win fin=魚鰭
+pin dig
+@ short-o | 🦊 | 短音 o
+fox box top=陀螺 doll sock
+dog hot pot mop frog
+@ short-u | 🚌 | 短音 u
+sun
+bus cup bug run cut nut mud hug duck
+@ toys | 🧸 | 玩具
+robot puzzle bear teddy=泰迪熊 bike truck train ball kite toy
+@ more | 🦓 | 更多的字
+toe soap tiger zoo zebra yellow umbrella wolf

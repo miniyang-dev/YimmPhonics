@@ -29,7 +29,7 @@ export type Pattern = { id: string; emoji: string; zh: string; zhuyin: string; g
  *   build  句子積木：看圖和中文，把單字照順序排好（有問有答的只排回答）
  *   blank  選字填空：看圖，從幾個字裡選出空格裡的字
  *   qa     看圖選回答：念問句，從幾個回答裡選出跟圖對得上的
- * 1-2 年級的句型只有前兩種。
+ * 1-2 年級的句型平常只有前兩種；有填空的那幾包（小字練習）以選字填空為主。
  */
 export type SentenceKind = 'listen' | 'build' | 'blank' | 'qa';
 export type SentenceQuestion = { kind: SentenceKind; item: SentenceItem; pattern: Pattern };
@@ -85,7 +85,12 @@ function canDo(kind: SentenceKind, item: SentenceItem, pattern: Pattern): boolea
 
 /** 出一輪題目：句子隨機挑，題型輪流出（這一句不能出某種題型就換下一種） */
 export function buildRound(pattern: Pattern): SentenceQuestion[] {
-  const kinds: SentenceKind[] = pattern.grade === 1 ? ['listen', 'build'] : ['listen', 'build', 'blank', 'qa'];
+  const kinds: SentenceKind[] =
+    pattern.grade > 1
+      ? ['listen', 'build', 'blank', 'qa']
+      : pattern.items.some((it) => it.blank)
+        ? ['blank', 'listen', 'blank', 'build'] // 小字練習那幾包：一半以上出填空
+        : ['listen', 'build'];
   const start = Math.floor(Math.random() * kinds.length);
   return shuffle(pattern.items)
     .slice(0, ROUND_SIZE)

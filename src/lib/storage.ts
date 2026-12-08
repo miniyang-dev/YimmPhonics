@@ -2,7 +2,8 @@
 import { DEFAULT_GRADE, isGrade, type Grade } from './grades';
 
 export type SoundStat = { seen: number; correct: number };
-export type VocabMode = 'listen' | 'cards';
+/** spell＝補字母（看中文、聽發音，選出挖掉的母音） */
+export type VocabMode = 'listen' | 'cards' | 'spell';
 export type Slot = 'hat' | 'item' | 'pal' | 'bg';
 export type Profile = {
   /** 發音關卡的星星：音的代號 → 星星數 */

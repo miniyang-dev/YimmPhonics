@@ -5,7 +5,7 @@
 #
 # 下面每一行一句：英文 | 中文 | 圖
 #   英文：有問句的寫成「問句? 回答.」（問號後面接回答），會拆成問和答兩段。
-#         [an/a] 表示「選字填空」的空格：第一個是答案，後面是錯的選項（只在 3-4、5-6 年級的句型用）。
+#         [an/a] 表示「選字填空」的空格：第一個是答案，後面是錯的選項（1-2 年級只有「小字練習」那幾包用）。
 #   中文：用空格分詞（只用來算注音，畫面上不會出現空格），「箱子」這種詞的「子」才會是輕聲。
 #   圖：表情符號。可以用空格放好幾個（🐶 👍）；🐱*3 是三隻貓；
 #       A^B 是 A 在 B 上面、A_B 是 A 在 B 下面、A@B 是 A 在 B 裡面。
@@ -118,6 +118,100 @@ Let's read. | 我們 來 看書。 | 📚
 Let's run. | 我們 來 跑步。 | 🏃
 Let's play soccer. | 我們 來 踢 足球。 | ⚽
 Let's go home. | 我們 回家 吧。 | 🏠
+
+# ---------- 小字練習（1-2 年級；依文法點分包） ----------
+# 1-2 年級的句型平常沒有填空；這幾包有，所以會出「選字填空」（看圖和中文選小字，安親班週考的格式）。
+# 每包前半是安親班考卷的原句（2026-11-23～12-07 週考），「# 延伸」以下是照同一個文法點自己出的句子，不是課本或考卷的內容。
+
+@ g-a-the | 🔤 | 一個那個 | 1
+I see [a/the] big dog in the park. | 我 在 公園 裡 看到 一 隻 大 狗。 | 🐕 🌳
+Look at [the/a] map on the desk! | 看 書桌 上 的 那 張 地圖！ | 🗺️
+# 延伸
+I have [a/the] cat. | 我 有 一 隻 貓。 | 🐱
+Look at [the/a] moon! | 看 那 個 月亮！ | 🌙
+She has [an/a] apple. | 她 有 一 顆 蘋果。 | 🍎
+Open [the/a] door. | 打開 那 扇 門。 | 🚪
+I see [a/the] bird. | 我 看到 一 隻 鳥。 | 🐦
+Look at [the/a] big tree! | 看 那 棵 大 樹！ | 🌳
+He has [an/a] egg. | 他 有 一 顆 蛋。 | 🥚
+Close [the/a] window. | 關上 那 扇 窗戶。 | 🪟
+
+@ g-his-her | 👧 | 誰的 | 1
+Sam plays with [his/her] toy car. | 山姆 玩 他 的 玩具車。 | 🚗
+[My/Your] hair is brown. | 我 的 頭髮 是 棕色 的。 | 💇‍♀️
+[Your/My] eyes are blue. | 你 的 眼睛 是 藍色 的。 | 👀
+[His/Her] foot is black. | 他 的 腳 是 黑色 的。 | 🦶
+[Her/His] hands are yellow. | 她 的 手 是 黃色 的。 | 🙌
+# 延伸
+This is [my/your] bag. | 這 是 我 的 書包。 | 🎒
+Is this [your/my] pen? | 這 是 你 的 筆 嗎？ | 🖊️
+Tom likes [his/her] dog. | 湯姆 喜歡 他 的 狗。 | 👦 🐶
+Amy likes [her/his] cat. | 艾咪 喜歡 她 的 貓。 | 👧 🐱
+[His/Her] hat is red. | 他 的 帽子 是 紅色 的。 | 👦 🧢
+[Her/His] dress is pink. | 她 的 洋裝 是 粉紅色 的。 | 👗
+[My/Your] nose is small. | 我 的 鼻子 很 小。 | 👃
+[Your/My] ears are big. | 你 的 耳朵 很 大。 | 👂
+
+@ g-have-has | 🦴 | 有什麼 | 1
+Tom [has/have] a new bag. | 湯姆 有 一 個 新 書包。 | 🎒
+# 延伸
+I [have/has] a kite. | 我 有 一 個 風箏。 | 🪁
+She [has/have] a doll. | 她 有 一 個 洋娃娃。 | 👧 🪆
+He [has/have] a robot. | 他 有 一 個 機器人。 | 👦 🤖
+I [have/has] two eyes. | 我 有 兩 隻 眼睛。 | 👀
+Amy [has/have] a cat. | 艾咪 有 一 隻 貓。 | 🐱
+They [have/has] a dog. | 他們 有 一 隻 狗。 | 🐶
+The dog [has/have] a bone. | 那 隻 狗 有 一 根 骨頭。 | 🦴
+You [have/has] a bike. | 你 有 一 台 腳踏車。 | 🚲
+
+@ g-do-does | 🙋 | 想要嗎 | 1
+[Do/Does] you want a kite? | 你 想要 一 個 風箏 嗎？ | 🪁
+[Does/Do] she want a ball? | 她 想要 一 顆 球 嗎？ | 👧 ⚽
+[Does/Do/Is] he want a robot? | 他 想要 一 個 機器人 嗎？ | 👦 🤖
+Do you want a bike? Yes, I [do/does]. | 你 想要 一 台 腳踏車 嗎？ 是的， 我 想要。 | 🚲 👍
+Do you want a car? No, I [don't/doesn't]. | 你 想要 一 台 汽車 嗎？ 不， 我 不 想要。 | 🚗 👎
+Does she want a top? No, she [doesn't/don't]. | 她 想要 一 個 陀螺 嗎？ 不， 她 不 想要。 | 👧 👎
+# 延伸
+[Do/Does] you like milk? | 你 喜歡 牛奶 嗎？ | 🥛
+[Does/Do] he like cake? | 他 喜歡 蛋糕 嗎？ | 🍰
+[Do/Does] they want a ball? | 他們 想要 一 顆 球 嗎？ | ⚽
+[Does/Do] she have a dog? | 她 有 一 隻 狗 嗎？ | 🐕
+Do you have a cat? Yes, I [do/does]. | 你 有 貓 嗎？ 有， 我 有。 | 🐱 👍
+Does he like fish? No, he [doesn't/don't]. | 他 喜歡 魚 嗎？ 不， 他 不 喜歡。 | 🐟 👎
+Do you want an apple? No, I [don't/doesn't]. | 你 想要 一 顆 蘋果 嗎？ 不， 我 不 想要。 | 🍎 👎
+Does she like bananas? Yes, she [does/do]. | 她 喜歡 香蕉 嗎？ 是的， 她 喜歡。 | 🍌 👍
+
+@ g-is-are | 🧸 | 是不是 | 1
+[Are/Is/Does] these your toys? | 這些 是 你 的 玩具 嗎？ | 🧸 🪀
+Is this your teddy bear? No, it [isn't/aren't/doesn't]. | 這 是 你 的 泰迪熊 嗎？ 不， 它 不 是。 | 🧸 👎
+Are these your toys? Yes, they [are/is/do]. | 這些 是 你 的 玩具 嗎？ 是的， 它們 是。 | 🧸 🪀 👍
+This is my toe. | 這 是 我 的 腳趾。 | 👣
+They are boxes. | 它們 是 盒子。 | 📦*3
+They are yachts. | 它們 是 遊艇。 | ⛵*2
+# 延伸
+This [is/are] my doll. | 這 是 我 的 娃娃。 | 🪆
+These [are/is] my books. | 這些 是 我 的 書。 | 📚
+The cat [is/are] black. | 那 隻 貓 是 黑色 的。 | 🐈‍⬛
+The apples [are/is] red. | 那些 蘋果 是 紅色 的。 | 🍎*3
+[Is/Are] this your ball? | 這 是 你 的 球 嗎？ | ⚽
+[Are/Is] these your shoes? | 這些 是 你 的 鞋子 嗎？ | 👟
+Is this your hat? Yes, it [is/are]. | 這 是 你 的 帽子 嗎？ 是的， 它 是。 | 🎩 👍
+Are these your socks? No, they [aren't/isn't]. | 這些 是 你 的 襪子 嗎？ 不， 它們 不 是。 | 🧦 👎
+
+@ g-place | 📦 | 裡面上面 | 1
+The cat sits [by/on] the window. | 那 隻 貓 坐 在 窗戶 旁邊。 | 🐱 🪟
+A dog is [in/on/up] the van. | 一 隻 狗 在 廂型車 裡面。 | 🐶@🚐
+A bird is [on/in/up] the umbrella. | 一 隻 鳥 在 雨傘 上面。 | 🐦^☂️
+# 延伸
+The cat is [in/on/under] the box. | 貓 在 箱子 裡面。 | 🐱@📦
+The ball is [on/in/under] the bed. | 球 在 床 上面。 | ⚽^🛏️
+The dog is [under/in/on] the chair. | 狗 在 椅子 下面。 | 🐶_🪑
+The bird is [on/in/under] the tree. | 鳥 在 樹 上面。 | 🐦^🌳
+The fish is [in/on/under] the bowl. | 魚 在 碗 裡面。 | 🐟@🥣
+The shoes are [under/in/on] the bed. | 鞋子 在 床 下面。 | 👟_🛏️
+The cup is [on/in/under] the box. | 杯子 在 箱子 上面。 | ☕^📦
+The toy is [in/on/under] the bag. | 玩具 在 書包 裡面。 | 🧸@🎒
+
 
 # ---------- 3-4 年級 ----------
 

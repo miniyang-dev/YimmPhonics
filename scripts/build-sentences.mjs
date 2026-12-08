@@ -71,7 +71,6 @@ lines.forEach((raw, n) => {
   if (brackets.length === 1) {
     const options = brackets[0][1].split('/').map((s) => s.trim());
     if (options.length < 2 || new Set(options).size !== options.length) problems.push(`${where}：空格的選項要至少兩個、不能重複`);
-    if (cur.grade === 1) problems.push(`${where}：1-2 年級的句型不放填空`);
     blank = { answer: options[0], options, text: enRaw.replace(brackets[0][0], '___') };
   }
   const en = enRaw.replace(/\[([^\]/]+)[^\]]*\]/, '$1');

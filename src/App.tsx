@@ -41,7 +41,7 @@ import {
 } from './lib/storage';
 import {
   SET_SIZE,
-  loadThemes,
+  packsFor,
   loadVocab,
   setCount,
   shuffle,
@@ -133,9 +133,9 @@ export default function App() {
 
   /** 玩一個主題包 */
   const startTheme = (mode: VocabMode, id: string) => {
-    withVocab(Promise.all([loadVocab(), loadThemes()]), ([all, allThemes]) => {
-      // 只排這個年級看得到的主題包，「下一包」才不會跑到更高年級
-      const themes = avatar ? themesFor(allThemes, getGrade(avatar)) : allThemes;
+    withVocab(Promise.all([loadVocab(), packsFor(mode)]), ([all, allThemes]) => {
+      // 只排這個年級看得到的主題包，「下一包」才不會跑到更高年級（補字母的題庫不分年級）
+      const themes = avatar && mode !== 'spell' ? themesFor(allThemes, getGrade(avatar)) : allThemes;
       const at = themes.findIndex((t) => t.id === id);
       if (at < 0) return;
       setVocab(all);
@@ -363,7 +363,7 @@ export default function App() {
             const stars = vocabStars(firstTry, total);
             const coins = coinsFor(firstTry, total);
             recordVocabStars(avatar, mode, set, stars);
-            finishRound(coins, mode);
+            finishRound(coins, questOf(mode));
             setScreen({
               name: 'result',
               stars,
@@ -398,7 +398,7 @@ export default function App() {
             const stars = vocabStars(firstTry, total);
             const coins = coinsFor(firstTry, total);
             recordVocabStars(avatar, mode, themeKey(theme.id), stars);
-            finishRound(coins, mode);
+            finishRound(coins, questOf(mode));
             setScreen({
               name: 'result',
               stars,
@@ -474,6 +474,9 @@ export default function App() {
       );
   }
 }
+
+/** 這種單字練習算今日任務的哪一關：補字母是加強練習，不算 */
+const questOf = (mode: VocabMode): QuestKind | undefined => (mode === 'spell' ? undefined : mode);
 
 /** 三種練習：首頁的三張大卡，也是今日任務的三關（各過一關才能開寶箱） */
 const PLAYS: { kind: QuestKind; icon: string; zh: string; zhuyin: string; screen: Screen }[] = [
@@ -596,10 +599,14 @@ function Hub({
             );
           })}
         </div>
-        <div className={'home-extra' + (specialCount > 0 ? ' n3' : '')}>
+        <div className={'home-extra ' + (specialCount > 0 ? 'n4' : 'n3')}>
           <button className="extra-card sentence" onClick={() => onOpen({ name: 'sentenceSets' })} aria-label="句子">
             <span className="emoji"><Emoji e="💬" /></span>
             <Zhuyin text="句子" zhuyin="ㄐㄩˋ ˙ㄗ" />
+          </button>
+          <button className="extra-card spell" onClick={() => onOpen({ name: 'vocabSets', mode: 'spell' })} aria-label="補字母">
+            <span className="emoji"><Emoji e="🔡" /></span>
+            <Zhuyin text="補字母" zhuyin="ㄅㄨˇ ㄗˋ ㄇㄨˇ" />
           </button>
           {specialCount > 0 && (
             <button className="extra-card special" onClick={onSpecial} aria-label={`考前練習：練習指定的 ${specialCount} 個字`}>
