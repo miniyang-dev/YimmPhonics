@@ -3758,3 +3758,27 @@ img.char-body {
 .sentence-picture.quiet:active {
   transform: none;
 }
+
+/* 家長頁：最近 7 天常錯的 */
+.kid-weak {
+  margin-top: 12px;
+  padding: 10px 12px 12px;
+  border-radius: 12px;
+  background: rgba(35, 57, 91, 0.06);
+}
+.kid-weak h4 {
+  margin: 0;
+  font-size: 15px;
+}
+.kid-weak p {
+  margin: 6px 0 0;
+  font-size: 15px;
+  opacity: 0.75;
+}
+.kid-weak .kid-weak-todo {
+  opacity: 1;
+  font-weight: 600;
+}
+.kid-weak dd {
+  overflow-wrap: anywhere;
+}

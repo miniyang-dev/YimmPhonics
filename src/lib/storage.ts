@@ -31,7 +31,14 @@ export type Profile = {
   daily?: { date: string; rounds: number; claimed?: boolean; done?: QuestKind[] };
   /** 最近每天完成幾輪（日期 → 輪數），只留最近 60 天，給家長看 */
   days?: Record<string, number>;
+  /** 最近每天答錯什麼（日期 → 種類 → 代號 → 次數），只留最近 14 天，給家長看「最近常錯什麼」 */
+  slips?: Record<string, Slips>;
 };
+/** w 單字、s 句型（句型代號）、a 發音關卡的音 */
+export type SlipKind = 'w' | 's' | 'a';
+export type Slips = Partial<Record<SlipKind, Record<string, number>>>;
+/** 答錯紀錄留幾天 */
+const SLIP_DAYS = 14;
 
 /** 今日任務要各過一關的三種練習：發音、聽音選字、單字 */
 export type QuestKind = 'phonics' | 'listen' | 'cards';
@@ -320,11 +327,21 @@ function update(avatar: string, fn: (p: Profile) => void) {
   s.profiles[avatar] = p;
   save(s);
 }
+/** 記一次今天答錯的（在 update 裡面用） */
+function addSlip(p: Profile, kind: SlipKind, key: string) {
+  const all = (p.slips ??= {});
+  const t = today();
+  const m = ((all[t] ??= {})[kind] ??= {});
+  m[key] = (m[key] ?? 0) + 1;
+  const keep = Object.keys(all).sort().slice(-SLIP_DAYS);
+  if (keep.length < Object.keys(all).length) p.slips = Object.fromEntries(keep.map((d) => [d, all[d]]));
+}
 export function recordSound(avatar: string, sound: string, correct: boolean) {
   update(avatar, (p) => {
     const st = (p.sounds[sound] ??= { seen: 0, correct: 0 });
     st.seen++;
     if (correct) st.correct++;
+    else addSlip(p, 'a', sound);
   });
 }
 export function recordStars(avatar: string, levelId: string, stars: number) {
@@ -381,6 +398,7 @@ export function recordVocabWrong(avatar: string, word: string, mode: VocabMode) 
     (p.wrong ??= {})[word] = mode;
     const m = (p.misses ??= {});
     m[word] = (m[word] ?? 0) + 1;
+    addSlip(p, 'w', word);
   });
 }
 /** 單字題第一次就答對：從錯字本拿掉 */
@@ -390,10 +408,11 @@ export function clearVocabWrong(avatar: string, word: string) {
     if (p.wrong) delete p.wrong[word];
   });
 }
-/** 句子題答錯：記進錯句本 */
-export function recordSentenceWrong(avatar: string, key: string, kind: string) {
+/** 句子題答錯：記進錯句本；pattern 是這一句的句型代號 */
+export function recordSentenceWrong(avatar: string, key: string, kind: string, pattern: string) {
   update(avatar, (p) => {
     (p.wrongSentences ??= {})[key] = kind;
+    addSlip(p, 's', pattern);
   });
 }
 /** 句子題第一次就答對：從錯句本拿掉 */

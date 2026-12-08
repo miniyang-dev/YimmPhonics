@@ -165,7 +165,7 @@ export default function App() {
     });
   };
   const onSentenceWrong = (q: SentenceQuestion) => {
-    if (avatar) recordSentenceWrong(avatar, wrongKey(q.item), q.kind);
+    if (avatar) recordSentenceWrong(avatar, wrongKey(q.item), q.kind, q.pattern.id);
   };
   const onSentenceRight = (q: SentenceQuestion, firstTry: boolean) => {
     if (avatar && firstTry) clearSentenceWrong(avatar, wrongKey(q.item));

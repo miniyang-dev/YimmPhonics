@@ -7,6 +7,7 @@ import { playSeq, setVolume } from '../lib/audio';
 import { loadPhotoCredits, photoCount, type PhotoCredit } from '../lib/photos';
 import { SPECIAL_MAX, SPECIAL_ROUND, parseSpecial, resolveSpecial, type SpecialWord } from '../lib/special';
 import { loadVocab } from '../lib/vocab';
+import { loadPatterns } from '../lib/sentences';
 import { fileSaveStatus } from '../lib/sync';
 import { familyId } from '../lib/family';
 import { AdminEntry, FamilySection } from './Family';
@@ -33,6 +34,7 @@ import {
   saveVolume,
   today,
   totalStars,
+  type SlipKind,
 } from '../lib/storage';
 
 /** 遊戲的字標（public/logo.svg，scripts/build-logo.mjs 產生） */
@@ -307,6 +309,35 @@ function KidCard({ avatar, onRemove }: { avatar: string; onRemove: () => void })
   // 每個練過的音的答對率，照教的順序排
   const practiced = letters.filter((l) => (p.sounds[l.letter]?.seen ?? 0) > 0);
   const wrongCount = Object.keys(p.wrong ?? {}).length;
+  const wrongSentenceCount = Object.keys(p.wrongSentences ?? {}).length;
+  // 最近 7 天各種題目答錯幾次（多的在前面，各列 5 個）
+  const recent = (kind: SlipKind) => {
+    const sum: Record<string, number> = {};
+    for (const [day, v] of Object.entries(p.slips ?? {})) {
+      if (day < week[0].key) continue;
+      for (const [k, n] of Object.entries(v[kind] ?? {})) sum[k] = (sum[k] ?? 0) + n;
+    }
+    return Object.entries(sum)
+      .sort((x, y) => y[1] - x[1])
+      .slice(0, 5);
+  };
+  const slipPatterns = recent('s');
+  const slipWords = recent('w');
+  const slipSounds = recent('a');
+  const anySlip = slipPatterns.length + slipWords.length + slipSounds.length > 0;
+  // 句型的中文名稱：點開而且有句型要列的時候才載入句子資料
+  const [patternNames, setPatternNames] = useState<Record<string, string>>({});
+  const needNames = expanded && slipPatterns.length > 0;
+  useEffect(() => {
+    if (!needNames) return;
+    let alive = true;
+    void loadPatterns().then((all) => {
+      if (alive) setPatternNames(Object.fromEntries(all.map((x) => [x.id, x.zh])));
+    });
+    return () => {
+      alive = false;
+    };
+  }, [needNames]);
   const gradeLabel = GRADES.find((g) => g.grade === grade)?.label ?? '';
   return (
     <div className={'kid-card' + (expanded ? ' open' : '')}>
@@ -348,6 +379,41 @@ function KidCard({ avatar, onRemove }: { avatar: string; onRemove: () => void })
               </button>
             ))}
           </div>
+          <section className="kid-weak" aria-label="最近 7 天常錯的">
+            <h4>最近 7 天常錯的</h4>
+            {anySlip ? (
+              <dl className="kid-stats">
+                {slipPatterns.length > 0 && (
+                  <>
+                    <dt>句子</dt>
+                    <dd>{slipPatterns.map(([id, n]) => `${patternNames[id] ?? '…'} ×${n}`).join('、')}</dd>
+                  </>
+                )}
+                {slipWords.length > 0 && (
+                  <>
+                    <dt>單字</dt>
+                    <dd className="en">{slipWords.map(([w, n]) => `${w} ×${n}`).join('、')}</dd>
+                  </>
+                )}
+                {slipSounds.length > 0 && (
+                  <>
+                    <dt>發音</dt>
+                    <dd className="en">{slipSounds.map(([snd, n]) => `${showOf(snd)} ×${n}`).join('、')}</dd>
+                  </>
+                )}
+              </dl>
+            ) : (
+              <p>{activeDays ? '沒有記到答錯的題目。' : '這 7 天還沒練習。'}</p>
+            )}
+            {(wrongCount > 0 || wrongSentenceCount > 0) && (
+              <p className="kid-weak-todo">
+                還沒訂正：
+                {[wrongCount > 0 && `錯字本 ${wrongCount} 個字`, wrongSentenceCount > 0 && `錯句本 ${wrongSentenceCount} 句`]
+                  .filter(Boolean)
+                  .join('、')}
+              </p>
+            )}
+          </section>
           <dl className="kid-stats">
             <dt>練習</dt>
             <dd>
@@ -366,9 +432,9 @@ function KidCard({ avatar, onRemove }: { avatar: string; onRemove: () => void })
             <dd>練過 {done(p.vocab?.cards)} 組</dd>
             <dt>補字母</dt>
             <dd>練過 {done(p.vocab?.spell)} 包</dd>
-            <dt>常錯的字</dt>
+            <dt>累計常錯的字</dt>
             <dd className="en">{missed.length ? missed.map(([w, n]) => `${w} ×${n}`).join('、') : '—'}</dd>
-            <dt>弱的音</dt>
+            <dt>累計弱的音</dt>
             <dd className="en">
               {weak.length ? weak.map(([snd, st]) => `${snd}（${st.correct}/${st.seen}）`).join('、') : '—'}
             </dd>

@@ -22,6 +22,20 @@ function mergeDaily(a: Profile['daily'], b: Profile['daily']): Profile['daily'] 
   };
 }
 
+/** 每天答錯的紀錄：同一天同一項取大的（兩邊都有的那幾次不要算兩遍） */
+function mergeSlips(a: Profile['slips'], b: Profile['slips']): Profile['slips'] {
+  if (!a || !b) return a ?? b;
+  const out: NonNullable<Profile['slips']> = {};
+  for (const day of union(Object.keys(a), Object.keys(b)).sort().slice(-14)) {
+    const d: (typeof out)[string] = {};
+    for (const kind of ['w', 's', 'a'] as const) {
+      if (a[day]?.[kind] || b[day]?.[kind]) d[kind] = maxOf(a[day]?.[kind], b[day]?.[kind]);
+    }
+    out[day] = d;
+  }
+  return out;
+}
+
 /** newer 是比較晚改的那一份 */
 function mergeProfile(newer: Profile, older: Profile): Profile {
   const sounds: Profile['sounds'] = { ...older.sounds };
@@ -50,6 +64,7 @@ function mergeProfile(newer: Profile, older: Profile): Profile {
     wrongSentences: { ...(older.wrongSentences ?? {}), ...(newer.wrongSentences ?? {}) },
     daily: mergeDaily(newer.daily, older.daily),
     days: maxOf(newer.days, older.days),
+    slips: mergeSlips(newer.slips, older.slips),
   };
 }
 
