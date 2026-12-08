@@ -6,3 +6,5 @@ smoker oliver billy mike don
 sheffield bob
 # 英式拼法（詞庫已有美式拼法的字）、重複的字
 tyre colour centre theatre programme organisation organise recognise neighbour metre criticise realise jean
+catalogue kilometre humour labour fulfil fax conservative catholic democrat bible
+emphasise

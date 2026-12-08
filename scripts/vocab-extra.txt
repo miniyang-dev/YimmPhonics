@@ -4,6 +4,8 @@
 airplane=飛機 August=八月 bookstore=書店 color=顏色 glasses=眼鏡 glue=膠水 hike=健行 jog=慢跑 mailman=郵差
 math=數學 mop=拖把 puppy=小狗 queen=皇后 quiz=小考 rose=玫瑰 snowy=下雪的 socks=襪子 spider=蜘蛛 Taiwan=台灣
 workbook=習作 yummy=好吃的
+# 美式拼法（字典詞頻裡排進來的是英式拼法，已放進 vocab-block.txt）
+catalog=目錄 kilometer=公里 humor=幽默 labor=勞動 fulfill=實現 fax=傳真
 # 第二級 600 字裡詞庫沒有的（片語用 _ 代替空白）
 a_few=幾個 a_little=一點點 a_lot=很多 badminton=羽毛球 bakery=麵包店 blackboard=黑板 bun=小圓麵包 cell_phone=手機
 cent=一分錢 centimeter=公分 chopsticks=筷子 classmate=同學 comb=梳子 comic=漫畫 couch=長沙發 department_store=百貨公司

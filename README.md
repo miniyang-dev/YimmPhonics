@@ -42,7 +42,7 @@ Within the child's own level, phonics units unlock in order. Units from lower le
 
 - About 5,000 words: about 350 hand-picked words for children first, then the most frequent English words. It covers Taiwan's basic 1,200-word list for primary and junior high school (levels 1 and 2, 600 words each; the level 2 list follows the one published by Donglong Elementary School, Pingtung) and is grouped into themes (numbers, colours, family, body, animals, food, school, weather, feelings, and more).
 - The Chinese meaning of every word has been checked by hand and is shown with Zhuyin. Zhuyin readings (characters with several readings, neutral tones) follow the Ministry of Education Concise Mandarin Dictionary (國語辭典簡編本), falling back to the Revised Mandarin Chinese Dictionary for words it does not list.
-- 651 words have a real photo; most others use an emoji picture.
+- 618 words have a real photo; most others use an emoji picture.
 
 ## For parents
 

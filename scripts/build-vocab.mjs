@@ -252,13 +252,65 @@ for (const [word, zh] of EXTRA) {
 const IPA_FIX = {
   workbook: "'wә:kbuk", this: 'ðis', use: 'ju:z', hungry: "'hʌŋgri", socks: 'sɒks', consider: "kәn'sidә",
   particularly: "pә'tikjulәli", shut: 'ʃʌt', rich: 'ritʃ', God: 'gɒd', guava: "'gwɑ:vә", August: "'ɒ:gәst",
-  Taiwan: "'tai'wɑ:n", grandpa: "'grænpɑ:", kilometre: "'kilә,mi:tә", outsider: ",aut'saidә", beautiful: "'bju:tifәl", bath: 'bæθ', simultaneously: ",siməl'teiniəsli",
+  Taiwan: "'tai'wɑ:n", grandpa: "'grænpɑ:", kilometre: "'kilә,mi:tә", outsider: ",aut'saidә", beautiful: "'bju:tifәl", bath: 'bæθ', fax: 'fæks', simultaneously: ",siməl'teiniəsli",
+};
+// 字典沒有音標的字（複數、片語、少數新字）
+const IPA_EXTRA = {
+  including: "in'klu:diŋ",
+  others: "'ʌðəz",
+  works: "wə:ks",
+  sales: "seilz",
+  thanks: "θæŋks",
+  planning: "'plæniŋ",
+  earlier: "'ə:liə",
+  significantly: "sig'nifikəntli",
+  terms: "tə:mz",
+  remaining: "ri'meiniŋ",
+  proposed: "prə'pəuzd",
+  surprisingly: "sə'praiziŋli",
+  politically: "pə'litikli",
+  willingness: "'wiliŋnis",
+  traditionally: "trə'diʃənəli",
+  estimated: "'estimeitid",
+  workplace: "'wə:kpleis",
+  expected: "ik'spektid",
+  girlfriend: "'gə:lfrend",
+  consistently: "kən'sistəntli",
+  bored: "bɔ:d",
+  associated: "ə'səuʃieitid",
+  website: "'websait",
+  stairs: "stɛəz",
+  workforce: "'wə:kfɔ:s",
+  faster: "'fæstə",
+  wounded: "'wu:ndid",
+  importantly: "im'pɔ:təntli",
+  privately: "'praivitli",
+  puzzled: "'pʌzld",
+  positively: "'pɔzətivli",
+  explicitly: "ik'splisitli",
+  ironically: "ai'rɔnikli",
+  varying: "'vɛəriiŋ",
+  genuinely: "'dʒenjuinli",
+  predominantly: "pri'dɔminəntli",
+  "a few": "ə 'fju:",
+  "a little": "ə 'litl",
+  "a lot": "ə 'lɔt",
+  "cell phone": "'sel fəun",
+  "department store": "di'pɑ:tmənt stɔ:",
+  download: "'daunləud",
+  "elementary school": "eli'mentəri sku:l",
+  fries: "fraiz",
+  "hard-working": "hɑ:d'wə:kiŋ",
+  Internet: "'intənet",
+  "junior high school": "'dʒu:njə hai sku:l",
+  "senior high school": "'si:njə hai sku:l",
 };
 function cleanIpa(word, ipa) {
-  let s = IPA_FIX[word] ?? ipa ?? '';
+  let s = IPA_FIX[word] ?? (ipa || IPA_EXTRA[word]) ?? '';
   s = s.split(/[.,;]\s+|\s*\(\?/)[0]; // 只留第一個讀音（「. 」「, 」「; 」加空白，後面是第二個讀音）
   return s
-    .replace(/\s+/g, '')
+    .replace(/\s+/g, word.includes(' ') ? ' ' : '') // 片語保留字和字之間的空白
+    .trim()
     .replace(/[()]/g, '')
     .replace(/\^/g, 'g')
     .replace(/ɡ/g, 'g')
