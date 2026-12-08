@@ -1,4 +1,4 @@
-import Zhuyin from '../Zhuyin';
+import Zhuyin, { nameLayout } from '../Zhuyin';
 import Emoji from '../Emoji';
 import { useEffect, useState } from 'react';
 import { getGrade, getProfile, type VocabMode } from '../lib/storage';
@@ -99,7 +99,13 @@ export default function VocabSets({
           return (
             <button
               key={theme ? theme.id : i}
-              className={'set-btn' + (theme ? ' theme-btn' + (theme.zh.length >= 4 ? ' long' : '') : '') + (i === next ? ' next' : '')}
+              className={
+                'set-btn' +
+                (theme ? ' theme-btn' + (theme.zh.length >= 4 ? ' long' : '') + (nameLayout(theme.zh).twoLine ? ' two-line' : '') : '') +
+                (i === next ? ' next' : '')
+              }
+              // 名稱太長排成兩行，--n 是一行最多幾個字寬（字的大小照這個算）
+              style={theme ? { ['--n' as string]: nameLayout(theme.zh).n, ['--w' as string]: nameLayout(theme.zh).w } : undefined}
               onClick={() => (theme ? onTheme(theme.id) : onStart(i))}
               aria-label={theme ? `${theme.zh}，${theme.words.length} 個字` : `第 ${i + 1} 組`}
             >

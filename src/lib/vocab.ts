@@ -69,7 +69,7 @@ const SYNONYMS = [
   'market supermarket', 'boat ship', 'cup glass', 'run jog', 'motorcycle scooter', 'waiter waitress',
   'actor actress', 'loud noisy', 'course subject', 'little small', 'big large', 'happy glad', 'sad unhappy',
   'begin start', 'end finish', 'fast quick', 'gift present', 'speak talk', 'say speak', 'hear listen',
-  'country national', 'sofa couch', 'mouse rat', 'laugh smile', 'kid friend', 'beach sea',
+  'country national', 'sofa couch', 'mouse rat', 'laugh smile', 'kid friend', 'beach sea', 'cousin relative',
 ].map((g) => g.split(' '));
 const synonymOf = new Map<string, Set<string>>();
 for (const g of SYNONYMS)

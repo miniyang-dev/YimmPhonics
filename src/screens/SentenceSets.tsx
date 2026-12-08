@@ -1,6 +1,6 @@
 import { useEffect, useState } from 'react';
 import Emoji from '../Emoji';
-import Zhuyin from '../Zhuyin';
+import Zhuyin, { nameLayout } from '../Zhuyin';
 import { getGrade, getProfile } from '../lib/storage';
 import { loadPatterns, patternsFor, sentenceKey, wrongKey, type Pattern } from '../lib/sentences';
 
@@ -78,12 +78,12 @@ export default function SentenceSets({
             className={
               'set-btn theme-btn' +
               (p.zh.length >= 4 ? ' long' : '') +
-              (p.zh.length >= 5 ? ' two-line' : '') +
+              (nameLayout(p.zh).twoLine ? ' two-line' : '') +
               (p === patterns[next] ? ' next' : '')
             }
             onClick={() => onStart(p.id)}
             // 五個字以上排成兩行，字才不會縮得太小；--n 是一行最多幾個字
-            style={{ ['--n' as string]: p.zh.length >= 5 ? Math.ceil(p.zh.length / 2) : p.zh.length }}
+            style={{ ['--n' as string]: nameLayout(p.zh).n, ['--w' as string]: nameLayout(p.zh).w }}
             aria-label={`${p.zh}，${p.items.length} 句`}
           >
             <span className="theme-icon emoji"><Emoji e={p.emoji} /></span>
