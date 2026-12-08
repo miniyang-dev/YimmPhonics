@@ -81,7 +81,7 @@ thanks=謝謝 severe=嚴重的 aside=到旁邊 suspect=懷疑 route=路線 bond=
 planning=規劃 contrast=對比 existing=現有的 truly=真正地 shock=震驚 assumption=假設 constant=不變的
 aircraft=飛機 specialist=專家 fundamental=基本的 earlier=較早的 volume=音量 commission=委員會 dare=敢
 apart=分開 wound=傷口 palace=宮殿 menu=菜單 rope=繩子 deeply=深深地 hurry=趕快
-rat=老鼠 shine=發光 Russia=俄羅斯 preserve=保存 heavily=大量地 lean=靠著 Irish=愛爾蘭的
+rat=大老鼠 shine=發光 Russia=俄羅斯 preserve=保存 heavily=大量地 lean=靠著 Irish=愛爾蘭的
 boot=靴子 urge=催促 provision=供應 construct=建造 native=本地的 tip=尖端 engage=參與
 appointment=預約 frequently=常常 expose=暴露 glance=看一眼 shower=淋浴 limited=有限的 creature=生物
 panel=面板 employment=就業 bend=彎曲 democracy=民主 negative=負面的 unlike=不像 phrase=片語
@@ -256,3 +256,5 @@ scarcely=幾乎不 bass=低音 configuration=設定 icon=圖示 thrive=茁壯 di
 selective=選擇性的 rehearsal=排練 blouse=女用襯衫 convincing=有說服力的 thereafter=之後 embark=上船 innocence=天真
 haunt=常去 valve=閥門 teen=青少年 intake=攝取量 kindness=善良 abnormal=不正常的 cleaning=打掃
 citizenship=公民身分
+# 同一個主題包裡不能有兩個中文一樣的字（選項會有兩個對的答案）
+shop=小店 kid=小朋友 not=不是 out=出去 study=讀書

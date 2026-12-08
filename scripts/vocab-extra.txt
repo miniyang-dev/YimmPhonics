@@ -4,3 +4,11 @@
 airplane=飛機 August=八月 bookstore=書店 color=顏色 glasses=眼鏡 glue=膠水 hike=健行 jog=慢跑 mailman=郵差
 math=數學 mop=拖把 puppy=小狗 queen=皇后 quiz=小考 rose=玫瑰 snowy=下雪的 socks=襪子 spider=蜘蛛 Taiwan=台灣
 workbook=習作 yummy=好吃的
+# 第二級 600 字裡詞庫沒有的（片語用 _ 代替空白）
+a_few=一些 a_little=一點點 a_lot=很多 badminton=羽毛球 bakery=麵包店 blackboard=黑板 bun=小圓麵包 cell_phone=手機
+cent=一分錢 centimeter=公分 chopsticks=筷子 classmate=同學 comb=梳子 comic=漫畫 couch=長沙發 department_store=百貨公司
+download=下載 Easter=復活節 elementary_school=小學 eve=前夕 fries=薯條 fry=油炸 garbage=垃圾 gram=公克 guava=芭樂
+Halloween=萬聖節 hang=掛 hard-working=勤勞的 hippo=河馬 Internet=網路 junior_high_school=國中 kilogram=公斤 metro=捷運
+papaya=木瓜 paste=黏貼 popcorn=爆米花 pumpkin=南瓜 restroom=廁所 scooter=機車 seesaw=蹺蹺板 senior_high_school=高中
+shopkeeper=店老闆 sidewalk=人行道 sore=痠痛的 spaghetti=義大利麵 sports=運動的 surf=衝浪 teenager=青少年 theater=劇院
+trash=垃圾桶 typhoon=颱風 upload=上傳 waitress=女服務生

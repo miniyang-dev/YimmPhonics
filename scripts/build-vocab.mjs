@@ -40,7 +40,8 @@ const EXTRA = readFileSync(join(here, 'vocab-extra.txt'), 'utf8')
   .join(' ')
   .split(/\s+/)
   .filter(Boolean)
-  .map((pair) => pair.split('='));
+  .map((pair) => pair.split('='))
+  .map(([w, zh]) => [w.replace(/_/g, ' '), zh]); // 片語用 _ 代替空白（department_store）
 const kidWords = new Set([...KIDS, ...EXTRA].map(([w]) => w));
 
 /** 讀「英文=內容」格式的清單（vocab-fixes.txt、vocab-emoji.txt） */
@@ -261,12 +262,15 @@ const themeProblems = [];
       const [id, emoji, zh] = line.slice(1).split('|').map((s) => s.trim());
       const zy = zhuyinOf(zh.replace(/[^\p{Script=Han}]/gu, ''));
       if (!zy) themeProblems.push(`主題 ${id} 的名稱取不到注音`);
+      // 星星是照代號存的，代號重複會互相蓋掉
+      if (themes.some((t) => t.id === id)) themeProblems.push(`主題代號 ${id} 重複`);
       cur = { id, emoji, zh, zhuyin: zy ?? '', words: [] };
       themes.push(cur);
       continue;
     }
     for (const pair of line.split(/\s+/)) {
-      const [word, zh] = pair.split('=');
+      const [raw, zh] = pair.split('=');
+      const word = raw.replace(/_/g, ' ');
       const key = word.toLowerCase();
       if (!have.has(key)) {
         themeProblems.push(`${cur.id}: ${word} 不在詞庫裡`);
@@ -285,6 +289,9 @@ const themeProblems = [];
     if (t.words.length < 6 || t.words.length > 10) themeProblems.push(`主題 ${t.id} 有 ${t.words.length} 個字（要 6～10 個）`);
     const zhs = t.words.map((w) => (Array.isArray(w) ? w[1] : have.get(w.toLowerCase())[2]));
     if (new Set(zhs).size < Math.min(3, zhs.length)) themeProblems.push(`主題 ${t.id} 的中文意思太少種，出不了三個選項`);
+    // 同一包裡兩個字中文一樣，選項就會出現兩個對的答案
+    const dupZh = zhs.filter((z, i) => zhs.indexOf(z) !== i);
+    if (dupZh.length) themeProblems.push(`主題 ${t.id} 裡有中文一樣的字：${dupZh.join('、')}`);
   }
   // 學校基本字有沒有都排進主題包
   const school = readFileSync(join(here, 'vocab-school.txt'), 'utf8')
@@ -292,7 +299,8 @@ const themeProblems = [];
     .filter((l) => !l.trim().startsWith('#'))
     .join(' ')
     .split(/\s+/)
-    .filter(Boolean);
+    .filter(Boolean)
+    .map((w) => w.replace(/_/g, ' '));
   const notInVocab = school.filter((w) => !have.has(w.toLowerCase()));
   const notInTheme = school.filter((w) => have.has(w.toLowerCase()) && !used.has(w.toLowerCase()));
   console.log(`主題包 ${themes.length} 包、共 ${used.size} 個字；學校基本字 ${school.length} 個`);

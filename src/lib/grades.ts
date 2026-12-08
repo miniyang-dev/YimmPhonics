@@ -28,7 +28,7 @@ export function unitGrade(unit: number): Grade {
  * 單字主題包屬於哪一級（主題包見 scripts/vocab-themes.txt，用代號對）：
  *   1-2 年級：看得到、摸得到的東西和最基本的動作、心情（約 220 字）
  *   3-4 年級：補齊教育部「國小先學的 600 字」裡比較生活化的部分
- *   5-6 年級：抽象的字、虛詞（a、the、of…）與其他
+ *   5-6 年級：抽象的字、虛詞（a、the、of…），加上第二級 600 字的 65 包（補齊教育部基本 1200 字）
  * 沒列到的新主題包當作 5-6 年級，免得太難的字跑到低年級。
  */
 const THEME_GRADE: Record<string, Grade> = {

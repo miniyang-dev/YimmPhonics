@@ -34,13 +34,13 @@ Parents choose a grade level for each child in the settings: **Grades 1-2**, **G
 |---|---|---|---|
 | Grades 1-2 | Units 1–7: the 26 letter sounds, short vowels, CVC words (cat, pig, sun) | 22 themes, about 220 everyday words: numbers, colours, family, body, animals, fruit, food, school things, clothes, weather, feelings … | 7: greetings, What's this?, colours, How many?, How are you?, I like …, This is my … |
 | Grades 3-4 | Units 8–10: sh / ch / th / ng, magic e (a_e, i_e …), vowel teams (ai, ee, oa …) | 25 more themes, about 460 words in total: meals, days, months, places, sports, jobs, question words … | 8 more: Do you like?, Can you?, Where is?, Who is?, What time?, I have / she has, I want …, the weather |
-| Grades 5-6 | Units 11–12: ar / ur / or / er, ow / oi, air / ear | 14 more themes, about 600 words in total (abstract words and function words such as a, the, of), plus the full 5,000-word list | 6 more: present continuous, there is / there are, past tense, comparatives, jobs, Where are you going? |
+| Grades 5-6 | Units 11–12: ar / ur / or / er, ow / oi, air / ear | 79 more themes, about 1,180 words in total: abstract and function words (a, the, of), plus the whole second level of the basic word list (600 words: more jobs, places, feelings, time words, linking words …), and the full 5,000-word list | 6 more: present continuous, there is / there are, past tense, comparatives, jobs, Where are you going? |
 
 Within the child's own level, phonics units unlock in order. Units from lower levels are always open, so a child who starts at Grades 3-4 does not have to finish the Grades 1-2 units first.
 
 ## Word list
 
-- About 5,000 words: about 350 hand-picked words for children first, then the most frequent English words. It covers the first level (600 words) of Taiwan's basic school word list and is grouped into themes (numbers, colours, family, body, animals, food, school, weather, feelings, and more).
+- About 5,000 words: about 350 hand-picked words for children first, then the most frequent English words. It covers Taiwan's basic 1,200-word list for primary and junior high school (levels 1 and 2, 600 words each; the level 2 list follows the one published by Donglong Elementary School, Pingtung) and is grouped into themes (numbers, colours, family, body, animals, food, school, weather, feelings, and more).
 - The Chinese meaning of every word has been checked by hand and is shown with Zhuyin.
 - 639 words have a real photo; most others use an emoji picture.
 
