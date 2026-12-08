@@ -2861,6 +2861,34 @@ img.char-body {
     font-size: min(3.2vw, 8vh, 36px);
   }
 }
+/* 選項比較長（stomachache、grandma's）：照最長的字數縮字，三個按鈕還是排得下（一個字母約 0.6em 寬） */
+.sentence-side {
+  container-type: inline-size;
+}
+.sentence-side .choices.row[style*='--len'] .choice .letter {
+  font-size: min(1em, calc(((100cqw - 20px) / 3 - 16px) / var(--len) / 0.6));
+}
+/* 手機直放：長句子的積木排成好幾行，格子和積木小一點，整題才放得進一個畫面 */
+@media (orientation: portrait) and (max-width: 599px) {
+  .sentence-line {
+    gap: 4px 8px;
+  }
+  .word-slot {
+    min-width: 44px;
+    min-height: 48px;
+    padding: 2px 8px;
+    font-size: min(7vw, 34px);
+  }
+  .word-tray {
+    gap: 8px;
+  }
+  .word-tile {
+    min-height: 56px;
+    min-width: 56px;
+    padding: 6px 12px;
+    font-size: min(7vw, 34px);
+  }
+}
 /* 手機橫放：畫面很矮，句子題的東西都照高度縮 */
 @media (orientation: landscape) and (max-height: 520px) {
   .play.k-sentence .game {
@@ -2913,6 +2941,19 @@ img.char-body {
     font-size: min(17vh, 68px);
   }
 }
+/* 手機橫放：圖裡有一堆東西（錢幣、蠟燭、好幾根香蕉）的卡片比較寬，縮小一點，三張排成一排才不會超出畫面 */
+@media (orientation: landscape) and (max-height: 520px) {
+  .pic-choices:has(.pic-many) {
+    flex-wrap: nowrap;
+  }
+  .pic-choices:has(.pic-many) .pic-choice {
+    min-width: 0;
+    font-size: min(9vh, 4.2vw, 48px);
+  }
+  .play .sentence-picture:has(.pic-many) {
+    font-size: min(14vh, 56px);
+  }
+}
 /* 主題卡（單字、句子）：裡面的東西不要被壓扁跑出卡片；手機橫放時托盤自己會捲 */
 .menu .theme-btn > * {
   flex-shrink: 0;
@@ -2940,4 +2981,51 @@ img.char-body {
 }
 .theme-btn[style*='--n'] .zhuyin {
   font-size: min(24px, calc((100cqw - 10px) / var(--n) / 1.9));
+}
+/* 五個字以上：排成兩行（每個字約 1.8em 寬，含間距），一行剛好 --n 個字 */
+.theme-btn.two-line .zhuyin {
+  flex-wrap: wrap;
+  justify-content: center;
+  row-gap: 0.15em;
+  max-width: calc(var(--n) * 1.8em);
+}
+/* 句子選單右上的錯句本 */
+.wrong-book {
+  margin-left: auto;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  min-height: 60px;
+  padding: 4px 14px 4px 10px;
+  border-radius: 999px;
+  background: var(--card);
+  box-shadow: 0 5px 0 var(--edge);
+  font-size: 28px;
+}
+.wrong-book .zhuyin {
+  font-size: 22px;
+}
+.wrong-book .review-count {
+  font-size: 18px;
+}
+.wrong-book.empty {
+  background: rgba(255, 255, 255, 0.55);
+  box-shadow: none;
+  cursor: default;
+}
+.wrong-book.empty .review-count {
+  background: #2f9e57;
+}
+.wrong-book:not(.empty):active {
+  transform: translateY(4px);
+}
+/* 有錯句本又有翻頁：窄螢幕時錯句本只留圖示和數字 */
+@media (max-width: 599px) {
+  .wrong-book .zhuyin {
+    display: none;
+  }
+  .wrong-book {
+    padding: 4px 10px;
+    font-size: 24px;
+  }
 }

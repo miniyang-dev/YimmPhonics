@@ -12,7 +12,7 @@ const here = fileURLToPath(new URL('.', import.meta.url));
 const outFile = join(here, '..', 'src', 'data', 'sentences.json');
 const HAN = /\p{Script=Han}/u;
 // 單獨成詞時讀音跟字典第一個讀音不同的字（句尾的「了」是語助詞，念輕聲ㄌㄜ）
-const WORD_READING = { 了: '˙ㄌㄜ' };
+const WORD_READING = { 了: '˙ㄌㄜ', 得: '˙ㄉㄜ', 咳嗽: 'ㄎㄜˊ ㄙㄡˋ' };
 
 /** 音檔檔名：英文小寫、去掉撇號，其他符號換成 -（同一句話共用同一個檔案） */
 const audioOf = (text) =>

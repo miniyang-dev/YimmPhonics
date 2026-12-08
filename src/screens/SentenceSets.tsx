@@ -2,7 +2,7 @@ import { useEffect, useState } from 'react';
 import Emoji from '../Emoji';
 import Zhuyin from '../Zhuyin';
 import { getGrade, getProfile } from '../lib/storage';
-import { loadPatterns, patternsFor, sentenceKey, type Pattern } from '../lib/sentences';
+import { loadPatterns, patternsFor, sentenceKey, wrongKey, type Pattern } from '../lib/sentences';
 
 const PAGE = 12;
 
@@ -11,10 +11,13 @@ export default function SentenceSets({
   avatar,
   onBack,
   onStart,
+  onReview,
 }: {
   avatar: string;
   onBack: () => void;
   onStart: (id: string) => void;
+  /** 錯句本：複習答錯過的句子 */
+  onReview: () => void;
 }) {
   const [all, setAll] = useState<Pattern[] | null>(null);
   const [page, setPage] = useState<number | null>(null);
@@ -24,7 +27,11 @@ export default function SentenceSets({
   if (!all) return <div className="screen center"><Emoji e="⏳" /></div>;
 
   const patterns = patternsFor(all, getGrade(avatar));
-  const stars = getProfile(avatar).sentences ?? {};
+  const profile = getProfile(avatar);
+  const stars = profile.sentences ?? {};
+  // 只算題庫裡還有的句子（句子改過，舊的不算）
+  const known = new Set(all.flatMap((p) => p.items.map(wrongKey)));
+  const wrongCount = Object.keys(profile.wrongSentences ?? {}).filter((k) => known.has(k)).length;
   const got = (p: Pattern) => stars[sentenceKey(p.id)] ?? 0;
   const pages = Math.max(1, Math.ceil(patterns.length / PAGE));
   const next = Math.max(0, patterns.findIndex((p) => got(p) === 0));
@@ -40,6 +47,16 @@ export default function SentenceSets({
           <span className="emoji"><Emoji e="💬" /></span>
           <Zhuyin text="句子" zhuyin="ㄐㄩˋ ˙ㄗ" />
         </div>
+        <button
+          className={'wrong-book' + (wrongCount === 0 ? ' empty' : '')}
+          disabled={wrongCount === 0}
+          onClick={onReview}
+          aria-label={wrongCount > 0 ? `錯句本：複習錯過的句子，還有 ${wrongCount} 句` : '錯句本：現在沒有錯過的句子'}
+        >
+          <span className="emoji"><Emoji e="📕" /></span>
+          <Zhuyin text="錯句本" zhuyin="ㄘㄨㄛˋ ㄐㄩˋ ㄅㄣˇ" />
+          <span className="review-count">{wrongCount > 0 ? wrongCount : '✓'}</span>
+        </button>
         {pages > 1 && (
           <div className="pager">
             <button className="round" disabled={current === 0} onClick={() => setPage(current - 1)} aria-label="上一頁">
@@ -58,9 +75,15 @@ export default function SentenceSets({
         {patterns.slice(current * PAGE, (current + 1) * PAGE).map((p) => (
           <button
             key={p.id}
-            className={'set-btn theme-btn' + (p.zh.length >= 4 ? ' long' : '') + (p === patterns[next] ? ' next' : '')}
+            className={
+              'set-btn theme-btn' +
+              (p.zh.length >= 4 ? ' long' : '') +
+              (p.zh.length >= 5 ? ' two-line' : '') +
+              (p === patterns[next] ? ' next' : '')
+            }
             onClick={() => onStart(p.id)}
-            style={{ ['--n' as string]: [...p.zh].length }}
+            // 五個字以上排成兩行，字才不會縮得太小；--n 是一行最多幾個字
+            style={{ ['--n' as string]: p.zh.length >= 5 ? Math.ceil(p.zh.length / 2) : p.zh.length }}
             aria-label={`${p.zh}，${p.items.length} 句`}
           >
             <span className="theme-icon emoji"><Emoji e={p.emoji} /></span>

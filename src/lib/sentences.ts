@@ -83,6 +83,29 @@ export function buildRound(pattern: Pattern): SentenceQuestion[] {
     });
 }
 
+/** 錯句本的代號：音檔路徑（同一句話在題庫裡只有一個） */
+export const wrongKey = (it: SentenceItem) => it.audio;
+const isKind = (k: string): k is SentenceKind => k in KIND_ICON;
+
+/**
+ * 錯句本複習：每句照當初錯的題型出（那種題型現在出不了就改成聽句選圖），最多一輪的題數。
+ * 句子可能來自不同句型，選項還是從它自己那一包挑。
+ */
+export function buildReview(wrong: Record<string, string>, all: Pattern[]): SentenceQuestion[] {
+  const where = new Map<string, { item: SentenceItem; pattern: Pattern }>();
+  for (const pattern of all) for (const item of pattern.items) where.set(wrongKey(item), { item, pattern });
+  const out: SentenceQuestion[] = [];
+  for (const key of shuffle(Object.keys(wrong))) {
+    const hit = where.get(key);
+    if (!hit) continue;
+    const k = wrong[key];
+    const kind = isKind(k) && canDo(k, hit.item, hit.pattern) ? k : 'listen';
+    out.push({ kind, ...hit });
+    if (out.length >= ROUND_SIZE) break;
+  }
+  return out;
+}
+
 /** 句子積木要排的單字：有問有答的只排回答，標點跟著前一個字 */
 export function wordsToBuild(item: SentenceItem): string[] {
   return (item.a ?? item.en).split(/\s+/).filter(Boolean);

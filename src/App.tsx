@@ -22,6 +22,9 @@ import {
   getProfile,
   getRestAfter,
   recordSentenceStars,
+  recordSentenceWrong,
+  clearSentenceWrong,
+  pruneSentenceWrong,
   getSpecialText,
   getVolume,
   listProfiles,
@@ -54,7 +57,16 @@ import VocabRun, { type VocabItem } from './screens/VocabRun';
 import VocabSets, { type VocabTab } from './screens/VocabSets';
 import { buildSpecialRound, parseSpecial, resolveSpecial } from './lib/special';
 import { themesFor, unitGrade } from './lib/grades';
-import { buildRound, loadPatterns, patternsFor, sentenceKey, type Pattern, type SentenceQuestion } from './lib/sentences';
+import {
+  buildRound,
+  buildReview,
+  loadPatterns,
+  patternsFor,
+  sentenceKey,
+  wrongKey,
+  type Pattern,
+  type SentenceQuestion,
+} from './lib/sentences';
 import SentenceSets from './screens/SentenceSets';
 import SentenceRun from './screens/SentenceRun';
 
@@ -79,6 +91,7 @@ type Screen =
   | { name: 'special'; learn: VocabWord[]; items: VocabItem[]; known: Set<string>; run: number }
   | { name: 'sentenceSets' }
   | { name: 'sentenceRun'; patterns: Pattern[]; at: number; questions: SentenceQuestion[]; run: number }
+  | { name: 'sentenceReview'; questions: SentenceQuestion[]; run: number }
   | { name: 'shop' }
   | { name: 'result'; stars: number; coins: number; back: Screen; replay?: () => void; next?: () => void };
 
@@ -138,6 +151,24 @@ export default function App() {
       if (at < 0) return;
       setScreen({ name: 'sentenceRun', patterns, at, questions: buildRound(patterns[at]), run: ++run.current });
     });
+  };
+
+  /** 錯句本：挑最多一輪的句子，照當初錯的題型再考一次（不分年級：錯過的都要複習） */
+  const startSentenceReview = () => {
+    if (!avatar) return;
+    withVocab(loadPatterns(), (all) => {
+      const keys = new Set(all.flatMap((p) => p.items.map(wrongKey)));
+      pruneSentenceWrong(avatar, (k) => keys.has(k));
+      const questions = buildReview(getProfile(avatar).wrongSentences ?? {}, all);
+      if (questions.length === 0) return;
+      setScreen({ name: 'sentenceReview', questions, run: ++run.current });
+    });
+  };
+  const onSentenceWrong = (q: SentenceQuestion) => {
+    if (avatar) recordSentenceWrong(avatar, wrongKey(q.item), q.kind);
+  };
+  const onSentenceRight = (q: SentenceQuestion, firstTry: boolean) => {
+    if (avatar && firstTry) clearSentenceWrong(avatar, wrongKey(q.item));
   };
 
   /** 從錯字本挑幾個字來複習；每個字照當初錯的題型出，選項從它原本那一組挑 */
@@ -221,7 +252,30 @@ export default function App() {
         <PhonicsLevels avatar={avatar} unit={screen.unit} onBack={() => go({ name: 'phonics' })} onStart={startLevel} />
       );
     case 'sentenceSets':
-      return <SentenceSets avatar={avatar} onBack={hub} onStart={startSentence} />;
+      return <SentenceSets avatar={avatar} onBack={hub} onStart={startSentence} onReview={startSentenceReview} />;
+    case 'sentenceReview':
+      return (
+        <SentenceRun
+          key={screen.run}
+          questions={screen.questions}
+          onExit={() => go({ name: 'sentenceSets' })}
+          onWrong={onSentenceWrong}
+          onRight={onSentenceRight}
+          onFinish={(firstTry, total) => {
+            // 複習錯過的句子：金幣加倍（跟錯字本一樣）
+            const coins = coinsFor(firstTry, total) * 2;
+            finishRound(coins);
+            const left = Object.keys(getProfile(avatar).wrongSentences ?? {}).length;
+            setScreen({
+              name: 'result',
+              stars: vocabStars(firstTry, total),
+              coins,
+              back: { name: 'sentenceSets' },
+              replay: left > 0 ? startSentenceReview : undefined,
+            });
+          }}
+        />
+      );
     case 'sentenceRun': {
       const { patterns, at, questions } = screen;
       const pattern = patterns[at];
@@ -231,6 +285,8 @@ export default function App() {
           key={screen.run}
           questions={questions}
           onExit={() => go({ name: 'sentenceSets' })}
+          onWrong={onSentenceWrong}
+          onRight={onSentenceRight}
           onFinish={(firstTry, total) => {
             const stars = vocabStars(firstTry, total);
             const coins = coinsFor(firstTry, total);

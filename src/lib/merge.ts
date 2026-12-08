@@ -47,6 +47,7 @@ function mergeProfile(newer: Profile, older: Profile): Profile {
     // 錯字本兩邊的字都留：多複習一次沒關係，漏掉才可惜
     wrong: { ...(older.wrong ?? {}), ...(newer.wrong ?? {}) },
     misses: maxOf(newer.misses, older.misses),
+    wrongSentences: { ...(older.wrongSentences ?? {}), ...(newer.wrongSentences ?? {}) },
     daily: mergeDaily(newer.daily, older.daily),
     days: maxOf(newer.days, older.days),
   };

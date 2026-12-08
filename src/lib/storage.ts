@@ -18,6 +18,8 @@ export type Profile = {
   wearing?: Partial<Record<Slot, string>>;
   /** 句子各句型的星星：句型代號 → 星星數 */
   sentences?: Record<string, number>;
+  /** 錯句本：答錯過、還沒在第一次就答對的句子（用音檔路徑當代號）→ 是在哪種題型錯的 */
+  wrongSentences?: Record<string, string>;
   /** 單字模式各組的星星：模式 → 第幾組 → 星星數 */
   vocab?: Partial<Record<VocabMode, Record<string, number>>>;
   /** 錯字本：答錯過、還沒在第一次就答對的單字 → 是在哪個模式錯的 */
@@ -371,6 +373,28 @@ export function clearVocabWrong(avatar: string, word: string) {
   update(avatar, (p) => {
     if (p.wrong) delete p.wrong[word];
   });
+}
+/** 句子題答錯：記進錯句本 */
+export function recordSentenceWrong(avatar: string, key: string, kind: string) {
+  update(avatar, (p) => {
+    (p.wrongSentences ??= {})[key] = kind;
+  });
+}
+/** 句子題第一次就答對：從錯句本拿掉 */
+export function clearSentenceWrong(avatar: string, key: string) {
+  if (!getProfile(avatar).wrongSentences?.[key]) return;
+  update(avatar, (p) => {
+    if (p.wrongSentences) delete p.wrongSentences[key];
+  });
+}
+/** 錯句本裡題庫已經沒有的句子（句子改過後）拿掉 */
+export function pruneSentenceWrong(avatar: string, known: (key: string) => boolean) {
+  const gone = Object.keys(getProfile(avatar).wrongSentences ?? {}).filter((k) => !known(k));
+  if (gone.length > 0) {
+    update(avatar, (p) => {
+      for (const k of gone) delete p.wrongSentences?.[k];
+    });
+  }
 }
 /** 錯字本裡詞庫已經沒有的字（詞庫更新後）拿掉；回傳拿掉幾個 */
 export function pruneVocabWrong(avatar: string, known: (word: string) => boolean): number {

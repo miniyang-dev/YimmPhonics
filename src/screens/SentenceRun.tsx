@@ -21,10 +21,15 @@ type Props = {
   questions: SentenceQuestion[];
   onExit: () => void;
   onFinish: (firstTry: number, total: number) => void;
+  /** 這一題第一次答錯（錯句本用） */
+  onWrong?: (q: SentenceQuestion) => void;
+  /** 這一題答對；firstTry＝一次就對 */
+  onRight?: (q: SentenceQuestion, firstTry: boolean) => void;
 };
+type QProps = { q: SentenceQuestion; onDone: (firstTry: boolean) => void; onMiss: () => void };
 
 /** 一輪句子練習：一包句型、最多 8 題，題型輪流出（見 lib/sentences.ts） */
-export default function SentenceRun({ questions, onExit, onFinish }: Props) {
+export default function SentenceRun({ questions, onExit, onFinish, onWrong, onRight }: Props) {
   const [index, setIndex] = useState(0);
   const firstTries = useRef(0);
   const empty = questions.length === 0;
@@ -36,6 +41,7 @@ export default function SentenceRun({ questions, onExit, onFinish }: Props) {
   const q = questions[index];
   const done = (firstTry: boolean) => {
     if (firstTry) firstTries.current++;
+    onRight?.(q, firstTry);
     if (index + 1 < questions.length) setIndex(index + 1);
     else onFinish(firstTries.current, questions.length);
   };
@@ -54,16 +60,16 @@ export default function SentenceRun({ questions, onExit, onFinish }: Props) {
           <Emoji e={KIND_ICON[q.kind]} />
         </span>
       </header>
-      {q.kind === 'listen' && <ListenPick key={index} q={q} onDone={done} />}
-      {q.kind === 'build' && <Build key={index} q={q} onDone={done} />}
-      {q.kind === 'blank' && <Blank key={index} q={q} onDone={done} />}
-      {q.kind === 'qa' && <Answer key={index} q={q} onDone={done} />}
+      {q.kind === 'listen' && <ListenPick key={index} q={q} onDone={done} onMiss={() => onWrong?.(q)} />}
+      {q.kind === 'build' && <Build key={index} q={q} onDone={done} onMiss={() => onWrong?.(q)} />}
+      {q.kind === 'blank' && <Blank key={index} q={q} onDone={done} onMiss={() => onWrong?.(q)} />}
+      {q.kind === 'qa' && <Answer key={index} q={q} onDone={done} onMiss={() => onWrong?.(q)} />}
     </div>
   );
 }
 
 /** 每一題共用的：自動念題目、答錯晃一下、答對念鼓勵再換下一題 */
-function useQuestion(intro: Clip[], onDone: (firstTry: boolean) => void) {
+function useQuestion(intro: Clip[], onDone: (firstTry: boolean) => void, onMiss: () => void) {
   const [shaking, setShaking] = useState<number | null>(null);
   const [solved, setSolved] = useState(false);
   const firstTry = useRef(true);
@@ -81,6 +87,7 @@ function useQuestion(intro: Clip[], onDone: (firstTry: boolean) => void) {
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, []);
   const miss = (i: number, replay?: Clip[]) => {
+    if (firstTry.current) onMiss();
     firstTry.current = false;
     setShaking(i);
     timers.current.push(window.setTimeout(() => setShaking(null), 500));
@@ -112,13 +119,13 @@ function PictureCard({ item, onClick, showZh = true }: { item: SentenceItem; onC
 }
 
 /** 聽句選圖 */
-function ListenPick({ q, onDone }: { q: SentenceQuestion; onDone: (firstTry: boolean) => void }) {
+function ListenPick({ q, onDone, onMiss }: QProps) {
   const { item, pattern } = q;
   const options = useMemo(
     () => shuffle([item, ...shuffle(distractors(item, pattern)).slice(0, 2)]),
     [item, pattern],
   );
-  const { shaking, solved, miss, win } = useQuestion([fullClip(item)], onDone);
+  const { shaking, solved, miss, win } = useQuestion([fullClip(item)], onDone, onMiss);
   const replay = () => void playSeq([fullClip(item)]);
   return (
     <div className="game">
@@ -142,7 +149,7 @@ function ListenPick({ q, onDone }: { q: SentenceQuestion; onDone: (firstTry: boo
 }
 
 /** 句子積木：照順序點單字（點錯晃一下，不會放進去） */
-function Build({ q, onDone }: { q: SentenceQuestion; onDone: (firstTry: boolean) => void }) {
+function Build({ q, onDone, onMiss }: QProps) {
   const { item } = q;
   const words = useMemo(() => wordsToBuild(item), [item]);
   // 打亂；剛好跟原本一樣就再打亂（只有一個字的除外）
@@ -152,7 +159,7 @@ function Build({ q, onDone }: { q: SentenceQuestion; onDone: (firstTry: boolean)
     return t;
   }, [words]);
   const [placed, setPlaced] = useState<number[]>([]); // tray 的編號，照放進去的順序
-  const { shaking, solved, miss, win } = useQuestion([fullClip(item)], onDone);
+  const { shaking, solved, miss, win } = useQuestion([fullClip(item)], onDone, onMiss);
   const replay = () => void playSeq([fullClip(item)]);
   const pick = (k: number) => {
     if (solved || placed.includes(k)) return;
@@ -192,13 +199,13 @@ function Build({ q, onDone }: { q: SentenceQuestion; onDone: (firstTry: boolean)
 }
 
 /** 選字填空 */
-function Blank({ q, onDone }: { q: SentenceQuestion; onDone: (firstTry: boolean) => void }) {
+function Blank({ q, onDone, onMiss }: QProps) {
   const { item } = q;
   const blank = item.blank!;
   const options = useMemo(() => shuffle(blank.options), [blank]);
   // 空格在回答裡：先念問句；整句都是要填的（I ___ a pencil.）就不念，免得聽到答案
   const intro = item.q ? [questionClip(item)] : [];
-  const { shaking, solved, miss, win } = useQuestion(intro, onDone);
+  const { shaking, solved, miss, win } = useQuestion(intro, onDone, onMiss);
   const [before, after] = blank.text.split('___');
   return (
     <div className="game">
@@ -210,7 +217,7 @@ function Blank({ q, onDone }: { q: SentenceQuestion; onDone: (firstTry: boolean)
         <span className={'blank-box' + (solved ? ' filled' : '')}>{solved ? blank.answer : ' '}</span>
         {after}
       </div>
-      <div className="choices row">
+      <div className="choices row" style={{ ['--len' as string]: Math.max(...blank.options.map((o) => o.length)) }}>
         {options.map((o, i) => (
           <button
             key={o}
@@ -227,10 +234,10 @@ function Blank({ q, onDone }: { q: SentenceQuestion; onDone: (firstTry: boolean)
 }
 
 /** 看圖選回答 */
-function Answer({ q, onDone }: { q: SentenceQuestion; onDone: (firstTry: boolean) => void }) {
+function Answer({ q, onDone, onMiss }: QProps) {
   const { item, pattern } = q;
   const options = useMemo(() => answerOptions(item, pattern), [item, pattern]);
-  const { shaking, solved, miss, win } = useQuestion([questionClip(item)], onDone);
+  const { shaking, solved, miss, win } = useQuestion([questionClip(item)], onDone, onMiss);
   return (
     <div className="game">
       <PictureCard item={item} onClick={() => void playSeq([questionClip(item)])} showZh={false} />

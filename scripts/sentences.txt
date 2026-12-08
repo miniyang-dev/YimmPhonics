@@ -22,6 +22,8 @@ Good night! | 晚安！ | 🌙
 Thank you! | 謝謝 你！ | 🎁
 I'm sorry. | 對不起。 | 🙇
 Happy birthday! | 生日 快樂！ | 🎂
+Merry Christmas! | 聖誕 快樂！ | 🎄
+Happy New Year! | 新年 快樂！ | 🧧
 
 @ what-this | ❓ | 這是什麼 | 1
 What's this? It's a cat. | 這 是 什麼？ 是 一 隻 貓。 | 🐱
@@ -50,6 +52,8 @@ How many birds? Three birds. | 有 幾 隻 鳥？ 三 隻 鳥。 | 🐦*3
 How many ducks? Four ducks. | 有 幾 隻 鴨子？ 四 隻 鴨子。 | 🦆*4
 How many apples? Five apples. | 有 幾 顆 蘋果？ 五 顆 蘋果。 | 🍎*5
 How many eggs? Six eggs. | 有 幾 顆 蛋？ 六 顆 蛋。 | 🥚*6
+How many fish? Seven fish. | 有 幾 條 魚？ 七 條 魚。 | 🐟*7
+How many stars? Eight stars. | 有 幾 顆 星星？ 八 顆 星星。 | ⭐*8
 
 @ feelings | 😊 | 你好嗎 | 1
 How are you? I'm happy. | 你 好 嗎？ 我 很 開心。 | 😊
@@ -60,6 +64,8 @@ How are you? I'm angry. | 你 好 嗎？ 我 很 生氣。 | 😠
 How are you? I'm sick. | 你 好 嗎？ 我 生病 了。 | 🤒
 How are you? I'm fine. | 你 好 嗎？ 我 很 好。 | 👍
 ~ 😊 👍 😋
+How are you? I'm scared. | 你 好 嗎？ 我 很 害怕。 | 😨
+How are you? I'm thirsty. | 你 好 嗎？ 我 口渴 了。 | 🥤
 
 @ like | ❤️ | 我喜歡 | 1
 I like apples. | 我 喜歡 蘋果。 | 🍎
@@ -81,6 +87,36 @@ This is my grandpa. | 這 是 我的 爺爺。 | 👴
 This is my baby. | 這 是 我的 小寶寶。 | 👶
 This is my teacher. | 這 是 我的 老師。 | 🧑‍🏫
 
+@ age | 🎂 | 你幾歲 | 1
+How old are you? I'm three. | 你 幾 歲？ 我 三 歲。 | 🕯️*3
+How old are you? I'm four. | 你 幾 歲？ 我 四 歲。 | 🕯️*4
+How old are you? I'm five. | 你 幾 歲？ 我 五 歲。 | 🕯️*5
+How old are you? I'm six. | 你 幾 歲？ 我 六 歲。 | 🕯️*6
+How old are you? I'm seven. | 你 幾 歲？ 我 七 歲。 | 🕯️*7
+How old are you? I'm eight. | 你 幾 歲？ 我 八 歲。 | 🕯️*8
+How old are you? I'm nine. | 你 幾 歲？ 我 九 歲。 | 🕯️*9
+How old are you? I'm ten. | 你 幾 歲？ 我 十 歲。 | 🕯️*10
+
+@ classroom | 🙋 | 上課用語 | 1
+Stand up. | 起立。 | 🧍
+Sit down. | 坐下。 | 🪑
+Open your book. | 打開 你的 書。 | 📖
+Close your book. | 闔上 你的 書。 | 📕
+Be quiet. | 安靜。 | 🤫
+Raise your hand. | 舉手。 | ✋
+Line up. | 排隊。 | 🚶*3
+Look at me. | 看 我。 | 👀
+
+@ lets | 🙌 | 我們來 | 1
+Let's sing. | 我們 來 唱歌。 | 🎤
+Let's dance. | 我們 來 跳舞。 | 💃
+Let's eat. | 我們 來 吃飯。 | 🍚
+Let's draw. | 我們 來 畫畫。 | 🖍️
+Let's read. | 我們 來 看書。 | 📚
+Let's run. | 我們 來 跑步。 | 🏃
+Let's play soccer. | 我們 來 踢 足球。 | ⚽
+Let's go home. | 我們 回家。 | 🏠
+
 # ---------- 3-4 年級 ----------
 
 @ do-you-like | 🤔 | 你喜歡嗎 | 2
@@ -90,6 +126,8 @@ Do you like pizza? Yes, I [do/am/does]. | 你 喜歡 披薩 嗎？ 是的， 我
 Do you like carrots? No, I [don't/am not/doesn't]. | 你 喜歡 紅蘿蔔 嗎？ 不， 我 不 喜歡。 | 🥕 👎
 Do you like soccer? Yes, I [do/am/does]. | 你 喜歡 足球 嗎？ 是的， 我 喜歡。 | ⚽ 👍
 Do you like bugs? No, I [don't/am not/doesn't]. | 你 喜歡 蟲 嗎？ 不， 我 不 喜歡。 | 🐛 👎
+Do you like cats? Yes, I [do/am/does]. | 你 喜歡 貓 嗎？ 是的， 我 喜歡。 | 🐱 👍
+Do you like spiders? No, I [don't/am not/doesn't]. | 你 喜歡 蜘蛛 嗎？ 不， 我 不 喜歡。 | 🕷️ 👎
 
 @ can | 🏊 | 你會嗎 | 2
 Can you swim? Yes, I [can/do/am]. | 你 會 游泳 嗎？ 會， 我 會。 | 🏊 👍
@@ -98,6 +136,8 @@ Can you sing? Yes, I [can/do/am]. | 你 會 唱歌 嗎？ 會， 我 會。 | �
 Can you fly? No, I [can't/don't/am not]. | 你 會 飛 嗎？ 不會， 我 不會。 | 🪽 👎
 Can you cook? No, I [can't/don't/am not]. | 你 會 煮飯 嗎？ 不會， 我 不會。 | 🍳 👎
 Can you skate? No, I [can't/don't/am not]. | 你 會 溜冰 嗎？ 不會， 我 不會。 | 🛼 👎
+Can you dance? Yes, I [can/do/am]. | 你 會 跳舞 嗎？ 會， 我 會。 | 💃 👍
+Can you drive? No, I [can't/don't/am not]. | 你 會 開車 嗎？ 不 會， 我 不 會。 | 🚗 👎
 
 @ where | 📍 | 在哪裡 | 2
 Where is the cat? It's [on/in/under] the bed. | 貓 在 哪裡？ 在 床 上面。 | 🐱^🛏️
@@ -155,6 +195,55 @@ How's the weather? It's [cold/colds/coldly]. | 天氣 怎麼樣？ 很 冷。 | 
 ~ ☀️ 🥵
 ~ ❄️ 🥶
 
+@ these | 🍌 | 這些是什麼 | 2
+What are these? They're [apples/apple/an apple]. | 這些 是 什麼？ 是 蘋果。 | 🍎*3
+What are these? They're [bananas/banana/a banana]. | 這些 是 什麼？ 是 香蕉。 | 🍌*3
+What are these? They're [pencils/pencil/a pencil]. | 這些 是 什麼？ 是 鉛筆。 | ✏️*3
+What are these? They're [books/book/a book]. | 這些 是 什麼？ 是 書。 | 📖*3
+What are these? They're [cats/cat/a cat]. | 這些 是 什麼？ 是 貓。 | 🐱*3
+What are these? They're [eggs/egg/an egg]. | 這些 是 什麼？ 是 蛋。 | 🥚*3
+What are these? They're [birds/bird/a bird]. | 這些 是 什麼？ 是 鳥。 | 🐦*3
+What are these? They're [balls/ball/a ball]. | 這些 是 什麼？ 是 球。 | ⚽*3
+
+@ how-much | 🪙 | 多少錢 | 2
+How much is the banana? It's one [dollar/dollars/a dollar]. | 香蕉 多少 錢？ 一 塊 錢。 | 🍌 🪙*1
+How much is the pencil? It's [two/four/six] dollars. | 鉛筆 多少 錢？ 兩 塊 錢。 | ✏️ 🪙*2
+How much is the apple? It's [three/five/one] dollars. | 蘋果 多少 錢？ 三 塊 錢。 | 🍎 🪙*3
+How much is the ball? It's [four/two/six] dollars. | 球 多少 錢？ 四 塊 錢。 | ⚽ 🪙*4
+How much is the cake? It's [five/three/one] dollars. | 蛋糕 多少 錢？ 五 塊 錢。 | 🍰 🪙*5
+How much is the book? It's [six/four/two] dollars. | 書 多少 錢？ 六 塊 錢。 | 📖 🪙*6
+How much is the milk? It's [two/three/five] dollars. | 牛奶 多少 錢？ 兩 塊 錢。 | 🥛 🪙*2
+How much is the ice cream? It's [three/six/four] dollars. | 冰淇淋 多少 錢？ 三 塊 錢。 | 🍦 🪙*3
+
+@ whose | 👜 | 這是誰的 | 2
+Whose bag is this? It's my [mom's/mom/moms]. | 這 是 誰 的 包包？ 是 我 媽媽 的。 | 👩 👜
+Whose hat is this? It's my [dad's/dad/dads]. | 這 是 誰 的 帽子？ 是 我 爸爸 的。 | 👨 🎩
+Whose ball is this? It's my [brother's/brother/brothers]. | 這 是 誰 的 球？ 是 我 哥哥 的。 | 👦 ⚽
+Whose doll is this? It's my [sister's/sister/sisters]. | 這 是 誰 的 娃娃？ 是 我 姊姊 的。 | 👧 🧸
+Whose glasses are these? They're my [grandpa's/grandpa/grandpas]. | 這 是 誰 的 眼鏡？ 是 我 爺爺 的。 | 👴 👓
+Whose cup is this? It's my [grandma's/grandma/grandmas]. | 這 是 誰 的 杯子？ 是 我 奶奶 的。 | 👵 ☕
+Whose bottle is this? It's my [baby's/baby/babies]. | 這 是 誰 的 奶瓶？ 是 我 小寶寶 的。 | 👶 🍼
+Whose book is this? It's my [teacher's/teacher/teachers]. | 這 是 誰 的 書？ 是 我 老師 的。 | 🧑‍🏫 📖
+
+@ wrong | 🤒 | 你怎麼了 | 2
+What's wrong? I have a [headache/fever/cold]. | 你 怎麼 了？ 我 頭痛。 | 🤕
+What's wrong? I have a [fever/cold/toothache]. | 你 怎麼 了？ 我 發燒 了。 | 🤒
+What's wrong? I have a [cold/headache/fever]. | 你 怎麼 了？ 我 感冒 了。 | 🤧
+What's wrong? I have a [toothache/stomachache/cough]. | 你 怎麼 了？ 我 牙齒 痛。 | 🦷
+What's wrong? I have a [stomachache/headache/toothache]. | 你 怎麼 了？ 我 肚子 痛。 | 🤢
+What's wrong? I have a [cough/fever/stomachache]. | 你 怎麼 了？ 我 咳嗽。 | 😷
+What's wrong? I hurt my [leg/arm/hand]. | 你 怎麼 了？ 我 的 腳 受傷 了。 | 🦵 🩹
+
+@ go-school | 🚌 | 怎麼去學校 | 2
+How do you go to school? I go to school [by/on/in] bus. | 你 怎麼 去 學校？ 我 搭 公車 去 學校。 | 🚌
+How do you go to school? I go to school [by/on/in] car. | 你 怎麼 去 學校？ 我 坐 車 去 學校。 | 🚗
+How do you go to school? I go to school [by/on/in] bike. | 你 怎麼 去 學校？ 我 騎 腳踏車 去 學校。 | 🚲
+How do you go to school? I go to school [by/on/in] MRT. | 你 怎麼 去 學校？ 我 搭 捷運 去 學校。 | 🚇
+How do you go to school? I go to school [by/on/in] scooter. | 你 怎麼 去 學校？ 我 坐 機車 去 學校。 | 🛵
+How do you go to school? I go to school [by/on/in] train. | 你 怎麼 去 學校？ 我 搭 火車 去 學校。 | 🚆
+How do you go to school? I go to school [on/by/in] foot. | 你 怎麼 去 學校？ 我 走路 去 學校。 | 🚶
+How do you go to school? I go to school [by/on/in] taxi. | 你 怎麼 去 學校？ 我 搭 計程車 去 學校。 | 🚕
+
 # ---------- 5-6 年級 ----------
 
 @ doing | 🏃 | 你在做什麼 | 3
@@ -173,6 +262,8 @@ There [is/are/am] an apple. | 有 一 顆 蘋果。 | 🍎*1
 There [are/is/am] two apples. | 有 兩 顆 蘋果。 | 🍎*2
 There [is/are/am] a bird. | 有 一 隻 鳥。 | 🐦*1
 There [are/is/am] four birds. | 有 四 隻 鳥。 | 🐦*4
+There [is/are/am] a cat. | 有 一 隻 貓。 | 🐱*1
+There [are/is/am] five cats. | 有 五 隻 貓。 | 🐱*5
 
 @ yesterday | ⏪ | 昨天做了什麼 | 3
 What did you do yesterday? I [played/play/plays] soccer. | 你 昨天 做 了 什麼？ 我 踢 足球。 | ⚽
@@ -181,6 +272,8 @@ What did you do yesterday? I [visited/visit/visits] my grandma. | 你 昨天 做
 What did you do yesterday? I [cleaned/clean/cleans] my room. | 你 昨天 做 了 什麼？ 我 打掃 我的 房間。 | 🧹
 What did you do yesterday? I [went/go/goes] to the zoo. | 你 昨天 做 了 什麼？ 我 去 動物園。 | 🦁
 What did you do yesterday? I [ate/eat/eats] pizza. | 你 昨天 做 了 什麼？ 我 吃 披薩。 | 🍕
+What did you do yesterday? I [rode/ride/rides] my bike. | 你 昨天 做 了 什麼？ 我 騎 腳踏車。 | 🚲
+What did you do yesterday? I [swam/swim/swims] in the pool. | 你 昨天 做 了 什麼？ 我 去 游泳池 游泳。 | 🏊
 
 @ compare | 📏 | 比一比 | 3
 The elephant is [bigger/big/biggest] than the dog. | 大象 比 狗 大。 | 🐘 🐶
@@ -189,6 +282,8 @@ The turtle is [slower/slow/slowest] than the rabbit. | 烏龜 比 兔子 慢。 
 The mouse is [smaller/small/smallest] than the cat. | 老鼠 比 貓 小。 | 🐭 🐱
 The snake is [longer/long/longest] than the worm. | 蛇 比 蟲 長。 | 🐍 🪱
 The horse is [faster/fast/fastest] than the pig. | 馬 比 豬 快。 | 🐎 🐷
+The car is [faster/fast/fastest] than the bike. | 汽車 比 腳踏車 快。 | 🚗 🚲
+The whale is [bigger/big/biggest] than the fish. | 鯨魚 比 魚 大。 | 🐋 🐟
 
 @ want-to-be | 🧑‍🚀 | 長大想做什麼 | 3
 What do you want to be? I want to be [a/an/two] doctor. | 你 長大 想 做 什麼？ 我 想 當 醫生。 | 🧑‍⚕️
@@ -206,3 +301,55 @@ Where are you going? I'm going [to/at/in] the library. | 你 要 去 哪裡？ �
 Where are you going? I'm going [to/at/in] the beach. | 你 要 去 哪裡？ 我 要 去 海邊。 | 🏖️
 Where are you going? I'm going [to/at/in] the hospital. | 你 要 去 哪裡？ 我 要 去 醫院。 | 🏥
 Where are you going? I'm going [to/at/in] the supermarket. | 你 要 去 哪裡？ 我 要 去 超市。 | 🛒
+Where are you going? I'm going [to/at/in] the zoo. | 你 要 去 哪裡？ 我 要 去 動物園。 | 🦁
+Where are you going? I'm going [to/at/in] the post office. | 你 要 去 哪裡？ 我 要 去 郵局。 | 🏤
+
+@ did-you | ✔️ | 你有沒有 | 3
+Did you play basketball? Yes, I [did/do/does]. | 你 有 打 籃球 嗎？ 有， 我 有。 | 🏀 👍
+Did you watch TV? No, I [didn't/don't/doesn't]. | 你 有 看 電視 嗎？ 沒有， 我 沒有。 | 📺 👎
+Did you do your homework? Yes, I [did/do/does]. | 你 有 寫 功課 嗎？ 有， 我 有。 | 📝 👍
+Did you eat breakfast? Yes, I [did/do/does]. | 你 有 吃 早餐 嗎？ 有， 我 有。 | 🍳 👍
+Did you go to the park? No, I [didn't/don't/doesn't]. | 你 有 去 公園 嗎？ 沒有， 我 沒有。 | 🏞️ 👎
+Did you clean your room? Yes, I [did/do/does]. | 你 有 打掃 房間 嗎？ 有， 我 有。 | 🧹 👍
+Did you read a book? No, I [didn't/don't/doesn't]. | 你 有 看書 嗎？ 沒有， 我 沒有。 | 📖 👎
+Did you brush your teeth? Yes, I [did/do/does]. | 你 有 刷牙 嗎？ 有， 我 有。 | 🪥 👍
+
+@ going-to | 🗓️ | 明天要做什麼 | 3
+What are you going to do tomorrow? I'm going to [swim/swims/swimming]. | 你 明天 要 做 什麼？ 我 要 去 游泳。 | 🏊
+What are you going to do tomorrow? I'm going to [watch/watches/watching] a movie. | 你 明天 要 做 什麼？ 我 要 去 看 電影。 | 🍿
+What are you going to do tomorrow? I'm going to [play/plays/playing] tennis. | 你 明天 要 做 什麼？ 我 要 去 打 網球。 | 🎾
+What are you going to do tomorrow? I'm going to [fly/flies/flying] a kite. | 你 明天 要 做 什麼？ 我 要 去 放 風箏。 | 🪁
+What are you going to do tomorrow? I'm going to [go/goes/going] shopping. | 你 明天 要 做 什麼？ 我 要 去 買 東西。 | 🛍️
+What are you going to do tomorrow? I'm going to [bake/bakes/baking] a cake. | 你 明天 要 做 什麼？ 我 要 烤 蛋糕。 | 🎂
+What are you going to do tomorrow? I'm going to [go/goes/going] camping. | 你 明天 要 做 什麼？ 我 要 去 露營。 | ⛺
+What are you going to do tomorrow? I'm going to [visit/visits/visiting] my aunt. | 你 明天 要 做 什麼？ 我 要 去 看 阿姨。 | 👩 🏠
+
+@ should | ☝️ | 應該和不應該 | 3
+You should [wash/washes/washing] your hands. | 你 應該 洗手。 | 🧼
+You should [go/goes/going] to bed early. | 你 應該 早點 睡覺。 | 🛏️
+You should [drink/drinks/drinking] more water. | 你 應該 多 喝 水。 | 💧
+You should [brush/brushes/brushing] your teeth. | 你 應該 刷牙。 | 🪥
+You should [eat/eats/eating] vegetables. | 你 應該 吃 蔬菜。 | 🥦
+You should [wear/wears/wearing] a helmet. | 你 應該 戴 安全帽。 | ⛑️
+You [shouldn't/should/don't] run in the classroom. | 你 不 應該 在 教室 裡 跑步。 | 🏃 🚫
+You [shouldn't/should/don't] eat too much candy. | 你 不 應該 吃 太多 糖果。 | 🍬 🚫
+
+@ superlative | 🏆 | 最大最小 | 3
+The giraffe is the [tallest/taller/tall] animal. | 長頸鹿 是 最 高 的 動物。 | 🦒
+The cheetah is the [fastest/faster/fast] animal. | 獵豹 是 跑 得 最 快 的 動物。 | 🐆
+The whale is the [biggest/bigger/big] animal. | 鯨魚 是 最 大 的 動物。 | 🐋
+The mouse is the [smallest/smaller/small] animal. | 老鼠 是 最 小 的 動物。 | 🐭
+The turtle is the [slowest/slower/slow] animal. | 烏龜 是 最 慢 的 動物。 | 🐢
+The snake is the [longest/longer/long] animal. | 蛇 是 最 長 的 動物。 | 🐍
+Summer is the [hottest/hotter/hot] season. | 夏天 是 最 熱 的 季節。 | ☀️
+Winter is the [coldest/colder/cold] season. | 冬天 是 最 冷 的 季節。 | ❄️
+
+@ can-i | 🙋‍♀️ | 我可以嗎 | 3
+Can I open the window? Sure, you [can/can't/do]. | 我 可以 開 窗戶 嗎？ 當然， 可以。 | 🪟 👍
+Can I watch TV? Sorry, you [can't/can/don't]. | 我 可以 看 電視 嗎？ 對不起， 不 可以。 | 📺 👎
+Can I use your eraser? Sure, you [can/can't/do]. | 我 可以 用 你的 橡皮擦 嗎？ 當然， 可以。 | 🧽 👍
+Can I eat some candy? Sorry, you [can't/can/don't]. | 我 可以 吃 糖果 嗎？ 對不起， 不 可以。 | 🍬 👎
+Can I play outside? Sure, you [can/can't/do]. | 我 可以 去 外面 玩 嗎？ 當然， 可以。 | ⚽ 👍
+Can I go to the restroom? Sure, you [can/can't/do]. | 我 可以 去 廁所 嗎？ 當然， 可以。 | 🚻 👍
+Can I have some cake? Sorry, you [can't/can/don't]. | 我 可以 吃 蛋糕 嗎？ 對不起， 不 可以。 | 🍰 👎
+Can I play video games? Sorry, you [can't/can/don't]. | 我 可以 玩 電動 嗎？ 對不起， 不 可以。 | 🎮 👎
