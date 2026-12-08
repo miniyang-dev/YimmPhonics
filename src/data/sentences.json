@@ -847,6 +847,558 @@
    ]
   },
   {
+   "id": "what-this2",
+   "emoji": "🎒",
+   "zh": "這是什麼（二）",
+   "zhuyin": "ㄓㄜˋ ㄕˋ ㄕㄣˊ ˙ㄇㄜ ㄦˋ",
+   "grade": 1,
+   "items": [
+    {
+     "en": "What's this? It's a pencil.",
+     "zh": "這是什麼？是一枝鉛筆。",
+     "zhuyin": "ㄓㄜˋ ㄕˋ ㄕㄣˊ ˙ㄇㄜ ㄕˋ ㄧ ㄓ ㄑㄧㄢ ㄅㄧˇ",
+     "pic": "✏️",
+     "audio": "sentences/whats-this-its-a-pencil.mp3",
+     "q": "What's this?",
+     "a": "It's a pencil.",
+     "qAudio": "sentences/whats-this.mp3",
+     "aAudio": "sentences/its-a-pencil.mp3"
+    },
+    {
+     "en": "What's this? It's a ruler.",
+     "zh": "這是什麼？是一把尺。",
+     "zhuyin": "ㄓㄜˋ ㄕˋ ㄕㄣˊ ˙ㄇㄜ ㄕˋ ㄧ ㄅㄚˇ ㄔˇ",
+     "pic": "📏",
+     "audio": "sentences/whats-this-its-a-ruler.mp3",
+     "q": "What's this?",
+     "a": "It's a ruler.",
+     "qAudio": "sentences/whats-this.mp3",
+     "aAudio": "sentences/its-a-ruler.mp3"
+    },
+    {
+     "en": "What's this? It's a bag.",
+     "zh": "這是什麼？是一個書包。",
+     "zhuyin": "ㄓㄜˋ ㄕˋ ㄕㄣˊ ˙ㄇㄜ ㄕˋ ㄧ ㄍㄜˋ ㄕㄨ ㄅㄠ",
+     "pic": "🎒",
+     "audio": "sentences/whats-this-its-a-bag.mp3",
+     "q": "What's this?",
+     "a": "It's a bag.",
+     "qAudio": "sentences/whats-this.mp3",
+     "aAudio": "sentences/its-a-bag.mp3"
+    },
+    {
+     "en": "What's this? It's a chair.",
+     "zh": "這是什麼？是一張椅子。",
+     "zhuyin": "ㄓㄜˋ ㄕˋ ㄕㄣˊ ˙ㄇㄜ ㄕˋ ㄧ ㄓㄤ ㄧˇ ˙ㄗ",
+     "pic": "🪑",
+     "audio": "sentences/whats-this-its-a-chair.mp3",
+     "q": "What's this?",
+     "a": "It's a chair.",
+     "qAudio": "sentences/whats-this.mp3",
+     "aAudio": "sentences/its-a-chair.mp3"
+    },
+    {
+     "en": "What's this? It's a clock.",
+     "zh": "這是什麼？是一個時鐘。",
+     "zhuyin": "ㄓㄜˋ ㄕˋ ㄕㄣˊ ˙ㄇㄜ ㄕˋ ㄧ ㄍㄜˋ ㄕˊ ㄓㄨㄥ",
+     "pic": "🕰️",
+     "audio": "sentences/whats-this-its-a-clock.mp3",
+     "q": "What's this?",
+     "a": "It's a clock.",
+     "qAudio": "sentences/whats-this.mp3",
+     "aAudio": "sentences/its-a-clock.mp3"
+    },
+    {
+     "en": "What's this? It's a ball.",
+     "zh": "這是什麼？是一顆球。",
+     "zhuyin": "ㄓㄜˋ ㄕˋ ㄕㄣˊ ˙ㄇㄜ ㄕˋ ㄧ ㄎㄜ ㄑㄧㄡˊ",
+     "pic": "⚽",
+     "audio": "sentences/whats-this-its-a-ball.mp3",
+     "q": "What's this?",
+     "a": "It's a ball.",
+     "qAudio": "sentences/whats-this.mp3",
+     "aAudio": "sentences/its-a-ball.mp3"
+    },
+    {
+     "en": "What's this? It's an umbrella.",
+     "zh": "這是什麼？是一把雨傘。",
+     "zhuyin": "ㄓㄜˋ ㄕˋ ㄕㄣˊ ˙ㄇㄜ ㄕˋ ㄧ ㄅㄚˇ ㄩˇ ㄙㄢˇ",
+     "pic": "☂️",
+     "audio": "sentences/whats-this-its-an-umbrella.mp3",
+     "q": "What's this?",
+     "a": "It's an umbrella.",
+     "qAudio": "sentences/whats-this.mp3",
+     "aAudio": "sentences/its-an-umbrella.mp3"
+    },
+    {
+     "en": "What's this? It's an orange.",
+     "zh": "這是什麼？是一顆柳丁。",
+     "zhuyin": "ㄓㄜˋ ㄕˋ ㄕㄣˊ ˙ㄇㄜ ㄕˋ ㄧ ㄎㄜ ㄌㄧㄡˇ ㄉㄧㄥ",
+     "pic": "🍊",
+     "audio": "sentences/whats-this-its-an-orange.mp3",
+     "q": "What's this?",
+     "a": "It's an orange.",
+     "qAudio": "sentences/whats-this.mp3",
+     "aAudio": "sentences/its-an-orange.mp3"
+    }
+   ]
+  },
+  {
+   "id": "body-moves",
+   "emoji": "👃",
+   "zh": "動動身體",
+   "zhuyin": "ㄉㄨㄥˋ ㄉㄨㄥˋ ㄕㄣ ㄊㄧˇ",
+   "grade": 1,
+   "items": [
+    {
+     "en": "Touch your nose.",
+     "zh": "摸你的鼻子。",
+     "zhuyin": "ㄇㄛ ㄋㄧˇ ˙ㄉㄜ ㄅㄧˊ ˙ㄗ",
+     "pic": "👃",
+     "audio": "sentences/touch-your-nose.mp3"
+    },
+    {
+     "en": "Touch your ears.",
+     "zh": "摸你的耳朵。",
+     "zhuyin": "ㄇㄛ ㄋㄧˇ ˙ㄉㄜ ㄦˇ ㄉㄨㄛˇ",
+     "pic": "👂",
+     "audio": "sentences/touch-your-ears.mp3"
+    },
+    {
+     "en": "Touch your head.",
+     "zh": "摸你的頭。",
+     "zhuyin": "ㄇㄛ ㄋㄧˇ ˙ㄉㄜ ㄊㄡˊ",
+     "pic": "🙆",
+     "audio": "sentences/touch-your-head.mp3"
+    },
+    {
+     "en": "Clap your hands.",
+     "zh": "拍拍手。",
+     "zhuyin": "ㄆㄞ ㄆㄞ ㄕㄡˇ",
+     "pic": "👏",
+     "audio": "sentences/clap-your-hands.mp3"
+    },
+    {
+     "en": "Stamp your feet.",
+     "zh": "跺跺腳。",
+     "zhuyin": "ㄉㄨㄛˋ ㄉㄨㄛˋ ㄐㄧㄠˇ",
+     "pic": "🦶",
+     "audio": "sentences/stamp-your-feet.mp3"
+    },
+    {
+     "en": "Close your eyes.",
+     "zh": "閉上眼睛。",
+     "zhuyin": "ㄅㄧˋ ㄕㄤˋ ㄧㄢˇ ㄐㄧㄥ",
+     "pic": "😌",
+     "audio": "sentences/close-your-eyes.mp3"
+    },
+    {
+     "en": "Open your mouth.",
+     "zh": "張開嘴巴。",
+     "zhuyin": "ㄓㄤ ㄎㄞ ㄗㄨㄟˇ ㄅㄚ",
+     "pic": "😮",
+     "audio": "sentences/open-your-mouth.mp3"
+    },
+    {
+     "en": "Wave your hand.",
+     "zh": "揮揮手。",
+     "zhuyin": "ㄏㄨㄟ ㄏㄨㄟ ㄕㄡˇ",
+     "pic": "👋",
+     "audio": "sentences/wave-your-hand.mp3"
+    }
+   ]
+  },
+  {
+   "id": "i-want",
+   "emoji": "🪁",
+   "zh": "我想要",
+   "zhuyin": "ㄨㄛˇ ㄒㄧㄤˇ ㄧㄠˋ",
+   "grade": 1,
+   "items": [
+    {
+     "en": "I want a robot.",
+     "zh": "我想要一個機器人。",
+     "zhuyin": "ㄨㄛˇ ㄒㄧㄤˇ ㄧㄠˋ ㄧ ㄍㄜˋ ㄐㄧ ㄑㄧˋ ㄖㄣˊ",
+     "pic": "🤖",
+     "audio": "sentences/i-want-a-robot.mp3"
+    },
+    {
+     "en": "I want a kite.",
+     "zh": "我想要一個風箏。",
+     "zhuyin": "ㄨㄛˇ ㄒㄧㄤˇ ㄧㄠˋ ㄧ ㄍㄜˋ ㄈㄥ ㄓㄥ",
+     "pic": "🪁",
+     "audio": "sentences/i-want-a-kite.mp3"
+    },
+    {
+     "en": "I want a ball.",
+     "zh": "我想要一顆球。",
+     "zhuyin": "ㄨㄛˇ ㄒㄧㄤˇ ㄧㄠˋ ㄧ ㄎㄜ ㄑㄧㄡˊ",
+     "pic": "⚽",
+     "audio": "sentences/i-want-a-ball.mp3"
+    },
+    {
+     "en": "I want a doll.",
+     "zh": "我想要一個洋娃娃。",
+     "zhuyin": "ㄨㄛˇ ㄒㄧㄤˇ ㄧㄠˋ ㄧ ㄍㄜˋ ㄧㄤˊ ㄨㄚˊ ˙ㄨㄚ",
+     "pic": "🪆",
+     "audio": "sentences/i-want-a-doll.mp3"
+    },
+    {
+     "en": "I want a teddy bear.",
+     "zh": "我想要一隻泰迪熊。",
+     "zhuyin": "ㄨㄛˇ ㄒㄧㄤˇ ㄧㄠˋ ㄧ ㄓ ㄊㄞˋ ㄉㄧˊ ㄒㄩㄥˊ",
+     "pic": "🧸",
+     "audio": "sentences/i-want-a-teddy-bear.mp3"
+    },
+    {
+     "en": "I want a bike.",
+     "zh": "我想要一台腳踏車。",
+     "zhuyin": "ㄨㄛˇ ㄒㄧㄤˇ ㄧㄠˋ ㄧ ㄊㄞˊ ㄐㄧㄠˇ ㄊㄚˋ ㄔㄜ",
+     "pic": "🚲",
+     "audio": "sentences/i-want-a-bike.mp3"
+    },
+    {
+     "en": "I want a train.",
+     "zh": "我想要一台火車。",
+     "zhuyin": "ㄨㄛˇ ㄒㄧㄤˇ ㄧㄠˋ ㄧ ㄊㄞˊ ㄏㄨㄛˇ ㄔㄜ",
+     "pic": "🚆",
+     "audio": "sentences/i-want-a-train.mp3"
+    },
+    {
+     "en": "I want a puzzle.",
+     "zh": "我想要一個拼圖。",
+     "zhuyin": "ㄨㄛˇ ㄒㄧㄤˇ ㄧㄠˋ ㄧ ㄍㄜˋ ㄆㄧㄣ ㄊㄨˊ",
+     "pic": "🧩",
+     "audio": "sentences/i-want-a-puzzle.mp3"
+    }
+   ]
+  },
+  {
+   "id": "i-can",
+   "emoji": "🤸",
+   "zh": "我會",
+   "zhuyin": "ㄨㄛˇ ㄏㄨㄟˋ",
+   "grade": 1,
+   "items": [
+    {
+     "en": "I can run.",
+     "zh": "我會跑步。",
+     "zhuyin": "ㄨㄛˇ ㄏㄨㄟˋ ㄆㄠˇ ㄅㄨˋ",
+     "pic": "🏃",
+     "audio": "sentences/i-can-run.mp3"
+    },
+    {
+     "en": "I can jump.",
+     "zh": "我會跳。",
+     "zhuyin": "ㄨㄛˇ ㄏㄨㄟˋ ㄊㄧㄠˋ",
+     "pic": "🤸",
+     "audio": "sentences/i-can-jump.mp3"
+    },
+    {
+     "en": "I can swim.",
+     "zh": "我會游泳。",
+     "zhuyin": "ㄨㄛˇ ㄏㄨㄟˋ ㄧㄡˊ ㄩㄥˇ",
+     "pic": "🏊",
+     "audio": "sentences/i-can-swim.mp3"
+    },
+    {
+     "en": "I can sing.",
+     "zh": "我會唱歌。",
+     "zhuyin": "ㄨㄛˇ ㄏㄨㄟˋ ㄔㄤˋ ㄍㄜ",
+     "pic": "🎤",
+     "audio": "sentences/i-can-sing.mp3"
+    },
+    {
+     "en": "I can dance.",
+     "zh": "我會跳舞。",
+     "zhuyin": "ㄨㄛˇ ㄏㄨㄟˋ ㄊㄧㄠˋ ㄨˇ",
+     "pic": "💃",
+     "audio": "sentences/i-can-dance.mp3"
+    },
+    {
+     "en": "I can draw.",
+     "zh": "我會畫畫。",
+     "zhuyin": "ㄨㄛˇ ㄏㄨㄟˋ ㄏㄨㄚˋ ㄏㄨㄚˋ",
+     "pic": "🖍️",
+     "audio": "sentences/i-can-draw.mp3"
+    },
+    {
+     "en": "I can read.",
+     "zh": "我會看書。",
+     "zhuyin": "ㄨㄛˇ ㄏㄨㄟˋ ㄎㄢˋ ㄕㄨ",
+     "pic": "📖",
+     "audio": "sentences/i-can-read.mp3"
+    },
+    {
+     "en": "I can ride a bike.",
+     "zh": "我會騎腳踏車。",
+     "zhuyin": "ㄨㄛˇ ㄏㄨㄟˋ ㄑㄧˊ ㄐㄧㄠˇ ㄊㄚˋ ㄔㄜ",
+     "pic": "🚴",
+     "audio": "sentences/i-can-ride-a-bike.mp3"
+    }
+   ]
+  },
+  {
+   "id": "animals-can",
+   "emoji": "🐸",
+   "zh": "動物會什麼",
+   "zhuyin": "ㄉㄨㄥˋ ㄨˋ ㄏㄨㄟˋ ㄕㄣˊ ˙ㄇㄜ",
+   "grade": 1,
+   "items": [
+    {
+     "en": "The bird can fly.",
+     "zh": "鳥會飛。",
+     "zhuyin": "ㄋㄧㄠˇ ㄏㄨㄟˋ ㄈㄟ",
+     "pic": "🐦",
+     "audio": "sentences/the-bird-can-fly.mp3"
+    },
+    {
+     "en": "The fish can swim.",
+     "zh": "魚會游泳。",
+     "zhuyin": "ㄩˊ ㄏㄨㄟˋ ㄧㄡˊ ㄩㄥˇ",
+     "pic": "🐟",
+     "audio": "sentences/the-fish-can-swim.mp3"
+    },
+    {
+     "en": "The frog can jump.",
+     "zh": "青蛙會跳。",
+     "zhuyin": "ㄑㄧㄥ ㄨㄚ ㄏㄨㄟˋ ㄊㄧㄠˋ",
+     "pic": "🐸",
+     "audio": "sentences/the-frog-can-jump.mp3"
+    },
+    {
+     "en": "The horse can run.",
+     "zh": "馬會跑。",
+     "zhuyin": "ㄇㄚˇ ㄏㄨㄟˋ ㄆㄠˇ",
+     "pic": "🐎",
+     "audio": "sentences/the-horse-can-run.mp3"
+    },
+    {
+     "en": "The monkey can climb.",
+     "zh": "猴子會爬。",
+     "zhuyin": "ㄏㄡˊ ˙ㄗ ㄏㄨㄟˋ ㄆㄚˊ",
+     "pic": "🐒",
+     "audio": "sentences/the-monkey-can-climb.mp3"
+    },
+    {
+     "en": "The rabbit can hop.",
+     "zh": "兔子會蹦蹦跳。",
+     "zhuyin": "ㄊㄨˋ ˙ㄗ ㄏㄨㄟˋ ㄅㄥˋ ㄅㄥˋ ㄊㄧㄠˋ",
+     "pic": "🐇",
+     "audio": "sentences/the-rabbit-can-hop.mp3"
+    },
+    {
+     "en": "The dog can bark.",
+     "zh": "狗會汪汪叫。",
+     "zhuyin": "ㄍㄡˇ ㄏㄨㄟˋ ㄨㄤ ㄨㄤ ㄐㄧㄠˋ",
+     "pic": "🐶",
+     "audio": "sentences/the-dog-can-bark.mp3"
+    },
+    {
+     "en": "The lion can roar.",
+     "zh": "獅子會吼叫。",
+     "zhuyin": "ㄕ ˙ㄗ ㄏㄨㄟˋ ㄏㄡˇ ㄐㄧㄠˋ",
+     "pic": "🦁",
+     "audio": "sentences/the-lion-can-roar.mp3"
+    }
+   ]
+  },
+  {
+   "id": "eat-drink",
+   "emoji": "🍚",
+   "zh": "吃和喝",
+   "zhuyin": "ㄔ ㄏㄜˊ ㄏㄜ",
+   "grade": 1,
+   "items": [
+    {
+     "en": "I eat rice.",
+     "zh": "我吃飯。",
+     "zhuyin": "ㄨㄛˇ ㄔ ㄈㄢˋ",
+     "pic": "🍚",
+     "audio": "sentences/i-eat-rice.mp3"
+    },
+    {
+     "en": "I eat bread.",
+     "zh": "我吃麵包。",
+     "zhuyin": "ㄨㄛˇ ㄔ ㄇㄧㄢˋ ㄅㄠ",
+     "pic": "🍞",
+     "audio": "sentences/i-eat-bread.mp3"
+    },
+    {
+     "en": "I eat noodles.",
+     "zh": "我吃麵。",
+     "zhuyin": "ㄨㄛˇ ㄔ ㄇㄧㄢˋ",
+     "pic": "🍜",
+     "audio": "sentences/i-eat-noodles.mp3"
+    },
+    {
+     "en": "I eat an egg.",
+     "zh": "我吃一顆蛋。",
+     "zhuyin": "ㄨㄛˇ ㄔ ㄧ ㄎㄜ ㄉㄢˋ",
+     "pic": "🥚",
+     "audio": "sentences/i-eat-an-egg.mp3"
+    },
+    {
+     "en": "I drink milk.",
+     "zh": "我喝牛奶。",
+     "zhuyin": "ㄨㄛˇ ㄏㄜ ㄋㄧㄡˊ ㄋㄞˇ",
+     "pic": "🥛",
+     "audio": "sentences/i-drink-milk.mp3"
+    },
+    {
+     "en": "I drink water.",
+     "zh": "我喝水。",
+     "zhuyin": "ㄨㄛˇ ㄏㄜ ㄕㄨㄟˇ",
+     "pic": "💧",
+     "audio": "sentences/i-drink-water.mp3"
+    },
+    {
+     "en": "I drink juice.",
+     "zh": "我喝果汁。",
+     "zhuyin": "ㄨㄛˇ ㄏㄜ ㄍㄨㄛˇ ㄓ",
+     "pic": "🧃",
+     "audio": "sentences/i-drink-juice.mp3"
+    },
+    {
+     "en": "I drink soup.",
+     "zh": "我喝湯。",
+     "zhuyin": "ㄨㄛˇ ㄏㄜ ㄊㄤ",
+     "pic": "🍲",
+     "audio": "sentences/i-drink-soup.mp3"
+    }
+   ]
+  },
+  {
+   "id": "big-small",
+   "emoji": "🐘",
+   "zh": "大的小的",
+   "zhuyin": "ㄉㄚˋ ˙ㄉㄜ ㄒㄧㄠˇ ˙ㄉㄜ",
+   "grade": 1,
+   "items": [
+    {
+     "en": "The elephant is big.",
+     "zh": "大象很大。",
+     "zhuyin": "ㄉㄚˋ ㄒㄧㄤˋ ㄏㄣˇ ㄉㄚˋ",
+     "pic": "🐘",
+     "audio": "sentences/the-elephant-is-big.mp3"
+    },
+    {
+     "en": "The mouse is small.",
+     "zh": "老鼠很小。",
+     "zhuyin": "ㄌㄠˇ ㄕㄨˇ ㄏㄣˇ ㄒㄧㄠˇ",
+     "pic": "🐭",
+     "audio": "sentences/the-mouse-is-small.mp3"
+    },
+    {
+     "en": "The giraffe is tall.",
+     "zh": "長頸鹿很高。",
+     "zhuyin": "ㄔㄤˊ ㄐㄧㄥˇ ㄌㄨˋ ㄏㄣˇ ㄍㄠ",
+     "pic": "🦒",
+     "audio": "sentences/the-giraffe-is-tall.mp3"
+    },
+    {
+     "en": "The snake is long.",
+     "zh": "蛇很長。",
+     "zhuyin": "ㄕㄜˊ ㄏㄣˇ ㄔㄤˊ",
+     "pic": "🐍",
+     "audio": "sentences/the-snake-is-long.mp3"
+    },
+    {
+     "en": "The snail is slow.",
+     "zh": "蝸牛很慢。",
+     "zhuyin": "ㄍㄨㄚ ㄋㄧㄡˊ ㄏㄣˇ ㄇㄢˋ",
+     "pic": "🐌",
+     "audio": "sentences/the-snail-is-slow.mp3"
+    },
+    {
+     "en": "The rabbit is fast.",
+     "zh": "兔子很快。",
+     "zhuyin": "ㄊㄨˋ ˙ㄗ ㄏㄣˇ ㄎㄨㄞˋ",
+     "pic": "🐇",
+     "audio": "sentences/the-rabbit-is-fast.mp3"
+    },
+    {
+     "en": "The sun is hot.",
+     "zh": "太陽很熱。",
+     "zhuyin": "ㄊㄞˋ ㄧㄤˊ ㄏㄣˇ ㄖㄜˋ",
+     "pic": "☀️",
+     "audio": "sentences/the-sun-is-hot.mp3"
+    },
+    {
+     "en": "The ice is cold.",
+     "zh": "冰塊很冰。",
+     "zhuyin": "ㄅㄧㄥ ㄎㄨㄞˋ ㄏㄣˇ ㄅㄧㄥ",
+     "pic": "🧊",
+     "audio": "sentences/the-ice-is-cold.mp3"
+    }
+   ]
+  },
+  {
+   "id": "put-on",
+   "emoji": "🧥",
+   "zh": "穿上",
+   "zhuyin": "ㄔㄨㄢ ㄕㄤˋ",
+   "grade": 1,
+   "items": [
+    {
+     "en": "Put on your hat.",
+     "zh": "戴上你的帽子。",
+     "zhuyin": "ㄉㄞˋ ㄕㄤˋ ㄋㄧˇ ˙ㄉㄜ ㄇㄠˋ ˙ㄗ",
+     "pic": "🧢",
+     "audio": "sentences/put-on-your-hat.mp3"
+    },
+    {
+     "en": "Put on your coat.",
+     "zh": "穿上你的外套。",
+     "zhuyin": "ㄔㄨㄢ ㄕㄤˋ ㄋㄧˇ ˙ㄉㄜ ㄨㄞˋ ㄊㄠˋ",
+     "pic": "🧥",
+     "audio": "sentences/put-on-your-coat.mp3"
+    },
+    {
+     "en": "Put on your shoes.",
+     "zh": "穿上你的鞋子。",
+     "zhuyin": "ㄔㄨㄢ ㄕㄤˋ ㄋㄧˇ ˙ㄉㄜ ㄒㄧㄝˊ ˙ㄗ",
+     "pic": "👟",
+     "audio": "sentences/put-on-your-shoes.mp3"
+    },
+    {
+     "en": "Put on your socks.",
+     "zh": "穿上你的襪子。",
+     "zhuyin": "ㄔㄨㄢ ㄕㄤˋ ㄋㄧˇ ˙ㄉㄜ ㄨㄚˋ ˙ㄗ",
+     "pic": "🧦",
+     "audio": "sentences/put-on-your-socks.mp3"
+    },
+    {
+     "en": "Put on your gloves.",
+     "zh": "戴上你的手套。",
+     "zhuyin": "ㄉㄞˋ ㄕㄤˋ ㄋㄧˇ ˙ㄉㄜ ㄕㄡˇ ㄊㄠˋ",
+     "pic": "🧤",
+     "audio": "sentences/put-on-your-gloves.mp3"
+    },
+    {
+     "en": "Put on your scarf.",
+     "zh": "圍上你的圍巾。",
+     "zhuyin": "ㄨㄟˊ ㄕㄤˋ ㄋㄧˇ ˙ㄉㄜ ㄨㄟˊ ㄐㄧㄣ",
+     "pic": "🧣",
+     "audio": "sentences/put-on-your-scarf.mp3"
+    },
+    {
+     "en": "Put on your pants.",
+     "zh": "穿上你的褲子。",
+     "zhuyin": "ㄔㄨㄢ ㄕㄤˋ ㄋㄧˇ ˙ㄉㄜ ㄎㄨˋ ˙ㄗ",
+     "pic": "👖",
+     "audio": "sentences/put-on-your-pants.mp3"
+    },
+    {
+     "en": "Put on your T-shirt.",
+     "zh": "穿上你的上衣。",
+     "zhuyin": "ㄔㄨㄢ ㄕㄤˋ ㄋㄧˇ ˙ㄉㄜ ㄕㄤˋ ㄧ",
+     "pic": "👕",
+     "audio": "sentences/put-on-your-t-shirt.mp3"
+    }
+   ]
+  },
+  {
    "id": "g-a-the",
    "emoji": "🔤",
    "zh": "一個那個",
@@ -1995,6 +2547,272 @@
        "under"
       ],
       "text": "The toy is ___ the bag."
+     }
+    }
+   ]
+  },
+  {
+   "id": "g-plural",
+   "emoji": "⭐",
+   "zh": "一個兩個",
+   "zhuyin": "ㄧ ˙ㄍㄜ ㄌㄧㄤˇ ㄍㄜˋ",
+   "grade": 1,
+   "items": [
+    {
+     "en": "I see one dog.",
+     "zh": "我看到一隻狗。",
+     "zhuyin": "ㄨㄛˇ ㄎㄢˋ ㄉㄠˋ ㄧ ㄓ ㄍㄡˇ",
+     "pic": "🐶*1",
+     "audio": "sentences/i-see-one-dog.mp3",
+     "blank": {
+      "answer": "dog",
+      "options": [
+       "dog",
+       "dogs"
+      ],
+      "text": "I see one ___."
+     }
+    },
+    {
+     "en": "I see two cats.",
+     "zh": "我看到兩隻貓。",
+     "zhuyin": "ㄨㄛˇ ㄎㄢˋ ㄉㄠˋ ㄌㄧㄤˇ ㄓ ㄇㄠ",
+     "pic": "🐱*2",
+     "audio": "sentences/i-see-two-cats.mp3",
+     "blank": {
+      "answer": "cats",
+      "options": [
+       "cats",
+       "cat"
+      ],
+      "text": "I see two ___."
+     }
+    },
+    {
+     "en": "I see three birds.",
+     "zh": "我看到三隻鳥。",
+     "zhuyin": "ㄨㄛˇ ㄎㄢˋ ㄉㄠˋ ㄙㄢ ㄓ ㄋㄧㄠˇ",
+     "pic": "🐦*3",
+     "audio": "sentences/i-see-three-birds.mp3",
+     "blank": {
+      "answer": "birds",
+      "options": [
+       "birds",
+       "bird"
+      ],
+      "text": "I see three ___."
+     }
+    },
+    {
+     "en": "I see one apple.",
+     "zh": "我看到一顆蘋果。",
+     "zhuyin": "ㄨㄛˇ ㄎㄢˋ ㄉㄠˋ ㄧ ㄎㄜ ㄆㄧㄥˊ ㄍㄨㄛˇ",
+     "pic": "🍎*1",
+     "audio": "sentences/i-see-one-apple.mp3",
+     "blank": {
+      "answer": "apple",
+      "options": [
+       "apple",
+       "apples"
+      ],
+      "text": "I see one ___."
+     }
+    },
+    {
+     "en": "I see four eggs.",
+     "zh": "我看到四顆蛋。",
+     "zhuyin": "ㄨㄛˇ ㄎㄢˋ ㄉㄠˋ ㄙˋ ㄎㄜ ㄉㄢˋ",
+     "pic": "🥚*4",
+     "audio": "sentences/i-see-four-eggs.mp3",
+     "blank": {
+      "answer": "eggs",
+      "options": [
+       "eggs",
+       "egg"
+      ],
+      "text": "I see four ___."
+     }
+    },
+    {
+     "en": "I see one book.",
+     "zh": "我看到一本書。",
+     "zhuyin": "ㄨㄛˇ ㄎㄢˋ ㄉㄠˋ ㄧ ㄅㄣˇ ㄕㄨ",
+     "pic": "📖*1",
+     "audio": "sentences/i-see-one-book.mp3",
+     "blank": {
+      "answer": "book",
+      "options": [
+       "book",
+       "books"
+      ],
+      "text": "I see one ___."
+     }
+    },
+    {
+     "en": "I see five stars.",
+     "zh": "我看到五顆星星。",
+     "zhuyin": "ㄨㄛˇ ㄎㄢˋ ㄉㄠˋ ㄨˇ ㄎㄜ ㄒㄧㄥ ˙ㄒㄧㄥ",
+     "pic": "⭐*5",
+     "audio": "sentences/i-see-five-stars.mp3",
+     "blank": {
+      "answer": "stars",
+      "options": [
+       "stars",
+       "star"
+      ],
+      "text": "I see five ___."
+     }
+    },
+    {
+     "en": "I see two balls.",
+     "zh": "我看到兩顆球。",
+     "zhuyin": "ㄨㄛˇ ㄎㄢˋ ㄉㄠˋ ㄌㄧㄤˇ ㄎㄜ ㄑㄧㄡˊ",
+     "pic": "⚽*2",
+     "audio": "sentences/i-see-two-balls.mp3",
+     "blank": {
+      "answer": "balls",
+      "options": [
+       "balls",
+       "ball"
+      ],
+      "text": "I see two ___."
+     }
+    }
+   ]
+  },
+  {
+   "id": "g-am-is-are",
+   "emoji": "🙋‍♀️",
+   "zh": "我是你是",
+   "zhuyin": "ㄨㄛˇ ㄕˋ ㄋㄧˇ ㄕˋ",
+   "grade": 1,
+   "items": [
+    {
+     "en": "I am a boy.",
+     "zh": "我是男生。",
+     "zhuyin": "ㄨㄛˇ ㄕˋ ㄋㄢˊ ㄕㄥ",
+     "pic": "👦",
+     "audio": "sentences/i-am-a-boy.mp3",
+     "blank": {
+      "answer": "am",
+      "options": [
+       "am",
+       "is",
+       "are"
+      ],
+      "text": "I ___ a boy."
+     }
+    },
+    {
+     "en": "I am a girl.",
+     "zh": "我是女生。",
+     "zhuyin": "ㄨㄛˇ ㄕˋ ㄋㄩˇ ㄕㄥ",
+     "pic": "👧",
+     "audio": "sentences/i-am-a-girl.mp3",
+     "blank": {
+      "answer": "am",
+      "options": [
+       "am",
+       "is",
+       "are"
+      ],
+      "text": "I ___ a girl."
+     }
+    },
+    {
+     "en": "You are my friend.",
+     "zh": "你是我的朋友。",
+     "zhuyin": "ㄋㄧˇ ㄕˋ ㄨㄛˇ ˙ㄉㄜ ㄆㄥˊ ㄧㄡˇ",
+     "pic": "🤝",
+     "audio": "sentences/you-are-my-friend.mp3",
+     "blank": {
+      "answer": "are",
+      "options": [
+       "are",
+       "is",
+       "am"
+      ],
+      "text": "You ___ my friend."
+     }
+    },
+    {
+     "en": "He is my dad.",
+     "zh": "他是我的爸爸。",
+     "zhuyin": "ㄊㄚ ㄕˋ ㄨㄛˇ ˙ㄉㄜ ㄅㄚˋ ˙ㄅㄚ",
+     "pic": "👨",
+     "audio": "sentences/he-is-my-dad.mp3",
+     "blank": {
+      "answer": "is",
+      "options": [
+       "is",
+       "am",
+       "are"
+      ],
+      "text": "He ___ my dad."
+     }
+    },
+    {
+     "en": "She is my mom.",
+     "zh": "她是我的媽媽。",
+     "zhuyin": "ㄊㄚ ㄕˋ ㄨㄛˇ ˙ㄉㄜ ㄇㄚ ˙ㄇㄚ",
+     "pic": "👩",
+     "audio": "sentences/she-is-my-mom.mp3",
+     "blank": {
+      "answer": "is",
+      "options": [
+       "is",
+       "are",
+       "am"
+      ],
+      "text": "She ___ my mom."
+     }
+    },
+    {
+     "en": "It is a dog.",
+     "zh": "牠是一隻狗。",
+     "zhuyin": "ㄊㄚ ㄕˋ ㄧ ㄓ ㄍㄡˇ",
+     "pic": "🐶",
+     "audio": "sentences/it-is-a-dog.mp3",
+     "blank": {
+      "answer": "is",
+      "options": [
+       "is",
+       "are",
+       "am"
+      ],
+      "text": "It ___ a dog."
+     }
+    },
+    {
+     "en": "We are happy.",
+     "zh": "我們很開心。",
+     "zhuyin": "ㄨㄛˇ ˙ㄇㄣ ㄏㄣˇ ㄎㄞ ㄒㄧㄣ",
+     "pic": "🙌",
+     "audio": "sentences/we-are-happy.mp3",
+     "blank": {
+      "answer": "are",
+      "options": [
+       "are",
+       "is",
+       "am"
+      ],
+      "text": "We ___ happy."
+     }
+    },
+    {
+     "en": "They are cats.",
+     "zh": "牠們是貓。",
+     "zhuyin": "ㄊㄚ ˙ㄇㄣ ㄕˋ ㄇㄠ",
+     "pic": "🐱*2",
+     "audio": "sentences/they-are-cats.mp3",
+     "blank": {
+      "answer": "are",
+      "options": [
+       "are",
+       "is",
+       "am"
+      ],
+      "text": "They ___ cats."
      }
     }
    ]

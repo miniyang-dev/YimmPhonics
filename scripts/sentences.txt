@@ -119,6 +119,87 @@ Let's run. | 我們 來 跑步。 | 🏃
 Let's play soccer. | 我們 來 踢 足球。 | ⚽
 Let's go home. | 我們 回家 吧。 | 🏠
 
+@ what-this2 | 🎒 | 這是什麼（二） | 1
+What's this? It's a pencil. | 這 是 什麼？ 是 一 枝 鉛筆。 | ✏️
+What's this? It's a ruler. | 這 是 什麼？ 是 一 把 尺。 | 📏
+What's this? It's a bag. | 這 是 什麼？ 是 一 個 書包。 | 🎒
+What's this? It's a chair. | 這 是 什麼？ 是 一 張 椅子。 | 🪑
+What's this? It's a clock. | 這 是 什麼？ 是 一 個 時鐘。 | 🕰️
+What's this? It's a ball. | 這 是 什麼？ 是 一 顆 球。 | ⚽
+What's this? It's an umbrella. | 這 是 什麼？ 是 一 把 雨傘。 | ☂️
+What's this? It's an orange. | 這 是 什麼？ 是 一 顆 柳丁。 | 🍊
+
+@ body-moves | 👃 | 動動身體 | 1
+Touch your nose. | 摸 你的 鼻子。 | 👃
+Touch your ears. | 摸 你的 耳朵。 | 👂
+Touch your head. | 摸 你的 頭。 | 🙆
+Clap your hands. | 拍拍 手。 | 👏
+Stamp your feet. | 跺跺 腳。 | 🦶
+Close your eyes. | 閉上 眼睛。 | 😌
+Open your mouth. | 張開 嘴巴。 | 😮
+Wave your hand. | 揮揮 手。 | 👋
+
+@ i-want | 🪁 | 我想要 | 1
+I want a robot. | 我 想要 一 個 機器人。 | 🤖
+I want a kite. | 我 想要 一 個 風箏。 | 🪁
+I want a ball. | 我 想要 一 顆 球。 | ⚽
+I want a doll. | 我 想要 一 個 洋娃娃。 | 🪆
+I want a teddy bear. | 我 想要 一 隻 泰迪熊。 | 🧸
+I want a bike. | 我 想要 一 台 腳踏車。 | 🚲
+I want a train. | 我 想要 一 台 火車。 | 🚆
+I want a puzzle. | 我 想要 一 個 拼圖。 | 🧩
+
+@ i-can | 🤸 | 我會 | 1
+I can run. | 我 會 跑步。 | 🏃
+I can jump. | 我 會 跳。 | 🤸
+I can swim. | 我 會 游泳。 | 🏊
+I can sing. | 我 會 唱歌。 | 🎤
+I can dance. | 我 會 跳舞。 | 💃
+I can draw. | 我 會 畫畫。 | 🖍️
+I can read. | 我 會 看書。 | 📖
+I can ride a bike. | 我 會 騎 腳踏車。 | 🚴
+
+@ animals-can | 🐸 | 動物會什麼 | 1
+The bird can fly. | 鳥 會 飛。 | 🐦
+The fish can swim. | 魚 會 游泳。 | 🐟
+The frog can jump. | 青蛙 會 跳。 | 🐸
+The horse can run. | 馬 會 跑。 | 🐎
+The monkey can climb. | 猴子 會 爬。 | 🐒
+The rabbit can hop. | 兔子 會 蹦蹦 跳。 | 🐇
+The dog can bark. | 狗 會 汪汪 叫。 | 🐶
+The lion can roar. | 獅子 會 吼叫。 | 🦁
+
+@ eat-drink | 🍚 | 吃和喝 | 1
+I eat rice. | 我 吃 飯。 | 🍚
+I eat bread. | 我 吃 麵包。 | 🍞
+I eat noodles. | 我 吃 麵。 | 🍜
+I eat an egg. | 我 吃 一 顆 蛋。 | 🥚
+I drink milk. | 我 喝 牛奶。 | 🥛
+I drink water. | 我 喝 水。 | 💧
+I drink juice. | 我 喝 果汁。 | 🧃
+I drink soup. | 我 喝 湯。 | 🍲
+
+@ big-small | 🐘 | 大的小的 | 1
+The elephant is big. | 大象 很 大。 | 🐘
+The mouse is small. | 老鼠 很 小。 | 🐭
+The giraffe is tall. | 長頸鹿 很 高。 | 🦒
+The snake is long. | 蛇 很 長。 | 🐍
+The snail is slow. | 蝸牛 很 慢。 | 🐌
+The rabbit is fast. | 兔子 很 快。 | 🐇
+The sun is hot. | 太陽 很 熱。 | ☀️
+The ice is cold. | 冰塊 很 冰。 | 🧊
+
+@ put-on | 🧥 | 穿上 | 1
+Put on your hat. | 戴上 你的 帽子。 | 🧢
+Put on your coat. | 穿上 你的 外套。 | 🧥
+Put on your shoes. | 穿上 你的 鞋子。 | 👟
+Put on your socks. | 穿上 你的 襪子。 | 🧦
+Put on your gloves. | 戴上 你的 手套。 | 🧤
+Put on your scarf. | 圍上 你的 圍巾。 | 🧣
+Put on your pants. | 穿上 你的 褲子。 | 👖
+Put on your T-shirt. | 穿上 你的 上衣。 | 👕
+
+
 # ---------- 小字練習（1-2 年級；依文法點分包） ----------
 # 1-2 年級的句型平常沒有填空；這幾包有，所以會出「選字填空」（看圖和中文選小字，安親班週考的格式）。
 # 每包前半是安親班考卷的原句（2026-11-23～12-07 週考），「# 延伸」以下是照同一個文法點自己出的句子，不是課本或考卷的內容。
@@ -211,6 +292,29 @@ The fish is [in/on/under] the bowl. | 魚 在 碗 裡面。 | 🐟@🥣
 The shoes are [under/in/on] the bed. | 鞋子 在 床 下面。 | 👟_🛏️
 The cup is [on/in/under] the box. | 杯子 在 箱子 上面。 | ☕^📦
 The toy is [in/on/under] the bag. | 玩具 在 書包 裡面。 | 🧸@🎒
+
+
+@ g-plural | ⭐ | 一個兩個 | 1
+# 延伸（考卷有 They are boxes. 這種複數的句子）
+I see one [dog/dogs]. | 我 看到 一 隻 狗。 | 🐶*1
+I see two [cats/cat]. | 我 看到 兩 隻 貓。 | 🐱*2
+I see three [birds/bird]. | 我 看到 三 隻 鳥。 | 🐦*3
+I see one [apple/apples]. | 我 看到 一 顆 蘋果。 | 🍎*1
+I see four [eggs/egg]. | 我 看到 四 顆 蛋。 | 🥚*4
+I see one [book/books]. | 我 看到 一 本 書。 | 📖*1
+I see five [stars/star]. | 我 看到 五 顆 星星。 | ⭐*5
+I see two [balls/ball]. | 我 看到 兩 顆 球。 | ⚽*2
+
+@ g-am-is-are | 🙋‍♀️ | 我是你是 | 1
+# 延伸
+I [am/is/are] a boy. | 我 是 男生。 | 👦
+I [am/is/are] a girl. | 我 是 女生。 | 👧
+You [are/is/am] my friend. | 你 是 我的 朋友。 | 🤝
+He [is/am/are] my dad. | 他 是 我的 爸爸。 | 👨
+She [is/are/am] my mom. | 她 是 我的 媽媽。 | 👩
+It [is/are/am] a dog. | 牠 是 一 隻 狗。 | 🐶
+We [are/is/am] happy. | 我們 很 開心。 | 🙌
+They [are/is/am] cats. | 牠們 是 貓。 | 🐱*2
 
 
 # ---------- 3-4 年級 ----------
