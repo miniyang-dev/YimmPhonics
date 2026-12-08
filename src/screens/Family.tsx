@@ -28,7 +28,21 @@ async function shareLink(name: string, url: string): Promise<string> {
   return (await copyText(url)) ? '已複製連結' : '';
 }
 
+/** 從貼上的文字找出家庭代碼：整條邀請連結，或只有代碼 */
+function codeFrom(text: string): string | null {
+  const t = text.trim();
+  return /#f=([A-Za-z0-9_-]{22})/.exec(t)?.[1] ?? (/^[A-Za-z0-9_-]{22}$/.test(t) ? t : null);
+}
+
 export function NeedInvite() {
+  const [text, setText] = useState('');
+  const [bad, setBad] = useState(false);
+  // 主畫面的 App、LINE 裡的瀏覽器跟 Safari 是分開的，點連結不一定會開在這裡：讓家長把連結貼進來
+  const join = () => {
+    const code = codeFrom(text);
+    if (!code) return setBad(true);
+    location.hash = 'f=' + code; // main.tsx 收到 hashchange 會重新載入
+  };
   return (
     <div className="screen center">
       <img className="logo" src="./logo.svg" alt="Yimm Phonics" draggable={false} />
@@ -41,6 +55,26 @@ export function NeedInvite() {
           <br />
           請點 LINE 或訊息裡收到的那條連結；之前點過的話，可能是瀏覽器的資料被清掉了，再點一次就好，進度都還在。
         </p>
+        <p className="hint">從主畫面的圖示打開的話，點連結會跑到 Safari：請把連結複製起來，貼在這裡。</p>
+        <div className="admin-new">
+          <input
+            value={text}
+            onChange={(e) => {
+              setText(e.target.value);
+              setBad(false);
+            }}
+            onKeyDown={(e) => e.key === 'Enter' && join()}
+            placeholder="貼上邀請連結"
+            aria-label="邀請連結"
+            autoCapitalize="off"
+            autoCorrect="off"
+            spellCheck={false}
+          />
+          <button className="backup-btn primary" onClick={join} disabled={!text.trim()}>
+            進入
+          </button>
+        </div>
+        {bad && <p className="hint warn">這不像邀請連結，請整條複製再貼一次。</p>}
       </div>
     </div>
   );
