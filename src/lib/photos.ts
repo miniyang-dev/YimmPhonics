@@ -5,7 +5,7 @@ const has = new Set<string>(list as string[]);
 
 /** 這個字的照片網址；沒有照片回傳 undefined（畫面改用 emoji） */
 export function photoOf(word: string): string | undefined {
-  return has.has(word) ? `./images/words/${word}.jpg` : undefined;
+  return has.has(word) ? `./images/words/${encodeURIComponent(word)}.jpg` : undefined;
 }
 export const photoCount = has.size;
 
