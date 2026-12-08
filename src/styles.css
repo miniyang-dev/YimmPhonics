@@ -3751,3 +3751,10 @@ img.char-body {
     padding: 1px 6px;
   }
 }
+/* 還不能聽的題目圖（一年級小字練習答對前）：不是按鈕的樣子 */
+.sentence-picture.quiet {
+  cursor: default;
+}
+.sentence-picture.quiet:active {
+  transform: none;
+}

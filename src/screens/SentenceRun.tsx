@@ -108,12 +108,27 @@ function useQuestion(intro: Clip[], onDone: (firstTry: boolean) => void, onMiss:
   return { shaking, solved, miss, win };
 }
 
-function PictureCard({ item, onClick, showZh = true }: { item: SentenceItem; onClick: () => void; showZh?: boolean }) {
+/** quiet：現在不能聽（聽了就知道答案），不顯示喇叭，點了也沒反應 */
+function PictureCard({
+  item,
+  onClick,
+  showZh = true,
+  quiet = false,
+}: {
+  item: SentenceItem;
+  onClick: () => void;
+  showZh?: boolean;
+  quiet?: boolean;
+}) {
   return (
-    <button className="picture sentence-picture" onClick={onClick} aria-label="再聽一次">
+    <button
+      className={'picture sentence-picture' + (quiet ? ' quiet' : '')}
+      onClick={quiet ? undefined : onClick}
+      aria-label={quiet ? '題目的圖' : '再聽一次'}
+    >
       <Pic pic={item.pic} />
       {showZh && <ZhuyinText text={item.zh} zhuyin={item.zhuyin} />}
-      <span className="picture-speaker"><Emoji e="🔊" /></span>
+      {!quiet && <span className="picture-speaker"><Emoji e="🔊" /></span>}
     </button>
   );
 }
@@ -200,16 +215,18 @@ function Build({ q, onDone, onMiss }: QProps) {
 
 /** 選字填空 */
 function Blank({ q, onDone, onMiss }: QProps) {
-  const { item } = q;
+  const { item, pattern } = q;
   const blank = item.blank!;
   const options = useMemo(() => shuffle(blank.options), [blank]);
   // 空格在回答裡：先念問句；整句都是要填的（I ___ a pencil.）就不念，免得聽到答案
   const intro = item.q ? [questionClip(item)] : [];
   const { shaking, solved, miss, win } = useQuestion(intro, onDone, onMiss);
   const [before, after] = blank.text.split('___');
+  // 1-2 年級的小字練習：整句念出來就聽到答案了，所以答對以後才能聽（答對時本來就會念一次）
+  const quiet = pattern.grade === 1 && !item.q && !solved;
   return (
     <div className="game">
-      <PictureCard item={item} onClick={() => void playSeq(intro.length ? intro : [fullClip(item)])} />
+      <PictureCard item={item} quiet={quiet} onClick={() => void playSeq(intro.length ? intro : [fullClip(item)])} />
       <div className="sentence-side">
       {item.q && <div className="sentence-q letter">{item.q}</div>}
       <div className="sentence-blank letter">

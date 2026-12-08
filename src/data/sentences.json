@@ -1148,33 +1148,33 @@
      }
     },
     {
-     "en": "His hat is red.",
-     "zh": "他的帽子是紅色的。",
-     "zhuyin": "ㄊㄚ ˙ㄉㄜ ㄇㄠˋ ˙ㄗ ㄕˋ ㄏㄨㄥˊ ㄙㄜˋ ˙ㄉㄜ",
+     "en": "His cap is blue.",
+     "zh": "他的帽子是藍色的。",
+     "zhuyin": "ㄊㄚ ˙ㄉㄜ ㄇㄠˋ ˙ㄗ ㄕˋ ㄌㄢˊ ㄙㄜˋ ˙ㄉㄜ",
      "pic": "👦 🧢",
-     "audio": "sentences/his-hat-is-red.mp3",
+     "audio": "sentences/his-cap-is-blue.mp3",
      "blank": {
       "answer": "His",
       "options": [
        "His",
        "Her"
       ],
-      "text": "___ hat is red."
+      "text": "___ cap is blue."
      }
     },
     {
-     "en": "Her dress is pink.",
-     "zh": "她的洋裝是粉紅色的。",
-     "zhuyin": "ㄊㄚ ˙ㄉㄜ ㄧㄤˊ ㄓㄨㄤ ㄕˋ ㄈㄣˇ ㄏㄨㄥˊ ㄙㄜˋ ˙ㄉㄜ",
+     "en": "Her dress is new.",
+     "zh": "她的洋裝是新的。",
+     "zhuyin": "ㄊㄚ ˙ㄉㄜ ㄧㄤˊ ㄓㄨㄤ ㄕˋ ㄒㄧㄣ ˙ㄉㄜ",
      "pic": "👗",
-     "audio": "sentences/her-dress-is-pink.mp3",
+     "audio": "sentences/her-dress-is-new.mp3",
      "blank": {
       "answer": "Her",
       "options": [
        "Her",
        "His"
       ],
-      "text": "___ dress is pink."
+      "text": "___ dress is new."
      }
     },
     {

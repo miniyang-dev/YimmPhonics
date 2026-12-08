@@ -147,8 +147,8 @@ This is [my/your] bag. | 這 是 我 的 書包。 | 🎒
 Is this [your/my] pen? | 這 是 你 的 筆 嗎？ | 🖊️
 Tom likes [his/her] dog. | 湯姆 喜歡 他 的 狗。 | 👦 🐶
 Amy likes [her/his] cat. | 艾咪 喜歡 她 的 貓。 | 👧 🐱
-[His/Her] hat is red. | 他 的 帽子 是 紅色 的。 | 👦 🧢
-[Her/His] dress is pink. | 她 的 洋裝 是 粉紅色 的。 | 👗
+[His/Her] cap is blue. | 他 的 帽子 是 藍色 的。 | 👦 🧢
+[Her/His] dress is new. | 她 的 洋裝 是 新 的。 | 👗
 [My/Your] nose is small. | 我 的 鼻子 很 小。 | 👃
 [Your/My] ears are big. | 你 的 耳朵 很 大。 | 👂
 
