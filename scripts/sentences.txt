@@ -520,14 +520,14 @@ Where are you? I'm in the [library/garden/bedroom]. | 你 在 哪裡？ 我 在 
 Where are you? I'm in the [garden/classroom/living room]. | 你 在 哪裡？ 我 在 花園。 | 🌷
 
 @ how-many-have | 🧮 | 你有幾個 | 2
-How many pencils do you have? I have [three/two/four] pencils. | 你 有 幾 枝 鉛筆？ 我 有 三 枝 鉛筆。 | ✏️*3
-How many books do you have? I have [two/three/five] books. | 你 有 幾 本 書？ 我 有 兩 本 書。 | 📖*2
-How many balls do you have? I have [four/three/six] balls. | 你 有 幾 顆 球？ 我 有 四 顆 球。 | ⚽*4
-How many dolls do you have? I have [five/four/two] dolls. | 你 有 幾 個 洋娃娃？ 我 有 五 個 洋娃娃。 | 🪆*5
-How many kites do you have? I have [one/two/three] kite. | 你 有 幾 個 風箏？ 我 有 一 個 風箏。 | 🪁*1
-How many cars do you have? I have [six/five/three] cars. | 你 有 幾 台 車？ 我 有 六 台 車。 | 🚗*6
-How many hats do you have? I have [two/four/five] hats. | 你 有 幾 頂 帽子？ 我 有 兩 頂 帽子。 | 🧢*2
-How many cookies do you have? I have [seven/six/four] cookies. | 你 有 幾 片 餅乾？ 我 有 七 片 餅乾。 | 🍪*7
+How many pencils? I have [three/two/four]. | 你 有 幾 枝 鉛筆？ 我 有 三 枝 鉛筆。 | ✏️*3
+How many books? I have [two/three/five]. | 你 有 幾 本 書？ 我 有 兩 本 書。 | 📖*2
+How many balls? I have [four/three/six]. | 你 有 幾 顆 球？ 我 有 四 顆 球。 | ⚽*4
+How many dolls? I have [three/four/two]. | 你 有 幾 個 洋娃娃？ 我 有 三 個 洋娃娃。 | 🪆*3
+How many kites? I have [one/two/three]. | 你 有 幾 個 風箏？ 我 有 一 個 風箏。 | 🪁*1
+How many cars? I have [two/five/three]. | 你 有 幾 台 車？ 我 有 兩 台 車。 | 🚗*2
+How many hats? I have [four/two/five]. | 你 有 幾 頂 帽子？ 我 有 四 頂 帽子。 | 🧢*4
+How many cookies? I have [three/six/four]. | 你 有 幾 片 餅乾？ 我 有 三 片 餅乾。 | 🍪*3
 
 @ shapes | 📐 | 什麼形狀 | 2
 What shape is it? It's a [circle/square/triangle]. | 這 是 什麼 形狀？ 是 圓形。 | 🔵
@@ -701,11 +701,11 @@ I [never/always/usually] drink coffee. | 我 從來 不 喝 咖啡。 | ☕
 @ jobs-do | 🩺 | 他做什麼工作 | 3
 What does he do? He's a [doctor/farmer/pilot]. | 他 做 什麼 工作？ 他 是 醫生。 | 🩺
 What does she do? She's a [cook/doctor/farmer]. | 她 做 什麼 工作？ 她 是 廚師。 | 🍳
-What does he do? He's a [firefighter/cook/pilot]. | 他 做 什麼 工作？ 他 是 消防員。 | 🚒
-What does she do? She's a [police officer/firefighter/cook]. | 她 做 什麼 工作？ 她 是 警察。 | 🚓
+What does he do? He's a [fireman/cook/pilot]. | 他 做 什麼 工作？ 他 是 消防員。 | 🚒
+What does she do? She's a [nurse/fireman/cook]. | 她 做 什麼 工作？ 她 是 護士。 | 💉
 What does he do? He's a [farmer/pilot/doctor]. | 他 做 什麼 工作？ 他 是 農夫。 | 🚜
-What does she do? She's a [pilot/farmer/bus driver]. | 她 做 什麼 工作？ 她 是 飛行員。 | ✈️
-What does he do? He's a [bus driver/pilot/police officer]. | 他 做 什麼 工作？ 他 是 公車 司機。 | 🚌
+What does she do? She's a [pilot/farmer/driver]. | 她 做 什麼 工作？ 她 是 飛行員。 | ✈️
+What does he do? He's a [driver/pilot/nurse]. | 他 做 什麼 工作？ 他 是 司機。 | 🚌
 What does she do? She's a [singer/doctor/farmer]. | 她 做 什麼 工作？ 她 是 歌手。 | 🎤
 
 @ have-to | 🧹 | 我必須 | 3

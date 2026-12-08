@@ -5980,15 +5980,15 @@
    "grade": 2,
    "items": [
     {
-     "en": "How many pencils do you have? I have three pencils.",
+     "en": "How many pencils? I have three.",
      "zh": "你有幾枝鉛筆？我有三枝鉛筆。",
      "zhuyin": "ㄋㄧˇ ㄧㄡˇ ㄐㄧˇ ㄓ ㄑㄧㄢ ㄅㄧˇ ㄨㄛˇ ㄧㄡˇ ㄙㄢ ㄓ ㄑㄧㄢ ㄅㄧˇ",
      "pic": "✏️*3",
-     "audio": "sentences/how-many-pencils-do-you-have-i-have-three-pencils.mp3",
-     "q": "How many pencils do you have?",
-     "a": "I have three pencils.",
-     "qAudio": "sentences/how-many-pencils-do-you-have.mp3",
-     "aAudio": "sentences/i-have-three-pencils.mp3",
+     "audio": "sentences/how-many-pencils-i-have-three.mp3",
+     "q": "How many pencils?",
+     "a": "I have three.",
+     "qAudio": "sentences/how-many-pencils.mp3",
+     "aAudio": "sentences/i-have-three.mp3",
      "blank": {
       "answer": "three",
       "options": [
@@ -5996,19 +5996,19 @@
        "two",
        "four"
       ],
-      "text": "I have ___ pencils."
+      "text": "I have ___."
      }
     },
     {
-     "en": "How many books do you have? I have two books.",
+     "en": "How many books? I have two.",
      "zh": "你有幾本書？我有兩本書。",
      "zhuyin": "ㄋㄧˇ ㄧㄡˇ ㄐㄧˇ ㄅㄣˇ ㄕㄨ ㄨㄛˇ ㄧㄡˇ ㄌㄧㄤˇ ㄅㄣˇ ㄕㄨ",
      "pic": "📖*2",
-     "audio": "sentences/how-many-books-do-you-have-i-have-two-books.mp3",
-     "q": "How many books do you have?",
-     "a": "I have two books.",
-     "qAudio": "sentences/how-many-books-do-you-have.mp3",
-     "aAudio": "sentences/i-have-two-books.mp3",
+     "audio": "sentences/how-many-books-i-have-two.mp3",
+     "q": "How many books?",
+     "a": "I have two.",
+     "qAudio": "sentences/how-many-books.mp3",
+     "aAudio": "sentences/i-have-two.mp3",
      "blank": {
       "answer": "two",
       "options": [
@@ -6016,19 +6016,19 @@
        "three",
        "five"
       ],
-      "text": "I have ___ books."
+      "text": "I have ___."
      }
     },
     {
-     "en": "How many balls do you have? I have four balls.",
+     "en": "How many balls? I have four.",
      "zh": "你有幾顆球？我有四顆球。",
      "zhuyin": "ㄋㄧˇ ㄧㄡˇ ㄐㄧˇ ㄎㄜ ㄑㄧㄡˊ ㄨㄛˇ ㄧㄡˇ ㄙˋ ㄎㄜ ㄑㄧㄡˊ",
      "pic": "⚽*4",
-     "audio": "sentences/how-many-balls-do-you-have-i-have-four-balls.mp3",
-     "q": "How many balls do you have?",
-     "a": "I have four balls.",
-     "qAudio": "sentences/how-many-balls-do-you-have.mp3",
-     "aAudio": "sentences/i-have-four-balls.mp3",
+     "audio": "sentences/how-many-balls-i-have-four.mp3",
+     "q": "How many balls?",
+     "a": "I have four.",
+     "qAudio": "sentences/how-many-balls.mp3",
+     "aAudio": "sentences/i-have-four.mp3",
      "blank": {
       "answer": "four",
       "options": [
@@ -6036,39 +6036,39 @@
        "three",
        "six"
       ],
-      "text": "I have ___ balls."
+      "text": "I have ___."
      }
     },
     {
-     "en": "How many dolls do you have? I have five dolls.",
-     "zh": "你有幾個洋娃娃？我有五個洋娃娃。",
-     "zhuyin": "ㄋㄧˇ ㄧㄡˇ ㄐㄧˇ ㄍㄜˋ ㄧㄤˊ ㄨㄚˊ ˙ㄨㄚ ㄨㄛˇ ㄧㄡˇ ㄨˇ ㄍㄜˋ ㄧㄤˊ ㄨㄚˊ ˙ㄨㄚ",
-     "pic": "🪆*5",
-     "audio": "sentences/how-many-dolls-do-you-have-i-have-five-dolls.mp3",
-     "q": "How many dolls do you have?",
-     "a": "I have five dolls.",
-     "qAudio": "sentences/how-many-dolls-do-you-have.mp3",
-     "aAudio": "sentences/i-have-five-dolls.mp3",
+     "en": "How many dolls? I have three.",
+     "zh": "你有幾個洋娃娃？我有三個洋娃娃。",
+     "zhuyin": "ㄋㄧˇ ㄧㄡˇ ㄐㄧˇ ㄍㄜˋ ㄧㄤˊ ㄨㄚˊ ˙ㄨㄚ ㄨㄛˇ ㄧㄡˇ ㄙㄢ ㄍㄜˋ ㄧㄤˊ ㄨㄚˊ ˙ㄨㄚ",
+     "pic": "🪆*3",
+     "audio": "sentences/how-many-dolls-i-have-three.mp3",
+     "q": "How many dolls?",
+     "a": "I have three.",
+     "qAudio": "sentences/how-many-dolls.mp3",
+     "aAudio": "sentences/i-have-three.mp3",
      "blank": {
-      "answer": "five",
+      "answer": "three",
       "options": [
-       "five",
+       "three",
        "four",
        "two"
       ],
-      "text": "I have ___ dolls."
+      "text": "I have ___."
      }
     },
     {
-     "en": "How many kites do you have? I have one kite.",
+     "en": "How many kites? I have one.",
      "zh": "你有幾個風箏？我有一個風箏。",
      "zhuyin": "ㄋㄧˇ ㄧㄡˇ ㄐㄧˇ ㄍㄜˋ ㄈㄥ ㄓㄥ ㄨㄛˇ ㄧㄡˇ ㄧ ㄍㄜˋ ㄈㄥ ㄓㄥ",
      "pic": "🪁*1",
-     "audio": "sentences/how-many-kites-do-you-have-i-have-one-kite.mp3",
-     "q": "How many kites do you have?",
-     "a": "I have one kite.",
-     "qAudio": "sentences/how-many-kites-do-you-have.mp3",
-     "aAudio": "sentences/i-have-one-kite.mp3",
+     "audio": "sentences/how-many-kites-i-have-one.mp3",
+     "q": "How many kites?",
+     "a": "I have one.",
+     "qAudio": "sentences/how-many-kites.mp3",
+     "aAudio": "sentences/i-have-one.mp3",
      "blank": {
       "answer": "one",
       "options": [
@@ -6076,67 +6076,67 @@
        "two",
        "three"
       ],
-      "text": "I have ___ kite."
+      "text": "I have ___."
      }
     },
     {
-     "en": "How many cars do you have? I have six cars.",
-     "zh": "你有幾台車？我有六台車。",
-     "zhuyin": "ㄋㄧˇ ㄧㄡˇ ㄐㄧˇ ㄊㄞˊ ㄔㄜ ㄨㄛˇ ㄧㄡˇ ㄌㄧㄡˋ ㄊㄞˊ ㄔㄜ",
-     "pic": "🚗*6",
-     "audio": "sentences/how-many-cars-do-you-have-i-have-six-cars.mp3",
-     "q": "How many cars do you have?",
-     "a": "I have six cars.",
-     "qAudio": "sentences/how-many-cars-do-you-have.mp3",
-     "aAudio": "sentences/i-have-six-cars.mp3",
-     "blank": {
-      "answer": "six",
-      "options": [
-       "six",
-       "five",
-       "three"
-      ],
-      "text": "I have ___ cars."
-     }
-    },
-    {
-     "en": "How many hats do you have? I have two hats.",
-     "zh": "你有幾頂帽子？我有兩頂帽子。",
-     "zhuyin": "ㄋㄧˇ ㄧㄡˇ ㄐㄧˇ ㄉㄧㄥˇ ㄇㄠˋ ˙ㄗ ㄨㄛˇ ㄧㄡˇ ㄌㄧㄤˇ ㄉㄧㄥˇ ㄇㄠˋ ˙ㄗ",
-     "pic": "🧢*2",
-     "audio": "sentences/how-many-hats-do-you-have-i-have-two-hats.mp3",
-     "q": "How many hats do you have?",
-     "a": "I have two hats.",
-     "qAudio": "sentences/how-many-hats-do-you-have.mp3",
-     "aAudio": "sentences/i-have-two-hats.mp3",
+     "en": "How many cars? I have two.",
+     "zh": "你有幾台車？我有兩台車。",
+     "zhuyin": "ㄋㄧˇ ㄧㄡˇ ㄐㄧˇ ㄊㄞˊ ㄔㄜ ㄨㄛˇ ㄧㄡˇ ㄌㄧㄤˇ ㄊㄞˊ ㄔㄜ",
+     "pic": "🚗*2",
+     "audio": "sentences/how-many-cars-i-have-two.mp3",
+     "q": "How many cars?",
+     "a": "I have two.",
+     "qAudio": "sentences/how-many-cars.mp3",
+     "aAudio": "sentences/i-have-two.mp3",
      "blank": {
       "answer": "two",
       "options": [
        "two",
-       "four",
-       "five"
+       "five",
+       "three"
       ],
-      "text": "I have ___ hats."
+      "text": "I have ___."
      }
     },
     {
-     "en": "How many cookies do you have? I have seven cookies.",
-     "zh": "你有幾片餅乾？我有七片餅乾。",
-     "zhuyin": "ㄋㄧˇ ㄧㄡˇ ㄐㄧˇ ㄆㄧㄢˋ ㄅㄧㄥˇ ㄍㄢ ㄨㄛˇ ㄧㄡˇ ㄑㄧ ㄆㄧㄢˋ ㄅㄧㄥˇ ㄍㄢ",
-     "pic": "🍪*7",
-     "audio": "sentences/how-many-cookies-do-you-have-i-have-seven-cookies.mp3",
-     "q": "How many cookies do you have?",
-     "a": "I have seven cookies.",
-     "qAudio": "sentences/how-many-cookies-do-you-have.mp3",
-     "aAudio": "sentences/i-have-seven-cookies.mp3",
+     "en": "How many hats? I have four.",
+     "zh": "你有幾頂帽子？我有四頂帽子。",
+     "zhuyin": "ㄋㄧˇ ㄧㄡˇ ㄐㄧˇ ㄉㄧㄥˇ ㄇㄠˋ ˙ㄗ ㄨㄛˇ ㄧㄡˇ ㄙˋ ㄉㄧㄥˇ ㄇㄠˋ ˙ㄗ",
+     "pic": "🧢*4",
+     "audio": "sentences/how-many-hats-i-have-four.mp3",
+     "q": "How many hats?",
+     "a": "I have four.",
+     "qAudio": "sentences/how-many-hats.mp3",
+     "aAudio": "sentences/i-have-four.mp3",
      "blank": {
-      "answer": "seven",
+      "answer": "four",
       "options": [
-       "seven",
+       "four",
+       "two",
+       "five"
+      ],
+      "text": "I have ___."
+     }
+    },
+    {
+     "en": "How many cookies? I have three.",
+     "zh": "你有幾片餅乾？我有三片餅乾。",
+     "zhuyin": "ㄋㄧˇ ㄧㄡˇ ㄐㄧˇ ㄆㄧㄢˋ ㄅㄧㄥˇ ㄍㄢ ㄨㄛˇ ㄧㄡˇ ㄙㄢ ㄆㄧㄢˋ ㄅㄧㄥˇ ㄍㄢ",
+     "pic": "🍪*3",
+     "audio": "sentences/how-many-cookies-i-have-three.mp3",
+     "q": "How many cookies?",
+     "a": "I have three.",
+     "qAudio": "sentences/how-many-cookies.mp3",
+     "aAudio": "sentences/i-have-three.mp3",
+     "blank": {
+      "answer": "three",
+      "options": [
+       "three",
        "six",
        "four"
       ],
-      "text": "I have ___ cookies."
+      "text": "I have ___."
      }
     }
    ]
@@ -8758,19 +8758,19 @@
      }
     },
     {
-     "en": "What does he do? He's a firefighter.",
+     "en": "What does he do? He's a fireman.",
      "zh": "他做什麼工作？他是消防員。",
      "zhuyin": "ㄊㄚ ㄗㄨㄛˋ ㄕㄣˊ ˙ㄇㄜ ㄍㄨㄥ ㄗㄨㄛˋ ㄊㄚ ㄕˋ ㄒㄧㄠ ㄈㄤˊ ㄩㄢˊ",
      "pic": "🚒",
-     "audio": "sentences/what-does-he-do-hes-a-firefighter.mp3",
+     "audio": "sentences/what-does-he-do-hes-a-fireman.mp3",
      "q": "What does he do?",
-     "a": "He's a firefighter.",
+     "a": "He's a fireman.",
      "qAudio": "sentences/what-does-he-do.mp3",
-     "aAudio": "sentences/hes-a-firefighter.mp3",
+     "aAudio": "sentences/hes-a-fireman.mp3",
      "blank": {
-      "answer": "firefighter",
+      "answer": "fireman",
       "options": [
-       "firefighter",
+       "fireman",
        "cook",
        "pilot"
       ],
@@ -8778,20 +8778,20 @@
      }
     },
     {
-     "en": "What does she do? She's a police officer.",
-     "zh": "她做什麼工作？她是警察。",
-     "zhuyin": "ㄊㄚ ㄗㄨㄛˋ ㄕㄣˊ ˙ㄇㄜ ㄍㄨㄥ ㄗㄨㄛˋ ㄊㄚ ㄕˋ ㄐㄧㄥˇ ㄔㄚˊ",
-     "pic": "🚓",
-     "audio": "sentences/what-does-she-do-shes-a-police-officer.mp3",
+     "en": "What does she do? She's a nurse.",
+     "zh": "她做什麼工作？她是護士。",
+     "zhuyin": "ㄊㄚ ㄗㄨㄛˋ ㄕㄣˊ ˙ㄇㄜ ㄍㄨㄥ ㄗㄨㄛˋ ㄊㄚ ㄕˋ ㄏㄨˋ ㄕˋ",
+     "pic": "💉",
+     "audio": "sentences/what-does-she-do-shes-a-nurse.mp3",
      "q": "What does she do?",
-     "a": "She's a police officer.",
+     "a": "She's a nurse.",
      "qAudio": "sentences/what-does-she-do.mp3",
-     "aAudio": "sentences/shes-a-police-officer.mp3",
+     "aAudio": "sentences/shes-a-nurse.mp3",
      "blank": {
-      "answer": "police officer",
+      "answer": "nurse",
       "options": [
-       "police officer",
-       "firefighter",
+       "nurse",
+       "fireman",
        "cook"
       ],
       "text": "She's a ___."
@@ -8832,27 +8832,27 @@
       "options": [
        "pilot",
        "farmer",
-       "bus driver"
+       "driver"
       ],
       "text": "She's a ___."
      }
     },
     {
-     "en": "What does he do? He's a bus driver.",
-     "zh": "他做什麼工作？他是公車司機。",
-     "zhuyin": "ㄊㄚ ㄗㄨㄛˋ ㄕㄣˊ ˙ㄇㄜ ㄍㄨㄥ ㄗㄨㄛˋ ㄊㄚ ㄕˋ ㄍㄨㄥ ㄔㄜ ㄙ ㄐㄧ",
+     "en": "What does he do? He's a driver.",
+     "zh": "他做什麼工作？他是司機。",
+     "zhuyin": "ㄊㄚ ㄗㄨㄛˋ ㄕㄣˊ ˙ㄇㄜ ㄍㄨㄥ ㄗㄨㄛˋ ㄊㄚ ㄕˋ ㄙ ㄐㄧ",
      "pic": "🚌",
-     "audio": "sentences/what-does-he-do-hes-a-bus-driver.mp3",
+     "audio": "sentences/what-does-he-do-hes-a-driver.mp3",
      "q": "What does he do?",
-     "a": "He's a bus driver.",
+     "a": "He's a driver.",
      "qAudio": "sentences/what-does-he-do.mp3",
-     "aAudio": "sentences/hes-a-bus-driver.mp3",
+     "aAudio": "sentences/hes-a-driver.mp3",
      "blank": {
-      "answer": "bus driver",
+      "answer": "driver",
       "options": [
-       "bus driver",
+       "driver",
        "pilot",
-       "police officer"
+       "nurse"
       ],
       "text": "He's a ___."
      }
