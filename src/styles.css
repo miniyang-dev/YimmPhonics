@@ -1208,8 +1208,8 @@ button {
 }
 /* 家長頁：每個小朋友的年級（卡片底色跟選項一樣，選項改白底） */
 .grade-row {
-  display: flex;
-  flex-wrap: wrap;
+  display: grid;
+  grid-template-columns: auto repeat(3, minmax(0, 1fr));
   align-items: center;
   gap: 8px;
   margin: 8px 0 10px;
@@ -1217,7 +1217,22 @@ button {
 .grade-label {
   font-size: 15px;
   font-weight: 700;
-  margin-right: 4px;
+  margin-right: 2px;
+}
+/* 三個年級排成一排平分，手機上「5-6 年級」才不會掉到第二行 */
+.grade-row .rest-opt {
+  min-width: 0;
+  padding: 0 4px;
+  white-space: nowrap;
+}
+/* 很窄的手機：「年級」自己一行，三顆按鈕在下面 */
+@media (max-width: 340px) {
+  .grade-row {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+  .grade-label {
+    grid-column: 1 / -1;
+  }
 }
 .grade-row .rest-opt:not(.on) {
   background: #fff;
@@ -3351,5 +3366,23 @@ img.char-body {
     min-width: 220px;
     min-height: 190px;
     font-size: 100px;
+  }
+}
+/* 家長設定在手機上：按鈕列不要剩一顆掉到下一行 */
+@media (max-width: 599px) {
+  /* 「產生配對碼」自己一整排，分享／複製兩顆平分 */
+  .backup-row:has(> .backup-btn:nth-child(3)) > .backup-btn {
+    flex: 1 1 0;
+  }
+  .backup-row:has(> .backup-btn:nth-child(3)) > .backup-btn.primary {
+    flex-basis: 100%;
+  }
+  /* 每輪提醒：六個選項排成 3 × 2 */
+  .rest-row {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+  .rest-row .rest-opt {
+    min-width: 0;
   }
 }
