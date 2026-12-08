@@ -68,3 +68,38 @@ export async function familyName(): Promise<string | null> {
     return null;
   }
 }
+
+export type PairCode = { code: string; expiresAt: number };
+
+/** 這台（已經接上的）裝置產生配對碼，給新裝置輸入 */
+export async function makePairCode(): Promise<PairCode | null> {
+  try {
+    const res = await fetch('./__pair', { method: 'POST', headers: familyHeaders(), cache: 'no-store' });
+    return res.ok ? ((await res.json()) as PairCode) : null;
+  } catch {
+    return null;
+  }
+}
+
+/** 新裝置用配對碼換家庭代碼：成功回傳代碼，'wait' 是猜錯太多次要等一下，null 是碼不對 */
+export async function claimPairCode(code: string): Promise<string | 'wait' | null> {
+  try {
+    const res = await fetch('./__pair/claim', {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify({ code }),
+      cache: 'no-store',
+    });
+    if (res.status === 429) return 'wait';
+    if (!res.ok) return null;
+    const { id } = (await res.json()) as { id?: string };
+    return id && ID_RE.test(id) ? id : null;
+  } catch {
+    return null;
+  }
+}
+
+/** 加入某個家庭：跟點邀請連結一樣走 #f=（main.tsx 收到會重新載入，清掉這台原本的進度再讀那家的） */
+export function joinFamily(id: string) {
+  location.hash = 'f=' + id;
+}

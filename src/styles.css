@@ -3116,3 +3116,30 @@ img.char-body {
 .backup-btn:disabled {
   opacity: 0.45;
 }
+.pair-input {
+  font-size: 26px !important;
+  letter-spacing: 0.2em;
+  text-align: center;
+}
+.pair-code {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: 4px 14px;
+}
+.pair-code b {
+  font-family: ui-monospace, 'Consolas', monospace;
+  font-size: 40px;
+  letter-spacing: 0.08em;
+}
+.pair-code span {
+  color: #5b6f8c;
+  font-size: 15px;
+}
+.admin-pair {
+  margin: 8px 0;
+  padding: 12px 16px;
+  border-radius: 16px;
+  background: #fff8e1;
+  font-size: 17px;
+}

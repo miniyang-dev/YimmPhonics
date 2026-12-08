@@ -4,7 +4,7 @@
 //   FamilySection  家長設定裡的「我家的連結」
 import { useEffect, useState } from 'react';
 import Emoji from '../Emoji';
-import { adminToken, familyId, familyLink, familyName } from '../lib/family';
+import { adminToken, claimPairCode, familyId, familyLink, familyName, joinFamily, makePairCode, type PairCode } from '../lib/family';
 
 async function copyText(text: string): Promise<boolean> {
   try {
@@ -36,47 +36,78 @@ function codeFrom(text: string): string | null {
 
 export function NeedInvite() {
   const [text, setText] = useState('');
-  const [bad, setBad] = useState(false);
-  // 主畫面的 App、LINE 裡的瀏覽器跟 Safari 是分開的，點連結不一定會開在這裡：讓家長把連結貼進來
-  const join = () => {
-    const code = codeFrom(text);
-    if (!code) return setBad(true);
-    location.hash = 'f=' + code; // main.tsx 收到 hashchange 會重新載入
+  const [msg, setMsg] = useState('');
+  const [busy, setBusy] = useState(false);
+  // 主畫面的 App、LINE 裡的瀏覽器跟 Safari 是分開的，點連結不一定會開在這裡：
+  // 讓家長輸入另一台裝置給的 6 位數配對碼（也收整條邀請連結）
+  const join = async () => {
+    const link = codeFrom(text);
+    if (link) return joinFamily(link);
+    const digits = text.replace(/\D/g, '');
+    if (digits.length !== 6) return setMsg('配對碼是 6 位數字。');
+    setBusy(true);
+    const r = await claimPairCode(digits);
+    setBusy(false);
+    if (r === 'wait') setMsg('試太多次了，請過 10 分鐘再試。');
+    else if (!r) setMsg('配對碼不對或已經過期，請在另一台裝置重新產生一組。');
+    else joinFamily(r);
   };
   return (
     <div className="screen center">
       <img className="logo" src="./logo.svg" alt="Yimm Phonics" draggable={false} />
       <div className="invite-card">
         <p className="invite-big">
-          <Emoji e="💌" /> 要用邀請連結進來喔
+          <Emoji e="💌" /> 輸入配對碼
         </p>
-        <p>
-          這個網站要用家長拿到的邀請連結打開，才會有自己家的小朋友和進度。
-          <br />
-          請點 LINE 或訊息裡收到的那條連結；之前點過的話，可能是瀏覽器的資料被清掉了，再點一次就好，進度都還在。
-        </p>
-        <p className="hint">從主畫面的圖示打開的話，點連結會跑到 Safari：請把連結複製起來，貼在這裡。</p>
+        <p>在已經能玩的裝置上打開「家長設定」→「我家的連結」→「產生配對碼」，把 6 位數字輸入在這裡。</p>
         <div className="admin-new">
           <input
+            className="pair-input"
             value={text}
             onChange={(e) => {
               setText(e.target.value);
-              setBad(false);
+              setMsg('');
             }}
-            onKeyDown={(e) => e.key === 'Enter' && join()}
-            placeholder="貼上邀請連結"
-            aria-label="邀請連結"
+            onKeyDown={(e) => e.key === 'Enter' && void join()}
+            placeholder="6 位數字"
+            aria-label="配對碼"
+            inputMode="numeric"
+            autoComplete="one-time-code"
             autoCapitalize="off"
             autoCorrect="off"
             spellCheck={false}
           />
-          <button className="backup-btn primary" onClick={join} disabled={!text.trim()}>
+          <button className="backup-btn primary" onClick={() => void join()} disabled={!text.trim() || busy}>
             進入
           </button>
         </div>
-        {bad && <p className="hint warn">這不像邀請連結，請整條複製再貼一次。</p>}
+        {msg && <p className="hint warn">{msg}</p>}
+        <p className="hint">
+          第一次使用：請點家長傳給你的邀請連結。之前點過、現在又看到這個畫面，可能是瀏覽器的資料被清掉了，再點一次連結或輸入配對碼就好，進度都還在。
+        </p>
       </div>
     </div>
+  );
+}
+
+/** 配對碼大大地顯示，旁邊倒數 */
+function PairCodeView({ pair }: { pair: PairCode }) {
+  const [now, setNow] = useState(Date.now);
+  useEffect(() => {
+    const t = window.setInterval(() => setNow(Date.now()), 1000);
+    return () => window.clearInterval(t);
+  }, []);
+  const left = Math.max(0, Math.round((pair.expiresAt - now) / 1000));
+  if (!left) return <p className="hint warn">配對碼過期了，再產生一組。</p>;
+  return (
+    <p className="pair-code" role="status">
+      <b>
+        {pair.code.slice(0, 3)} {pair.code.slice(3)}
+      </b>
+      <span>
+        在新裝置輸入，{Math.floor(left / 60)}:{String(left % 60).padStart(2, '0')} 內有效、用一次就失效
+      </span>
+    </p>
   );
 }
 
@@ -85,6 +116,7 @@ export function FamilySection() {
   const id = familyId();
   const [name, setName] = useState<string | null>(null);
   const [msg, setMsg] = useState('');
+  const [pair, setPair] = useState<PairCode | null>(null);
   useEffect(() => {
     if (id) void familyName().then(setName);
   }, [id]);
@@ -94,17 +126,29 @@ export function FamilySection() {
     <section>
       <h3>我家的連結（{name}）</h3>
       <p className="hint">
-        換一台平板或手機玩，或給另一位家長用：在那台裝置打開這條連結就好，大家看到的是同一份進度。
-        這條連結就是你家的鑰匙，只傳給自己家人。
+        換一台平板或手機玩，或給另一位家長用：按「產生配對碼」，在那台裝置輸入 6 位數字；或把連結傳過去點開。
+        大家看到的是同一份進度。連結就是你家的鑰匙，只傳給自己家人。
       </p>
       <div className="backup-row">
-        <button className="backup-btn primary" onClick={() => void shareLink(name, url).then(setMsg)}>
+        <button
+          className="backup-btn primary"
+          onClick={() =>
+            void makePairCode().then((p) => {
+              setPair(p);
+              setMsg(p ? '' : '產生不了配對碼，請確認有連上網路。');
+            })
+          }
+        >
+          產生配對碼
+        </button>
+        <button className="backup-btn" onClick={() => void shareLink(name, url).then(setMsg)}>
           分享連結
         </button>
         <button className="backup-btn" onClick={() => void copyText(url).then((ok) => setMsg(ok ? '已複製連結' : ''))}>
           複製連結
         </button>
       </div>
+      {pair && <PairCodeView key={pair.code} pair={pair} />}
       {msg && (
         <p className="hint ok" role="status">
           {msg}
@@ -128,10 +172,11 @@ export function Admin() {
   const [error, setError] = useState('');
   const [newName, setNewName] = useState('');
   const [msg, setMsg] = useState('');
+  const [pair, setPair] = useState<{ name: string; pair: PairCode } | null>(null);
 
-  const call = async (method: string, body?: object): Promise<Response | null> => {
+  const call = async (method: string, body?: object, url = './__admin/families'): Promise<Response | null> => {
     try {
-      const res = await fetch('./__admin/families', {
+      const res = await fetch(url, {
         method,
         cache: 'no-store',
         headers: { 'X-Admin': token ?? '', ...(body ? { 'Content-Type': 'application/json' } : {}) },
@@ -160,6 +205,10 @@ export function Admin() {
     setNewName('');
     setMsg(`已新增「${name}」，按「分享連結」傳給他們。`);
     await reload();
+  };
+  const pairFor = async (r: FamilyRow) => {
+    const res = await call('POST', { id: r.id }, './__admin/pair');
+    if (res) setPair({ name: r.name, pair: (await res.json()) as PairCode });
   };
   const rename = async (r: FamilyRow) => {
     const name = window.prompt('新的名字', r.name)?.trim();
@@ -197,6 +246,12 @@ export function Admin() {
               {msg}
             </p>
           )}
+          {pair && (
+            <div className="admin-pair">
+              <b>{pair.name}</b> 的配對碼（當面告訴對方，在他的裝置輸入）：
+              <PairCodeView key={pair.pair.code} pair={pair.pair} />
+            </div>
+          )}
           <p className="hint">
             {rows ? `共 ${rows.length} 個家庭。` : '讀取中…'}
             每個家庭一條連結，傳給那一家的家長；連結就是鑰匙，不用帳號密碼。不想讓某家再用就停用（進度會保留）。
@@ -216,6 +271,9 @@ export function Admin() {
                   </button>
                   <button className="backup-btn" onClick={() => void copyText(familyLink(r.id)).then((ok) => ok && setMsg(`已複製「${r.name}」的連結`))} disabled={r.disabled}>
                     複製
+                  </button>
+                  <button className="backup-btn" onClick={() => void pairFor(r)} disabled={r.disabled}>
+                    配對碼
                   </button>
                   <button className="backup-btn" onClick={() => void rename(r)}>
                     改名

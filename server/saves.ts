@@ -22,10 +22,18 @@
  *   GET  /__admin/families    家庭列表（要帶 X-Admin 標頭）
  *   POST /__admin/families    新增家庭 { name } → { id, name }
  *   PATCH /__admin/families   改名或停用 { id, name?, disabled? }
+ *   POST /__admin/pair        幫某個家庭產生配對碼 { id } → { code, expiresAt }
+ *   POST /__pair              已經接上的裝置產生配對碼（帶 X-Family）→ { code, expiresAt }
+ *   POST /__pair/claim        新裝置用配對碼換家庭代碼 { code } → { id, name }
+ *
+ * 配對碼：6 位數字、10 分鐘有效、用一次就失效，只存在記憶體裡（伺服器重開就沒了，再產生一次就好）。
+ *   iPad 主畫面的 App、LINE 內建瀏覽器跟 Safari 的資料是分開的，點連結不一定開在要的地方，
+ *   所以讓家長在新裝置上輸入 6 位數字就能接上。為了防止有人亂猜：
+ *   同一個來源 10 分鐘內猜錯 8 次就先擋住，全部來源加起來 10 分鐘內錯 100 次也先暫停。
  */
 import { copyFileSync, existsSync, mkdirSync, readFileSync, readdirSync, renameSync, rmSync, statSync, writeFileSync } from 'node:fs';
 import type { IncomingMessage, ServerResponse } from 'node:http';
-import { randomBytes, timingSafeEqual } from 'node:crypto';
+import { randomBytes, randomInt, timingSafeEqual } from 'node:crypto';
 import { join } from 'node:path';
 
 const MAX_BODY = 5_000_000;
@@ -223,6 +231,55 @@ function handleAdmin(req: IncomingMessage, res: ServerResponse, dir: string) {
   });
 }
 
+// ---------- 配對碼 ----------
+const PAIR_MS = 10 * 60 * 1000;
+const FAIL_PER_SOURCE = 8;
+const FAIL_TOTAL = 100;
+const pairs = new Map<string, { id: string; exp: number }>();
+let fails: { src: string; at: number }[] = [];
+
+function makePair(id: string) {
+  const now = Date.now();
+  for (const [c, p] of pairs) if (p.exp < now || p.id === id) pairs.delete(c); // 一家同時只有一組
+  let code: string;
+  do code = String(randomInt(0, 1_000_000)).padStart(6, '0');
+  while (pairs.has(code));
+  pairs.set(code, { id, exp: now + PAIR_MS });
+  return { code, expiresAt: now + PAIR_MS };
+}
+/** 來源：經過 Cloudflare 的是 CF-Connecting-IP，本機測試就用連線的位址 */
+const sourceOf = (req: IncomingMessage) => header(req, 'cf-connecting-ip') ?? req.socket.remoteAddress ?? '?';
+
+function handleClaim(req: IncomingMessage, res: ServerResponse, dir: string) {
+  if (req.method !== 'POST') {
+    res.statusCode = 405;
+    return res.end();
+  }
+  const now = Date.now();
+  fails = fails.filter((f) => now - f.at < PAIR_MS);
+  const src = sourceOf(req);
+  if (fails.length >= FAIL_TOTAL || fails.filter((f) => f.src === src).length >= FAIL_PER_SOURCE) {
+    return sendJson(res, 429, '{"error":"wait"}');
+  }
+  readBody(req, res, MAX_ADMIN_BODY, (text) => {
+    let code = '';
+    try {
+      const c = (JSON.parse(text) as { code?: unknown }).code;
+      code = typeof c === 'string' ? c.replace(/\D/g, '') : '';
+    } catch {
+      // 當作猜錯
+    }
+    const p = pairs.get(code);
+    const fam = p && p.exp > now ? readRegistry(dir)[p.id] : undefined;
+    if (!p || !fam || fam.disabled) {
+      fails.push({ src, at: now });
+      return sendJson(res, 404, '{"error":"code"}');
+    }
+    pairs.delete(code);
+    sendJson(res, 200, JSON.stringify({ id: p.id, name: fam.name }));
+  });
+}
+
 export function savesMiddleware(dir: string, families: boolean) {
   if (families) adminToken(dir);
   return (req: IncomingMessage, res: ServerResponse, next: () => void) => {
@@ -232,19 +289,45 @@ export function savesMiddleware(dir: string, families: boolean) {
       res.statusCode = 404;
       return res.end();
     }
-    if (path !== '/__progress' && path !== '/__family' && path !== '/__admin/families') return next();
+    if (!['/__progress', '/__family', '/__admin/families', '/__admin/pair', '/__pair', '/__pair/claim'].includes(path)) return next();
     res.setHeader('Cache-Control', 'no-store');
     if (!families) {
       if (path !== '/__progress') return next();
       return handleProgress(req, res, dir, null);
     }
     if (path === '/__admin/families') return handleAdmin(req, res, dir);
+    if (path === '/__admin/pair') {
+      if (!sameSecret(header(req, 'x-admin'), adminToken(dir)) || req.method !== 'POST') {
+        res.statusCode = 403;
+        return res.end();
+      }
+      return readBody(req, res, MAX_ADMIN_BODY, (text) => {
+        let id = '';
+        try {
+          const v = (JSON.parse(text) as { id?: unknown }).id;
+          id = typeof v === 'string' ? v : '';
+        } catch {
+          // 下面回 404
+        }
+        const fam = readRegistry(dir)[id];
+        if (!fam || fam.disabled) return sendJson(res, 404, '{"error":"family"}');
+        sendJson(res, 200, JSON.stringify(makePair(id)));
+      });
+    }
+    if (path === '/__pair/claim') return handleClaim(req, res, dir);
     // 家庭模式：要帶名冊裡、沒被停用的家庭代碼
     const id = header(req, 'x-family');
     if (!id) return sendJson(res, 401, '{"error":"family"}');
     const fam = ID_RE.test(id) ? readRegistry(dir)[id] : undefined;
     if (!fam || fam.disabled) return sendJson(res, 403, '{"error":"family"}');
     if (path === '/__family') return sendJson(res, 200, JSON.stringify({ name: fam.name }));
+    if (path === '/__pair') {
+      if (req.method !== 'POST') {
+        res.statusCode = 405;
+        return res.end();
+      }
+      return sendJson(res, 200, JSON.stringify(makePair(id)));
+    }
     return handleProgress(req, res, familyDir(dir, id), KEEP_DAILY);
   };
 }
