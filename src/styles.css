@@ -2865,8 +2865,9 @@ img.char-body {
 .sentence-side {
   container-type: inline-size;
 }
+/* .choice 自己也是 container（見下面「選項太長」），所以 100cqw 是這顆按鈕裡面的寬度 */
 .sentence-side .choices.row[style*='--len'] .choice .letter {
-  font-size: min(1em, calc(((100cqw - 20px) / 3 - 16px) / var(--len) / 0.6));
+  font-size: min(1em, calc((100cqw - 4px) / var(--len) / 0.6));
 }
 /* 手機直放：長句子的積木排成好幾行，格子和積木小一點，整題才放得進一個畫面 */
 @media (orientation: portrait) and (max-width: 599px) {
@@ -2979,8 +2980,9 @@ img.char-body {
 .menu .theme-btn {
   container-type: inline-size;
 }
+/* 一個字含注音實際約 1.76em 寬；抓 1.8，手機 360 寬的三欄卡片字才不會小到 13px */
 .theme-btn[style*='--n'] .zhuyin {
-  font-size: min(24px, calc((100cqw - 10px) / var(--n) / 1.9));
+  font-size: min(24px, calc((100cqw - 6px) / var(--n) / 1.8));
 }
 /* 五個字以上：排成兩行（每個字約 1.8em 寬，含間距），一行剛好 --n 個字 */
 .theme-btn.two-line .zhuyin {
@@ -3194,4 +3196,160 @@ img.char-body {
   font-size: 18px;
   font-weight: 700;
   cursor: pointer;
+}
+
+/* ---------- 跑版修正（2026-12-08 手機／iPad 檢視） ---------- */
+/* 首頁「考前練習」四個字在手機上擠不進小卡：排成兩行、一行兩個字（一個字含注音約 1.8em 寬） */
+@media (max-width: 599px), (orientation: landscape) and (max-height: 520px) {
+  .extra-card.special .zhuyin {
+    flex-wrap: wrap;
+    row-gap: 0.1em;
+    box-sizing: border-box;
+    padding-inline: max(0px, calc(50% - 1.8em));
+  }
+}
+/* 手機橫放：底下三張小卡很窄，拿掉圖示讓字大一點（原本小到 12px） */
+@media (orientation: landscape) and (max-height: 520px) {
+  .extra-card .emoji {
+    display: none;
+  }
+  .extra-card .zhuyin {
+    font-size: 18px;
+  }
+  .extra-card.special .zhuyin {
+    flex: 0 0 auto;
+    width: 3.6em;
+    padding-inline: 0;
+  }
+  .extra-card .review-count {
+    font-size: 18px;
+  }
+  /* 商店：右半邊放不下四個橫的分頁，改成圖示在上、字在下，四格平分 */
+  .shop-main {
+    min-width: 0;
+  }
+  .shop .shop-tabs {
+    gap: 6px;
+    margin-bottom: 8px;
+  }
+  .shop-tab {
+    flex: 1;
+    min-width: 0;
+    min-height: 56px;
+    flex-direction: column;
+    justify-content: center;
+    gap: 0;
+    padding: 4px 2px;
+    font-size: 22px;
+  }
+  .shop-tab .zhuyin {
+    font-size: 15px;
+  }
+  .shop .shop-grid {
+    grid-template-columns: repeat(auto-fill, minmax(96px, 1fr));
+    gap: 8px;
+  }
+  /* 句子題：圖右上角的喇叭會壓到右邊第一個選項，中間多留一點 */
+  .play.k-sentence .game {
+    gap: 30px;
+  }
+  /* 句子題的圖卡：中文句子排成三行會比畫面高，卡片放寬、圖縮小，排成兩行 */
+  .play .sentence-picture {
+    flex-basis: 46%;
+    max-width: 46%;
+    font-size: min(16vh, 64px);
+  }
+  .play .sentence-picture .zhuyin-text {
+    font-size: min(5vh, 20px);
+  }
+}
+.shop-main {
+  min-width: 0;
+}
+
+/* iPad 直放：題目和選項原本照手機的上限，在大螢幕上顯得很小、選項還會擠成兩行 */
+@media (orientation: portrait) and (min-width: 600px) and (min-height: 800px) {
+  .play .speaker {
+    width: 176px;
+    height: 176px;
+    font-size: 84px;
+  }
+  .play .choices {
+    width: min(100%, 620px);
+    gap: 20px;
+  }
+  .play .choice {
+    min-height: 104px;
+    font-size: 48px;
+  }
+  .play .choice .zhuyin {
+    font-size: min(46px, calc((100cqw - 8px) / var(--zn, 1) / 1.9));
+  }
+  .play .picture {
+    min-width: 280px;
+    padding: 24px 32px 18px;
+    font-size: 150px;
+  }
+  .play .picture-photo {
+    width: 340px;
+    height: 244px;
+  }
+  .play .vocab-card {
+    min-width: 480px;
+  }
+  .play .vocab-photo {
+    width: 420px;
+    height: 296px;
+  }
+  .play .vocab-word {
+    font-size: 92px;
+  }
+  .play .vocab-card .zhuyin {
+    font-size: 56px;
+  }
+  .play .bubbles {
+    max-width: 720px;
+  }
+  .play .bubble {
+    width: 184px;
+    height: 184px;
+    font-size: 104px;
+  }
+  .play .slots .slot,
+  .play .tray .tile {
+    width: 124px;
+    height: 124px;
+    font-size: 84px;
+  }
+  .play .sentence-picture {
+    max-width: 640px;
+    font-size: 140px;
+  }
+  .play .sentence-picture .zhuyin-text {
+    font-size: 38px;
+  }
+  .sentence-q {
+    font-size: 42px;
+  }
+  .word-slot {
+    min-height: 76px;
+    font-size: 50px;
+  }
+  .word-tile {
+    min-width: 92px;
+    min-height: 92px;
+    padding: 10px 24px;
+    font-size: 50px;
+  }
+  .sentence-blank {
+    font-size: 50px;
+  }
+  .choices.row .choice {
+    font-size: 46px;
+  }
+  .pic-choice {
+    min-width: 220px;
+    min-height: 190px;
+    font-size: 100px;
+  }
 }
