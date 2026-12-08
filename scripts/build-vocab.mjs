@@ -14,6 +14,8 @@ import { createInterface } from 'node:readline';
 import { join } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { toTw, zhuyinOf } from './zhuyin.mjs';
+// 注音只算國字（「矮的、短的」的頓號不佔一組）
+const hanOnly = (s) => (typeof s === 'string' ? s.replace(/[^\p{Script=Han}]/gu, '') : s);
 
 const TARGET = 5000;
 const src = process.argv[2];
@@ -210,7 +212,7 @@ const seen = new Set();
 const skipped = [];
 for (const [word, zh] of KIDS) {
   const key = word.toLowerCase();
-  const zy = zhuyinOf(zh);
+  const zy = zhuyinOf(hanOnly(zh));
   if (seen.has(key) || !zy) {
     if (!zy) skipped.push(word);
     continue;
@@ -224,7 +226,7 @@ for (const c of candidates) {
   const key = c.word.toLowerCase();
   if (seen.has(key)) continue;
   const zh = FIXES[c.word] ?? OVERRIDES[c.word] ?? (pickGloss(c.translation) ? toTw(pickGloss(c.translation)) : null);
-  const zy = zh ? zhuyinOf(zh) : null;
+  const zy = zh ? zhuyinOf(hanOnly(zh)) : null;
   if (!zh || !zy) {
     skipped.push(c.word);
     continue;
@@ -236,7 +238,7 @@ for (const c of candidates) {
 let extraCount = 0;
 for (const [word, zh] of EXTRA) {
   const key = word.toLowerCase();
-  const zy = zhuyinOf(zh);
+  const zy = zhuyinOf(hanOnly(zh));
   if (seen.has(key) || !zy) {
     console.log(seen.has(key) ? `（補充字 ${word} 詞庫已經有了，可以從 vocab-extra.txt 拿掉）` : `補充字 ${word} 取不到注音`);
     continue;
@@ -353,7 +355,7 @@ const themeProblems = [];
       if (used.has(key)) themeProblems.push(`${word} 重複出現在 ${used.get(key)} 和 ${cur.id}`);
       used.set(key, cur.id);
       if (zh) {
-        const zy = zhuyinOf(zh);
+        const zy = zhuyinOf(hanOnly(zh));
         if (!zy) themeProblems.push(`${cur.id}: ${word}=${zh} 取不到注音`);
         cur.words.push([word, zh, zy ?? '']);
       } else cur.words.push(have.get(key)[0]);

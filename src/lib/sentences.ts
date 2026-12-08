@@ -59,10 +59,23 @@ export const answerClip = (it: SentenceItem) => (it.a && it.aAudio ? clipOf(it.a
 export const distractors = (item: SentenceItem, pattern: Pattern) =>
   pattern.items.filter((x) => x !== item && !item.apart?.includes(x.pic));
 
-/** 看圖選回答的選項：答案＋同一包裡其他不一樣的回答（最多三個） */
+/**
+ * 回答裡的空格換成選字填空的錯選項：「Yes, I do.」→「Yes, I am.」「Yes, I does.」
+ * 只有 Yes／No 兩種回答的句型（你喜歡嗎、你會嗎…）靠這個湊到三個選項，不會變成二選一。
+ */
+export function wrongAnswers(item: SentenceItem): string[] {
+  if (!item.blank || !item.a) return [];
+  const part = item.blank.text.slice(item.blank.text.indexOf('?') + 1).trim();
+  if (!part.includes('___')) return [];
+  return item.blank.options.slice(1).map((o) => part.replace('___', o)).filter((a) => a !== item.a);
+}
+
+/** 看圖選回答的選項：答案＋同一包裡其他不一樣的回答，不夠兩個就用文法錯的回答補（共三個） */
 export function answerOptions(item: SentenceItem, pattern: Pattern): string[] {
   const others = [...new Set(distractors(item, pattern).map((x) => x.a).filter((a): a is string => !!a && a !== item.a))];
-  return shuffle([item.a!, ...shuffle(others).slice(0, 2)]);
+  const picked = shuffle(others).slice(0, 2);
+  for (const w of shuffle(wrongAnswers(item))) if (picked.length < 2 && !picked.includes(w)) picked.push(w);
+  return shuffle([item.a!, ...picked]);
 }
 function canDo(kind: SentenceKind, item: SentenceItem, pattern: Pattern): boolean {
   if (kind === 'blank') return !!item.blank;

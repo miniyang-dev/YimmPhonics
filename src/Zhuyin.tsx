@@ -46,6 +46,8 @@ export function ZhuyinText({ text, zhuyin }: { text: string; zhuyin: string }) {
  */
 export default function Zhuyin({ text, zhuyin }: { text: string; zhuyin: string }) {
   const chars = [...text];
+  // 有標點（「職業（一）」「矮的、短的」）：注音只對國字，交給 ZhuyinText 排，標點才不會吃掉注音
+  if (chars.some((c) => !HAN.test(c))) return <ZhuyinText text={text} zhuyin={zhuyin} />;
   const groups = zhuyin.split(/\s+/);
   return (
     <span className="zhuyin" aria-label={text}>

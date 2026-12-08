@@ -42,7 +42,7 @@ afternoon=下午 evening=傍晚 Monday=星期一 Tuesday=星期二 Wednesday=星
 Saturday=星期六 Sunday=星期日 spring=春天 summer=夏天 autumn=秋天 winter=冬天 birthday=生日 time=時間
 hour=小時 minute=分鐘
 # 形容
-big=大的 small=小的 tall=高的 short=矮的 long=長的 fat=胖的 thin=瘦的 hot=熱的 cold=冷的 warm=溫暖的
+big=大的 small=小的 tall=高的 short=矮的、短的 long=長的 fat=胖的 thin=瘦的 hot=熱的 cold=冷的 warm=溫暖的
 cool=涼爽的 happy=快樂的 sad=難過的 angry=生氣的 tired=累的 hungry=餓的 thirsty=口渴的 good=好的 bad=壞的
 new=新的 old=老的 young=年輕的 fast=快的 slow=慢的 clean=乾淨的 dirty=髒的 cute=可愛的 pretty=漂亮的
 beautiful=美麗的 nice=好的 kind=親切的 strong=強壯的 sick=生病的 full=滿的 easy=簡單的 hard=困難的
