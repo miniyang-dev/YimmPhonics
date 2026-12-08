@@ -136,8 +136,11 @@ export function FamilySection() {
   if (!id || !name) return null;
   const url = familyLink(id);
   return (
-    <section>
-      <h3>其他裝置（{name}）</h3>
+    <details className="fold">
+      <summary>
+        <span className="fold-name">其他裝置</span>
+        <span className="fold-note">{name}</span>
+      </summary>
       <p className="hint">在新裝置輸入配對碼，或打開連結，就能接著同一份進度玩。連結只給家人。</p>
       <div className="backup-row">
         <button
@@ -164,7 +167,7 @@ export function FamilySection() {
           {msg}
         </p>
       )}
-    </section>
+    </details>
   );
 }
 
@@ -215,37 +218,26 @@ function AdminLogin({ onDone }: { onDone: () => void }) {
 }
 
 /**
- * 家長設定最下面：網站管理者的入口。這台登入過就直接有「家庭管理」按鈕；
- * 沒有的話收起來，一般家長看到的只是一行小字。
+ * 家長設定「其他」裡：網站管理者的入口。這台登入過就是一行「家庭管理」直接打開；
+ * 沒有的話是一行收起來的「網站管理者」，點開才有密碼框。
  */
 export function AdminEntry() {
-  const [open, setOpen] = useState(false);
   if (!familyId() && !adminToken()) return null; // 家裡的一般模式沒有家庭管理
   if (adminToken()) {
     return (
-      <section>
-        <h3>網站管理</h3>
-        <div className="backup-row">
-          <button className="backup-btn primary" onClick={openAdmin}>
-            家庭管理
-          </button>
-        </div>
-      </section>
+      <button className="fold-row" onClick={openAdmin}>
+        <span className="fold-name">家庭管理</span>
+        <span className="chev" aria-hidden="true" />
+      </button>
     );
   }
   return (
-    <section>
-      {!open ? (
-        <button className="link-btn" onClick={() => setOpen(true)}>
-          我是網站管理者
-        </button>
-      ) : (
-        <>
-          <h3>網站管理者登入</h3>
-          <AdminLogin onDone={openAdmin} />
-        </>
-      )}
-    </section>
+    <details className="fold">
+      <summary>
+        <span className="fold-name">網站管理者</span>
+      </summary>
+      <AdminLogin onDone={openAdmin} />
+    </details>
   );
 }
 

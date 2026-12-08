@@ -3386,3 +3386,251 @@ img.char-body {
     min-width: 0;
   }
 }
+
+/* ---------- 家長設定（2026-12-08 改版）：小朋友在上、設定在中、其他收起來；iPad 分左右兩欄 ---------- */
+.sheet.settings {
+  padding: 20px 18px 18px;
+}
+.sheet.settings h2 {
+  margin-bottom: 0;
+}
+.sheet.settings .hint {
+  opacity: 1;
+  color: #5b6f8c;
+}
+.set-head {
+  margin: 22px 0 8px;
+  font-size: 14px;
+  font-weight: 700;
+  color: #5b6f8c;
+}
+.settings-col > .set-head:first-child {
+  margin-top: 14px;
+}
+.settings .kid-list {
+  flex-direction: column;
+  flex-wrap: nowrap;
+  gap: 8px;
+}
+.settings .kid-card {
+  padding: 0;
+}
+.kid-sum {
+  width: 100%;
+  min-height: 64px;
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 10px 12px;
+  background: none;
+  color: inherit;
+  text-align: left;
+}
+.kid-face {
+  flex: none;
+  font-size: 36px;
+  line-height: 1;
+}
+.kid-brief {
+  flex: 1;
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+}
+.kid-brief b {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 4px 8px;
+  font-size: 16px;
+}
+.kid-grade {
+  padding: 1px 8px;
+  border-radius: 999px;
+  background: #fff;
+  color: #3c5a80;
+  font-size: 13px;
+}
+.kid-brief small {
+  font-size: 13px;
+  color: #5b6f8c;
+}
+.mini-week {
+  flex: none;
+  display: flex;
+  align-items: flex-end;
+  gap: 3px;
+  height: 22px;
+}
+.mini-week i {
+  width: 5px;
+  border-radius: 2px;
+  background: #cfd9e4;
+}
+.mini-week i[data-on='true'] {
+  background: var(--leaf);
+}
+/* 箭頭：收著朝右（或朝下），打開轉向 */
+.chev,
+.fold > summary::after {
+  flex: none;
+  width: 9px;
+  height: 9px;
+  margin: 0 6px 0 2px;
+  border-right: 2.5px solid #8296b0;
+  border-bottom: 2.5px solid #8296b0;
+  transition: transform 0.2s;
+}
+.chev {
+  transform: rotate(-45deg);
+}
+.kid-card.open .chev {
+  transform: rotate(45deg);
+}
+.kid-detail {
+  padding: 0 14px 14px;
+  border-top: 1px solid rgba(35, 57, 91, 0.08);
+}
+.kid-detail .grade-row {
+  margin-top: 12px;
+}
+.kid-delete {
+  display: block;
+  margin-top: 10px;
+  min-height: 44px;
+  padding: 0;
+  background: none;
+  color: #b03a2e;
+  font-size: 15px;
+  font-weight: 600;
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+.set-row {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  min-height: 56px;
+  padding: 8px 0;
+  border-top: 1px solid rgba(35, 57, 91, 0.1);
+}
+.set-row.stack {
+  flex-direction: column;
+  align-items: stretch;
+  gap: 8px;
+  border-top: 0;
+  padding-top: 0;
+}
+.set-line {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 8px;
+}
+.set-name,
+.fold-name {
+  font-size: 16px;
+  font-weight: 700;
+}
+.set-name {
+  flex: none;
+}
+.set-note,
+.fold-note {
+  font-size: 13px;
+  color: #5b6f8c;
+}
+.set-row .volume-row {
+  flex: 1;
+  gap: 10px;
+}
+.settings .rest-row {
+  display: grid;
+  grid-template-columns: repeat(6, minmax(0, 1fr));
+  gap: 6px;
+}
+.settings .rest-opt {
+  min-width: 0;
+  height: 44px;
+  padding: 0 2px;
+  font-size: 15px;
+  white-space: nowrap;
+}
+@media (max-width: 420px) {
+  .settings .rest-row {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+}
+/* 收起來的一行：點了展開（details），或直接打開（fold-row） */
+.fold,
+.fold-row {
+  border-top: 1px solid rgba(35, 57, 91, 0.1);
+}
+.fold > summary,
+.fold-row {
+  width: 100%;
+  min-height: 52px;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 0;
+  background: none;
+  color: inherit;
+  text-align: left;
+  list-style: none;
+  cursor: pointer;
+}
+.fold > summary::-webkit-details-marker {
+  display: none;
+}
+.fold > summary::after {
+  content: '';
+  transform: rotate(45deg) translate(-2px, -2px);
+}
+.fold[open] > summary::after {
+  transform: rotate(-135deg) translate(-2px, -2px);
+}
+.fold-name {
+  flex: 1;
+}
+.fold[open] {
+  padding-bottom: 14px;
+}
+.fold > summary + .hint,
+.fold > summary + p {
+  margin-top: 0;
+}
+.fold.add-kid {
+  margin-top: 6px;
+  border-top: 0;
+}
+.fold.add-kid > summary .fold-name {
+  font-size: 15px;
+  color: #3c5a80;
+}
+
+/* iPad 以上：左邊小朋友、右邊設定 */
+@media (min-width: 760px) {
+  .sheet.settings {
+    width: min(100%, 980px);
+    padding: 24px 28px 22px;
+  }
+  .settings-cols {
+    display: grid;
+    grid-template-columns: minmax(0, 1.05fr) minmax(0, 1fr);
+    gap: 36px;
+    align-items: start;
+  }
+  .sheet.settings .sheet-done {
+    display: block;
+    width: min(100%, 320px);
+    margin: 24px auto 0;
+  }
+}
+/* 很窄的手機：小長條圖讓位給文字 */
+@media (max-width: 359px) {
+  .mini-week {
+    display: none;
+  }
+}

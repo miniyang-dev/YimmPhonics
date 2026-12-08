@@ -181,89 +181,90 @@ export function ParentSettings({
 
   return (
     <div className="sheet-backdrop">
-      <div className="sheet" role="dialog" aria-label="家長設定">
+      <div className="sheet settings" role="dialog" aria-label="家長設定">
         <h2>家長設定</h2>
+        <div className="settings-cols">
+          <section className="settings-col">
+            <h3 className="set-head">小朋友</h3>
+            <div className="kid-list">
+              {kids.map((a) => (
+                <KidCard key={a} avatar={a} onRemove={() => remove(a)} />
+              ))}
+              {kids.length === 0 && <p className="hint">還沒有小朋友，從下面挑一個頭像。</p>}
+            </div>
+            {unused.length > 0 && (
+              <details className="fold add-kid" open={kids.length === 0}>
+                <summary>
+                  <span className="fold-name">新增小朋友</span>
+                </summary>
+                <div className="kid-add">
+                  {unused.map((a) => (
+                    <button
+                      key={a}
+                      onClick={() => {
+                        addProfile(a);
+                        onChange();
+                      }}
+                      aria-label={`新增 ${a}`}
+                    >
+                      <Emoji e={a} />
+                    </button>
+                  ))}
+                </div>
+              </details>
+            )}
+          </section>
 
-        <section>
-          <h3>音量</h3>
-          <div className="volume-row">
-            <span><Emoji e="🔈" /></span>
-            <input
-              type="range"
-              min={0}
-              max={100}
-              step={5}
-              value={Math.round(volume * 100)}
-              onChange={(e) => changeVolume(Number(e.target.value) / 100)}
-              onPointerUp={() => void playSeq([promptClip('great')])}
-              onKeyUp={() => void playSeq([promptClip('great')])}
-              aria-label="音量"
-            />
-            <span><Emoji e="🔊" /></span>
-            <span className="volume-value">{Math.round(volume * 100)}</span>
-          </div>
-        </section>
-
-        <section>
-          <h3>一次玩幾輪就休息</h3>
-          <div className="rest-row" role="radiogroup" aria-label="一次玩幾輪就休息">
-            {[3, 5, 8, 10, 15, 0].map((n) => (
-              <button
-                key={n}
-                role="radio"
-                aria-checked={restAfter === n}
-                className={'rest-opt' + (restAfter === n ? ' on' : '')}
-                onClick={() => {
-                  setRest(n);
-                  saveRestAfter(n);
-                }}
-              >
-                {n === 0 ? '不提醒' : `${n} 輪`}
-              </button>
-            ))}
-          </div>
-          <p className="hint">一輪大約 3–5 分鐘，玩滿就跳出休息畫面。</p>
-        </section>
-
-        <SpecialWords />
-
-        <section>
-          <h3>小朋友（{kids.length} 位）</h3>
-          <div className="kid-list">
-            {kids.map((a) => (
-              <KidCard key={a} avatar={a} onRemove={() => remove(a)} />
-            ))}
-            {kids.length === 0 && <p className="hint">還沒有小朋友，從下面挑一個頭像。</p>}
-          </div>
-          {kids.length > 0 && (
-            <p className="hint">年級決定出題範圍，換了也不影響星星和錯字本。</p>
-          )}
-          {unused.length > 0 && (
-            <>
-              <h3>新增小朋友</h3>
-              <div className="kid-add">
-                {unused.map((a) => (
+          <section className="settings-col">
+            <h3 className="set-head">設定</h3>
+            <div className="set-row stack">
+              <div className="set-line">
+                <span className="set-name">休息提醒</span>
+                <span className="set-note">一輪約 3–5 分鐘</span>
+              </div>
+              <div className="rest-row" role="radiogroup" aria-label="一次玩幾輪就休息">
+                {[3, 5, 8, 10, 15, 0].map((n) => (
                   <button
-                    key={a}
+                    key={n}
+                    role="radio"
+                    aria-checked={restAfter === n}
+                    className={'rest-opt' + (restAfter === n ? ' on' : '')}
                     onClick={() => {
-                      addProfile(a);
-                      onChange();
+                      setRest(n);
+                      saveRestAfter(n);
                     }}
-                    aria-label={`新增 ${a}`}
                   >
-                    <Emoji e={a} />
+                    {n === 0 ? '不提醒' : `${n} 輪`}
                   </button>
                 ))}
               </div>
-            </>
-          )}
-        </section>
+            </div>
+            <div className="set-row">
+              <span className="set-name">音量</span>
+              <div className="volume-row">
+                <input
+                  type="range"
+                  min={0}
+                  max={100}
+                  step={5}
+                  value={Math.round(volume * 100)}
+                  onChange={(e) => changeVolume(Number(e.target.value) / 100)}
+                  onPointerUp={() => void playSeq([promptClip('great')])}
+                  onKeyUp={() => void playSeq([promptClip('great')])}
+                  aria-label="音量"
+                />
+                <span className="volume-value">{Math.round(volume * 100)}</span>
+              </div>
+            </div>
+            <SpecialWords />
 
-        <FamilySection />
-        <Backup onRestored={onChange} />
-        <AdminEntry />
-
-        <Credits />
+            <h3 className="set-head">其他</h3>
+            <FamilySection />
+            <Backup onRestored={onChange} />
+            <AdminEntry />
+            <Credits />
+          </section>
+        </div>
 
         <button className="sheet-done" onClick={onClose}>
           完成
@@ -293,6 +294,7 @@ function KidCard({ avatar, onRemove }: { avatar: string; onRemove: () => void })
     .sort((x, y) => x[1].correct / x[1].seen - y[1].correct / y[1].seen)
     .slice(0, 5);
   const [open, setOpen] = useState(false);
+  const [expanded, setExpanded] = useState(false);
   // 最近 7 天每天練了幾輪（最右邊是今天）
   const week = Array.from({ length: 7 }, (_, i) => {
     const dt = new Date();
@@ -304,90 +306,106 @@ function KidCard({ avatar, onRemove }: { avatar: string; onRemove: () => void })
   const activeDays = week.filter((d) => d.rounds > 0).length;
   // 每個練過的音的答對率，照教的順序排
   const practiced = letters.filter((l) => (p.sounds[l.letter]?.seen ?? 0) > 0);
+  const wrongCount = Object.keys(p.wrong ?? {}).length;
+  const gradeLabel = GRADES.find((g) => g.grade === grade)?.label ?? '';
   return (
-    <div className="kid-card">
-      <div className="kid-head">
-        <span className="emoji"><Emoji e={avatar} /></span>
-        <span className="kid-stars">
-          <Emoji e="⭐" /> {totalStars(avatar)}　<Emoji e="🪙" /> {p.coins ?? 0}
+    <div className={'kid-card' + (expanded ? ' open' : '')}>
+      <button className="kid-sum" onClick={() => setExpanded(!expanded)} aria-expanded={expanded} aria-label={`${avatar} 的學習紀錄`}>
+        <span className="kid-face"><Emoji e={avatar} /></span>
+        <span className="kid-brief">
+          <b>
+            <Emoji e="⭐" /> {totalStars(avatar)}
+            <span className="kid-grade">{gradeLabel}</span>
+          </b>
+          <small>
+            {activeDays ? `這週練 ${activeDays} 天` : '這週還沒練'}
+            {wrongCount > 0 && `・錯字 ${wrongCount}`}
+          </small>
         </span>
-        <button className="kid-remove" onClick={onRemove} aria-label={`刪除 ${avatar}`}>
-          <Emoji e="✕" />
-        </button>
-      </div>
-      <div className="grade-row" role="radiogroup" aria-label={`${avatar} 的年級`}>
-        <span className="grade-label">年級</span>
-        {GRADES.map((g) => (
-          <button
-            key={g.grade}
-            role="radio"
-            aria-checked={grade === g.grade}
-            className={'rest-opt' + (grade === g.grade ? ' on' : '')}
-            onClick={() => {
-              setGrade(g.grade);
-              saveGrade(avatar, g.grade);
-            }}
-          >
-            {g.label}
-          </button>
-        ))}
-      </div>
-      <dl className="kid-stats">
-        <dt>練習</dt>
-        <dd>
-          {lastDay}
-          {quest}
-        </dd>
-        <dt>發音</dt>
-        <dd>
-          過了 {phonics} / {inGrade.length} 關
-        </dd>
-        <dt>聽音選字</dt>
-        <dd>練過 {done(p.vocab?.listen)} 組</dd>
-        <dt>單字</dt>
-        <dd>練過 {done(p.vocab?.cards)} 組</dd>
-        <dt>錯字本</dt>
-        <dd>{Object.keys(p.wrong ?? {}).length} 個字待複習</dd>
-        <dt>最常錯的字</dt>
-        <dd className="en">{missed.length ? missed.map(([w, n]) => `${w} ×${n}`).join('、') : '—'}</dd>
-        <dt>比較弱的音</dt>
-        <dd className="en">
-          {weak.length
-            ? weak.map(([snd, st]) => `${snd}（${st.correct}/${st.seen}）`).join('、')
-            : '—'}
-        </dd>
-      </dl>
-      <div className="week" aria-label={`最近 7 天有 ${activeDays} 天練習`}>
-        {week.map((d) => (
-          <div key={d.key} className="week-day">
-            <span className="week-num">{d.rounds || ''}</span>
-            <span className="week-bar" style={{ height: `${(d.rounds / weekMax) * 36 + (d.rounds ? 4 : 2)}px` }} data-on={d.rounds > 0} />
-            <span className="week-label">{d.label}</span>
+        <span className="mini-week" aria-hidden="true">
+          {week.map((d) => (
+            <i key={d.key} data-on={d.rounds > 0} style={{ height: `${(d.rounds / weekMax) * 18 + 4}px` }} />
+          ))}
+        </span>
+        <span className="chev" aria-hidden="true" />
+      </button>
+      {expanded && (
+        <div className="kid-detail">
+          <div className="grade-row" role="radiogroup" aria-label={`${avatar} 的年級`}>
+            <span className="grade-label">年級</span>
+            {GRADES.map((g) => (
+              <button
+                key={g.grade}
+                role="radio"
+                aria-checked={grade === g.grade}
+                className={'rest-opt' + (grade === g.grade ? ' on' : '')}
+                onClick={() => {
+                  setGrade(g.grade);
+                  saveGrade(avatar, g.grade);
+                }}
+              >
+                {g.label}
+              </button>
+            ))}
           </div>
-        ))}
-        <span className="week-sum">最近 7 天練了 {activeDays} 天</span>
-      </div>
-      {practiced.length > 0 && (
-        <>
-          <button className="kid-more" onClick={() => setOpen(!open)} aria-expanded={open}>
-            {open ? '收起' : `每個音的答對率（${practiced.length} 個）`}
-          </button>
-          {open && (
-            <div className="sound-grid">
-              {practiced.map((l) => {
-                const st = p.sounds[l.letter];
-                const pct = Math.round((st.correct / st.seen) * 100);
-                return (
-                  <div key={l.letter} className={'sound-cell' + (pct < 70 ? ' low' : pct >= 90 ? ' high' : '')}>
-                    <span className="en">{showOf(l.letter)}</span>
-                    <span>{pct}%</span>
-                    <small>{st.seen} 次</small>
-                  </div>
-                );
-              })}
-            </div>
+          <dl className="kid-stats">
+            <dt>練習</dt>
+            <dd>
+              {lastDay}
+              {quest}
+            </dd>
+            <dt>金幣</dt>
+            <dd>{p.coins ?? 0}</dd>
+            <dt>發音</dt>
+            <dd>
+              過了 {phonics} / {inGrade.length} 關
+            </dd>
+            <dt>聽音選字</dt>
+            <dd>練過 {done(p.vocab?.listen)} 組</dd>
+            <dt>單字</dt>
+            <dd>練過 {done(p.vocab?.cards)} 組</dd>
+            <dt>常錯的字</dt>
+            <dd className="en">{missed.length ? missed.map(([w, n]) => `${w} ×${n}`).join('、') : '—'}</dd>
+            <dt>弱的音</dt>
+            <dd className="en">
+              {weak.length ? weak.map(([snd, st]) => `${snd}（${st.correct}/${st.seen}）`).join('、') : '—'}
+            </dd>
+          </dl>
+          <div className="week" aria-label={`最近 7 天有 ${activeDays} 天練習`}>
+            {week.map((d) => (
+              <div key={d.key} className="week-day">
+                <span className="week-num">{d.rounds || ''}</span>
+                <span className="week-bar" style={{ height: `${(d.rounds / weekMax) * 36 + (d.rounds ? 4 : 2)}px` }} data-on={d.rounds > 0} />
+                <span className="week-label">{d.label}</span>
+              </div>
+            ))}
+          </div>
+          {practiced.length > 0 && (
+            <>
+              <button className="kid-more" onClick={() => setOpen(!open)} aria-expanded={open}>
+                {open ? '收起' : `每個音的答對率（${practiced.length} 個）`}
+              </button>
+              {open && (
+                <div className="sound-grid">
+                  {practiced.map((l) => {
+                    const st = p.sounds[l.letter];
+                    const pct = Math.round((st.correct / st.seen) * 100);
+                    return (
+                      <div key={l.letter} className={'sound-cell' + (pct < 70 ? ' low' : pct >= 90 ? ' high' : '')}>
+                        <span className="en">{showOf(l.letter)}</span>
+                        <span>{pct}%</span>
+                        <small>{st.seen} 次</small>
+                      </div>
+                    );
+                  })}
+                </div>
+              )}
+            </>
           )}
-        </>
+          <button className="kid-delete" onClick={onRemove}>
+            刪除這位小朋友
+          </button>
+        </div>
       )}
     </div>
   );
@@ -397,8 +415,10 @@ function KidCard({ avatar, onRemove }: { avatar: string; onRemove: () => void })
 function Credits() {
   const [credits, setCredits] = useState<Record<string, PhotoCredit> | null>(null);
   return (
-    <section>
-      <h3>素材來源</h3>
+    <details className="fold">
+      <summary>
+        <span className="fold-name">素材來源</span>
+      </summary>
       <p className="hint">
         字母音：margo_heston「English Phonemes」（Freesound，CC BY-NC 4.0，經裁剪）。
         {photoCount > 0 && `單字照片 ${photoCount} 張，來自 Wikimedia Commons 和 Openverse，依各作者授權使用。`}
@@ -419,7 +439,7 @@ function Credits() {
           看每張照片的作者
         </button>
       )}
-    </section>
+    </details>
   );
 }
 
@@ -476,8 +496,11 @@ function Backup({ onRestored }: { onRestored: () => void }) {
   };
 
   return (
-    <section>
-      <h3>備份</h3>
+    <details className="fold">
+      <summary>
+        <span className="fold-name">備份</span>
+        <span className="fold-note">{fileSaveStatus().on ? '自動存檔中' : at ? `上次 ${at}` : '還沒備份'}</span>
+      </summary>
       {fileSaveStatus().on && familyId() ? (
         <p className="hint ok" role="status">✓ 進度自動存在網站上。想自己多留一份再下載。</p>
       ) : fileSaveStatus().on ? (
@@ -505,7 +528,7 @@ function Backup({ onRestored }: { onRestored: () => void }) {
           {msg}
         </p>
       )}
-    </section>
+    </details>
   );
 }
 
@@ -521,8 +544,11 @@ function SpecialWords() {
   }, [text]);
   const noZh = words.filter((w) => !w.zh);
   return (
-    <section>
-      <h3>考前練習的單字{words.length > 0 ? `（${words.length} 個）` : ''}</h3>
+    <details className="fold set-fold">
+      <summary>
+        <span className="fold-name">考前練習</span>
+        <span className="fold-note">{words.length ? `${words.length} 個字` : '沒有指定'}</span>
+      </summary>
       <textarea
         className="special-input"
         rows={5}
@@ -556,6 +582,6 @@ function SpecialWords() {
           {noZh.map((w) => w.word).join('、')} 查不到中文，只會考聽音。要加中文就寫「{noZh[0].word}=中文」。
         </p>
       )}
-    </section>
+    </details>
   );
 }
