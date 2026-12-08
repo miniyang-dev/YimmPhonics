@@ -449,6 +449,105 @@ How do you go to school? I go to school [by/on/in] taxi. | 你 怎麼 去 學校
 ~ 🚆 🚇
 ~ 🚕 🚗
 
+@ daily | ⏰ | 每天做的事 | 2
+I [get/do/eat] up at seven. | 我 七 點 起床。 | ⏰
+I [brush/wash/eat] my teeth. | 我 刷牙。 | 🪥
+I [wash/brush/eat] my face. | 我 洗臉。 | 🧼
+I [eat/drink/go] breakfast. | 我 吃 早餐。 | 🍳
+I [go/do/eat] to school. | 我 去 上學。 | 🏫
+I [do/eat/go] my homework. | 我 寫 功課。 | 📝
+I [take/eat/go] a bath. | 我 洗澡。 | 🛁
+I [go/do/eat] to bed. | 我 上床 睡覺。 | 🛏️
+
+@ he-likes | 🍕 | 他喜歡 | 2
+She [likes/like/liking] apples. | 她 喜歡 蘋果。 | 👧 🍎
+He [likes/like/liking] bananas. | 他 喜歡 香蕉。 | 👦 🍌
+She [likes/like/liking] cake. | 她 喜歡 蛋糕。 | 👧 🍰
+He [likes/like/liking] pizza. | 他 喜歡 披薩。 | 👦 🍕
+My mom [likes/like/liking] coffee. | 我的 媽媽 喜歡 咖啡。 | 👩 ☕
+My dad [likes/like/liking] tea. | 我的 爸爸 喜歡 茶。 | 👨 🍵
+The dog [likes/like/liking] bones. | 那 隻 狗 喜歡 骨頭。 | 🐶 🦴
+The cat [likes/like/liking] fish. | 那 隻 貓 喜歡 魚。 | 🐱 🐟
+
+@ dont-like | 🙅 | 不喜歡 | 2
+He [doesn't/don't/isn't] like carrots. | 他 不 喜歡 紅蘿蔔。 | 👦 🥕
+She [doesn't/don't/isn't] like milk. | 她 不 喜歡 牛奶。 | 👧 🥛
+He [doesn't/don't/isn't] like fish. | 他 不 喜歡 魚。 | 👦 🐟
+She [doesn't/don't/isn't] like bugs. | 她 不 喜歡 蟲。 | 👧 🐛
+I [don't/doesn't/am not] like rain. | 我 不 喜歡 下雨。 | 🌧️
+I [don't/doesn't/am not] like spiders. | 我 不 喜歡 蜘蛛。 | 🕷️
+We [don't/doesn't/aren't] like homework. | 我們 不 喜歡 功課。 | 📝
+They [don't/doesn't/aren't] like onions. | 他們 不 喜歡 洋蔥。 | 🧅
+
+@ do-you-have | ✏️ | 你有嗎 | 2
+Do you have a pencil? Yes, I [do/am/does]. | 你 有 鉛筆 嗎？ 有， 我 有。 | ✏️ 👍
+Do you have a ruler? No, I [don't/am not/doesn't]. | 你 有 尺 嗎？ 沒有， 我 沒有。 | 📏 👎
+Do you have a bag? Yes, I [do/am/does]. | 你 有 書包 嗎？ 有， 我 有。 | 🎒 👍
+Do you have scissors? No, I [don't/am not/doesn't]. | 你 有 剪刀 嗎？ 沒有， 我 沒有。 | ✂️ 👎
+Do you have a book? Yes, I [do/am/does]. | 你 有 書 嗎？ 有， 我 有。 | 📖 👍
+Do you have a crayon? No, I [don't/am not/doesn't]. | 你 有 蠟筆 嗎？ 沒有， 我 沒有。 | 🖍️ 👎
+Do you have an umbrella? Yes, I [do/am/does]. | 你 有 雨傘 嗎？ 有， 我 有。 | ☂️ 👍
+Do you have a key? No, I [don't/am not/doesn't]. | 你 有 鑰匙 嗎？ 沒有， 我 沒有。 | 🔑 👎
+
+@ can-it | 🐧 | 牠會嗎 | 2
+Can a bird fly? Yes, it [can/is/does]. | 鳥 會 飛 嗎？ 會， 牠 會。 | 🐦 👍
+Can a fish walk? No, it [can't/isn't/doesn't]. | 魚 會 走路 嗎？ 不會， 牠 不會。 | 🐟 👎
+Can a penguin fly? No, it [can't/isn't/doesn't]. | 企鵝 會 飛 嗎？ 不會， 牠 不會。 | 🐧 👎
+Can a frog jump? Yes, it [can/is/does]. | 青蛙 會 跳 嗎？ 會， 牠 會。 | 🐸 👍
+Can a monkey climb? Yes, it [can/is/does]. | 猴子 會 爬 嗎？ 會， 牠 會。 | 🐒 👍
+Can a pig fly? No, it [can't/isn't/doesn't]. | 豬 會 飛 嗎？ 不會， 牠 不會。 | 🐷 👎
+Can a duck swim? Yes, it [can/is/does]. | 鴨子 會 游泳 嗎？ 會， 牠 會。 | 🦆 👍
+Can a snake run? No, it [can't/isn't/doesn't]. | 蛇 會 跑 嗎？ 不會， 牠 不會。 | 🐍 👎
+
+@ what-see | 🌈 | 你看到什麼 | 2
+What do you see? I see [a/an/two] rainbow. | 你 看到 什麼？ 我 看到 一 道 彩虹。 | 🌈
+What do you see? I see [an/a/two] elephant. | 你 看到 什麼？ 我 看到 一 隻 大象。 | 🐘
+What do you see? I see [a/an/two] butterfly. | 你 看到 什麼？ 我 看到 一 隻 蝴蝶。 | 🦋
+What do you see? I see [an/a/two] airplane. | 你 看到 什麼？ 我 看到 一 架 飛機。 | ✈️
+What do you see? I see [a/an/two] mountain. | 你 看到 什麼？ 我 看到 一 座 山。 | ⛰️
+What do you see? I see [an/a/two] owl. | 你 看到 什麼？ 我 看到 一 隻 貓頭鷹。 | 🦉
+What do you see? I see [a/an/two] rocket. | 你 看到 什麼？ 我 看到 一 艘 火箭。 | 🚀
+What do you see? I see [an/a/two] ant. | 你 看到 什麼？ 我 看到 一 隻 螞蟻。 | 🐜
+
+@ where-are-you | 🛋️ | 你在哪裡 | 2
+Where are you? I'm in the [kitchen/bedroom/bathroom]. | 你 在 哪裡？ 我 在 廚房。 | 🍳
+Where are you? I'm in the [bedroom/kitchen/garden]. | 你 在 哪裡？ 我 在 臥室。 | 🛏️
+Where are you? I'm in the [bathroom/bedroom/library]. | 你 在 哪裡？ 我 在 浴室。 | 🛁
+Where are you? I'm in the [living room/kitchen/classroom]. | 你 在 哪裡？ 我 在 客廳。 | 🛋️
+Where are you? I'm in the [classroom/bathroom/park]. | 你 在 哪裡？ 我 在 教室。 | 🏫
+Where are you? I'm in the [park/kitchen/library]. | 你 在 哪裡？ 我 在 公園。 | 🌳
+Where are you? I'm in the [library/garden/bedroom]. | 你 在 哪裡？ 我 在 圖書館。 | 📚
+Where are you? I'm in the [garden/classroom/living room]. | 你 在 哪裡？ 我 在 花園。 | 🌷
+
+@ how-many-have | 🧮 | 你有幾個 | 2
+How many pencils do you have? I have [three/two/four] pencils. | 你 有 幾 枝 鉛筆？ 我 有 三 枝 鉛筆。 | ✏️*3
+How many books do you have? I have [two/three/five] books. | 你 有 幾 本 書？ 我 有 兩 本 書。 | 📖*2
+How many balls do you have? I have [four/three/six] balls. | 你 有 幾 顆 球？ 我 有 四 顆 球。 | ⚽*4
+How many dolls do you have? I have [five/four/two] dolls. | 你 有 幾 個 洋娃娃？ 我 有 五 個 洋娃娃。 | 🪆*5
+How many kites do you have? I have [one/two/three] kite. | 你 有 幾 個 風箏？ 我 有 一 個 風箏。 | 🪁*1
+How many cars do you have? I have [six/five/three] cars. | 你 有 幾 台 車？ 我 有 六 台 車。 | 🚗*6
+How many hats do you have? I have [two/four/five] hats. | 你 有 幾 頂 帽子？ 我 有 兩 頂 帽子。 | 🧢*2
+How many cookies do you have? I have [seven/six/four] cookies. | 你 有 幾 片 餅乾？ 我 有 七 片 餅乾。 | 🍪*7
+
+@ shapes | 📐 | 什麼形狀 | 2
+What shape is it? It's a [circle/square/triangle]. | 這 是 什麼 形狀？ 是 圓形。 | 🔵
+What shape is it? It's a [square/circle/star]. | 這 是 什麼 形狀？ 是 正方形。 | 🟥
+What shape is it? It's a [triangle/square/heart]. | 這 是 什麼 形狀？ 是 三角形。 | 📐
+What shape is it? It's a [star/circle/diamond]. | 這 是 什麼 形狀？ 是 星形。 | ⭐
+What shape is it? It's a [heart/triangle/star]. | 這 是 什麼 形狀？ 是 愛心。 | ❤️
+What shape is it? It's a [diamond/heart/square]. | 這 是 什麼 形狀？ 是 菱形。 | 🔶
+
+@ want-to | 😴 | 我想做 | 2
+I want to [sleep/eat/sing]. | 我 想 睡覺。 | 😴
+I want to [eat/drink/swim]. | 我 想 吃 東西。 | 🍔
+I want to [drink/eat/read]. | 我 想 喝 東西。 | 🥤
+I want to [play/sleep/drink]. | 我 想 玩。 | 🎮
+I want to [read/sing/eat]. | 我 想 看書。 | 📖
+I want to [swim/read/sleep]. | 我 想 游泳。 | 🏊
+I want to [sing/play/drink]. | 我 想 唱歌。 | 🎤
+I want to go [home/school/bed]. | 我 想 回家。 | 🏠
+
+
 # ---------- 5-6 年級 ----------
 
 @ doing | 🏃 | 你在做什麼 | 3
