@@ -1,7 +1,7 @@
 // 家庭模式的畫面（對外網站，見 server/saves.ts）：
 //   NeedInvite  還沒點過邀請連結時看到的說明
 //   Admin       管理頁（#admin）：新增家庭、拿邀請連結、停用
-//   FamilySection  家長設定裡的「我家的連結」
+//   FamilySection  家長設定裡的「其他裝置」
 import { useEffect, useState } from 'react';
 import Emoji from '../Emoji';
 import {
@@ -72,7 +72,7 @@ export function NeedInvite() {
         <p className="invite-big">
           <Emoji e="💌" /> 輸入配對碼
         </p>
-        <p>在已經能玩的裝置上打開「家長設定」→「我家的連結」→「產生配對碼」，把 6 位數字輸入在這裡。</p>
+        <p>在已經能玩的裝置上打開「家長設定」→「其他裝置」→「產生配對碼」，把 6 位數字輸入在這裡。</p>
         <div className="admin-new">
           <input
             className="pair-input"
@@ -118,7 +118,7 @@ function PairCodeView({ pair }: { pair: PairCode }) {
         {pair.code.slice(0, 3)} {pair.code.slice(3)}
       </b>
       <span>
-        在新裝置輸入，{Math.floor(left / 60)}:{String(left % 60).padStart(2, '0')} 內有效、用一次就失效
+        {Math.floor(left / 60)}:{String(left % 60).padStart(2, '0')} 內有效，限用一次
       </span>
     </p>
   );
@@ -137,11 +137,8 @@ export function FamilySection() {
   const url = familyLink(id);
   return (
     <section>
-      <h3>我家的連結（{name}）</h3>
-      <p className="hint">
-        換一台平板或手機玩，或給另一位家長用：按「產生配對碼」，在那台裝置輸入 6 位數字；或把連結傳過去點開。
-        大家看到的是同一份進度。連結就是你家的鑰匙，只傳給自己家人。
-      </p>
+      <h3>其他裝置（{name}）</h3>
+      <p className="hint">在新裝置輸入配對碼，或打開連結，就能接著同一份進度玩。連結只給家人。</p>
       <div className="backup-row">
         <button
           className="backup-btn primary"
@@ -233,7 +230,6 @@ export function AdminEntry() {
             家庭管理
           </button>
         </div>
-        <p className="hint">新增家庭、把邀請連結或配對碼給朋友。</p>
       </section>
     );
   }
@@ -246,7 +242,6 @@ export function AdminEntry() {
       ) : (
         <>
           <h3>網站管理者登入</h3>
-          <p className="hint">一般家長不用理這裡。</p>
           <AdminLogin onDone={openAdmin} />
         </>
       )}

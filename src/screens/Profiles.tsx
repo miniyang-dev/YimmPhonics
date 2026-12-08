@@ -202,7 +202,6 @@ export function ParentSettings({
             <span><Emoji e="🔊" /></span>
             <span className="volume-value">{Math.round(volume * 100)}</span>
           </div>
-          <p className="hint">放開滑桿會試播一次。這是遊戲內的音量，裝置本身的音量另外調。</p>
         </section>
 
         <section>
@@ -223,9 +222,7 @@ export function ParentSettings({
               </button>
             ))}
           </div>
-          <p className="hint">
-            一輪是一關發音或一組單字（大約 3–5 分鐘）。玩到這個次數會出現休息畫面，回到選人畫面重新選一次就能再玩。
-          </p>
+          <p className="hint">一輪大約 3–5 分鐘，玩滿就跳出休息畫面。</p>
         </section>
 
         <SpecialWords />
@@ -236,16 +233,14 @@ export function ParentSettings({
             {kids.map((a) => (
               <KidCard key={a} avatar={a} onRemove={() => remove(a)} />
             ))}
-            {kids.length === 0 && <p className="hint">還沒有小朋友，從下面選一個頭像加入。</p>}
+            {kids.length === 0 && <p className="hint">還沒有小朋友，從下面挑一個頭像。</p>}
           </div>
           {kids.length > 0 && (
-            <p className="hint">
-              年級決定出題範圍：發音單元和單字主題只出這個年級和更低年級的內容。換年級不會影響星星、金幣和錯字本。
-            </p>
+            <p className="hint">年級決定出題範圍，換了也不影響星星和錯字本。</p>
           )}
           {unused.length > 0 && (
             <>
-              <h3>加一位：選他的頭像</h3>
+              <h3>新增小朋友</h3>
               <div className="kid-add">
                 {unused.map((a) => (
                   <button
@@ -268,11 +263,7 @@ export function ParentSettings({
         <Backup onRestored={onChange} />
         <AdminEntry />
 
-        <p className="hint">
-          字母音錄音：margo_heston「English Phonemes」(Freesound)，CC BY-NC 4.0，經裁剪。
-        </p>
-
-        {photoCount > 0 && <PhotoCredits />}
+        <Credits />
 
         <button className="sheet-done" onClick={onClose}>
           完成
@@ -356,7 +347,7 @@ function KidCard({ avatar, onRemove }: { avatar: string; onRemove: () => void })
         <dt>單字</dt>
         <dd>練過 {done(p.vocab?.cards)} 組</dd>
         <dt>錯字本</dt>
-        <dd>還有 {Object.keys(p.wrong ?? {}).length} 個字沒複習好</dd>
+        <dd>{Object.keys(p.wrong ?? {}).length} 個字待複習</dd>
         <dt>最常錯的字</dt>
         <dd className="en">{missed.length ? missed.map(([w, n]) => `${w} ×${n}`).join('、') : '—'}</dd>
         <dt>比較弱的音</dt>
@@ -402,14 +393,17 @@ function KidCard({ avatar, onRemove }: { avatar: string; onRemove: () => void })
   );
 }
 
-/** 照片的作者與授權（CC 授權要求標示）。點開才載入清單。 */
-function PhotoCredits() {
+/** 錄音和照片的授權標示（CC 授權要求標出來）。照片清單點開才載入。 */
+function Credits() {
   const [credits, setCredits] = useState<Record<string, PhotoCredit> | null>(null);
   return (
     <section>
-      <h3>照片來源（{photoCount} 張）</h3>
-      <p className="hint">單字照片來自 Wikimedia Commons 與 Openverse 收錄的 Flickr 等圖庫，各依原作者的授權使用（公眾領域或創用 CC），經縮小。</p>
-      {credits ? (
+      <h3>素材來源</h3>
+      <p className="hint">
+        字母音：margo_heston「English Phonemes」（Freesound，CC BY-NC 4.0，經裁剪）。
+        {photoCount > 0 && `單字照片 ${photoCount} 張，來自 Wikimedia Commons 和 Openverse，依各作者授權使用。`}
+      </p>
+      {photoCount === 0 ? null : credits ? (
         <ul className="credit-list">
           {Object.entries(credits).map(([word, c]) => (
             <li key={word}>
@@ -422,7 +416,7 @@ function PhotoCredits() {
         </ul>
       ) : (
         <button className="kid-more" onClick={() => void loadPhotoCredits().then(setCredits)}>
-          顯示每張照片的作者與授權
+          看每張照片的作者
         </button>
       )}
     </section>
@@ -451,14 +445,14 @@ function Backup({ onRestored }: { onRestored: () => void }) {
     a.click();
     setTimeout(() => URL.revokeObjectURL(url), 1000);
     setAt(getBackupAt());
-    setMsg('備份檔已經下載，請收在雲端硬碟或傳給自己。');
+    setMsg('已下載，記得收到雲端硬碟。');
   };
   const restore = async (f: File | undefined) => {
     if (file.current) file.current.value = '';
     if (!f) return;
     const backup = readBackup(await f.text());
     if (!backup) {
-      setMsg('這不是這個遊戲的備份檔，沒有還原。');
+      setMsg('這不是這個遊戲的備份檔。');
       return;
     }
     const who = backup.kids.map((k) => `${k.avatar} ${k.stars} 顆星`).join('、') || '沒有小朋友';
@@ -483,26 +477,14 @@ function Backup({ onRestored }: { onRestored: () => void }) {
 
   return (
     <section>
-      <h3>備份進度</h3>
-      {fileSaveStatus().on && familyId() && (
-        <p className="hint ok" role="status">
-          ✓ 進度會自動存到網站上（每天另外留一份當天的舊檔）。瀏覽器的資料被清掉時，再點一次我家的連結就會讀回來。
-        </p>
-      )}
-      {fileSaveStatus().on && !familyId() && (
-        <p className="hint ok" role="status">
-          ✓ 進度會自動存到這台電腦的檔案：專案資料夾裡的 saves/progress.json（每天另外留一份當天的舊檔）。
-          瀏覽器的資料被清掉時，下次開啟會自動從這個檔案讀回來。
-        </p>
-      )}
+      <h3>備份</h3>
       {fileSaveStatus().on && familyId() ? (
-        <p className="hint">換到另一台裝置玩，用上面「我家的連結」就好。備份檔是給想自己多留一份的家長用的。</p>
+        <p className="hint ok" role="status">✓ 進度自動存在網站上。想自己多留一份再下載。</p>
       ) : fileSaveStatus().on ? (
-        <p className="hint">要換到另一台裝置玩，先在這裡下載備份檔，到那一台再用「從備份檔還原」把進度帶過去。</p>
+        <p className="hint ok" role="status">✓ 進度自動存在 saves/progress.json。換電腦時用備份檔帶過去。</p>
       ) : (
         <p className="hint">
-          星星、金幣、買過的裝飾都只存在這台裝置的這個瀏覽器裡。清除瀏覽資料、用無痕視窗、換一台裝置，進度就不在了；iPad／iPhone
-          的 Safari 超過一週沒打開也可能自動清掉（把網頁「加入主畫面」再從主畫面開就不會）。建議每隔一陣子下載一份備份檔。
+          進度只存在這個瀏覽器，清掉資料或換裝置就沒了。iPhone／iPad 請把網頁加到主畫面再開，並偶爾下載一份備份。
         </p>
       )}
       <div className="backup-row">
@@ -515,8 +497,8 @@ function Backup({ onRestored }: { onRestored: () => void }) {
         <input ref={file} type="file" accept="application/json,.json" hidden onChange={(e) => void restore(e.target.files?.[0])} />
       </div>
       <p className="hint">
-        上次備份：{at ?? '還沒備份過'}
-        {kept !== null && (kept ? '　瀏覽器已答應不會自動清掉這裡的資料。' : '　這個瀏覽器沒有保證會一直留著資料，備份更重要。')}
+        上次備份：{at ?? '還沒有'}
+        {!fileSaveStatus().on && kept === false && '　（這個瀏覽器可能會自動清資料）'}
       </p>
       {msg && (
         <p className="hint warn" role="status">
@@ -567,12 +549,11 @@ function SpecialWords() {
         </ul>
       )}
       <p className="hint">
-        有字的時候，首頁會出現「<Emoji e="🌟" /> 考前練習」，只用這幾個字出題：先看單字卡，再做聽音選字和看字選中文。一輪最多考{' '}
-        {SPECIAL_ROUND} 個字（超過就每次隨機挑），清單最多 {SPECIAL_MAX} 個字。清空就會收起入口。
+        填了字，首頁會多一個「<Emoji e="🌟" /> 考前練習」，只考這些字，一輪最多 {SPECIAL_ROUND} 個（最多可填 {SPECIAL_MAX} 個）。清空就收起來。
       </p>
       {noZh.length > 0 && (
         <p className="hint warn">
-          {noZh.map((w) => w.word).join('、')} 不在 5000 字詞庫裡，只會出聽音題。要考中文意思請寫成「{noZh[0].word}=中文」。
+          {noZh.map((w) => w.word).join('、')} 查不到中文，只會考聽音。要加中文就寫「{noZh[0].word}=中文」。
         </p>
       )}
     </section>
