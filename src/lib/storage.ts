@@ -160,6 +160,21 @@ export function replaceStore(s: Store) {
   writeLocal(s);
   emitChange();
 }
+/**
+ * 換到另一個家庭（打開了別家的邀請連結）：這台裝置原本的進度不能混進新的家庭，清空後再從那家的存檔讀。
+ * 原本的資料另外留一份在 KEY-before-family，萬一有還沒寫進存檔的改動，還找得回來。
+ */
+export function resetStore() {
+  try {
+    const raw = localStorage.getItem(KEY);
+    if (raw) localStorage.setItem(KEY + '-before-family', raw);
+    localStorage.removeItem(KEY);
+  } catch {
+    // 無痕模式：只清記憶體
+  }
+  cache = { profiles: {} };
+  emitChange();
+}
 /** 合併後的結果：算是新的改動，要再寫回存檔 */
 export function saveMerged(s: Store) {
   save(s);

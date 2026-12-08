@@ -7,6 +7,7 @@
 // - 切到背景、關掉分頁前立刻寫入；回到前景時重新對一次存檔。
 // - 寫入失敗會一直重試（間隔慢慢拉長），改動不會被丟掉。
 import { mergeStores } from './merge';
+import { familyHeaders } from './family';
 import { normalizeStore, onSaved, patchSyncMeta, readStore, replaceStore, saveMerged, type Store } from './storage';
 
 const FILE_URL = './__progress';
@@ -19,8 +20,11 @@ const RETRY_MAX_MS = 30000;
 /** keepalive 的請求有大小上限（瀏覽器約 64KB） */
 const KEEPALIVE_MAX = 60000;
 
-/** unknown：還沒連上（或暫時連不上，會重試）；on：有存檔；off：靜態主機，沒有這個功能 */
-let state: 'unknown' | 'on' | 'off' = 'unknown';
+/**
+ * unknown：還沒連上（或暫時連不上，會重試）；on：有存檔；off：靜態主機，沒有這個功能；
+ * locked：對外網站的家庭模式，這台裝置還沒點過邀請連結（或連結被停用了），不能讀寫存檔
+ */
+let state: 'unknown' | 'on' | 'off' | 'locked' = 'unknown';
 let savedAt: number | undefined;
 let timer: number | undefined;
 let retryMs = 0;
@@ -48,9 +52,13 @@ async function push(keepalive: boolean): Promise<void> {
     const res = await fetch(FILE_URL, {
       method: 'PUT',
       body,
-      headers: { 'Content-Type': 'application/json' },
+      headers: { 'Content-Type': 'application/json', ...familyHeaders() },
       keepalive: keepalive && body.length < KEEPALIVE_MAX,
     });
+    if (res.status === 401 || res.status === 403) {
+      state = 'locked';
+      return;
+    }
     if (res.status === 409) {
       // 別的裝置先寫了：合併後再寫
       const file = normalizeStore(await res.json());
@@ -87,12 +95,16 @@ function mergeIn(file: Store) {
 
 /** 讀存檔，跟這邊的進度對一次 */
 async function pull(): Promise<void> {
-  if (state === 'off') return;
+  if (state === 'off' || state === 'locked') return;
   try {
     const ctl = new AbortController();
     const t = window.setTimeout(() => ctl.abort(), PULL_TIMEOUT_MS);
-    const res = await fetch(FILE_URL, { cache: 'no-store', signal: ctl.signal });
+    const res = await fetch(FILE_URL, { cache: 'no-store', signal: ctl.signal, headers: familyHeaders() });
     window.clearTimeout(t);
+    if (res.status === 401 || res.status === 403) {
+      state = 'locked';
+      return;
+    }
     // 靜態主機沒有這個網址：會是 404，或回首頁的 HTML
     if (res.status !== 204 && !(res.ok && (res.headers.get('Content-Type') ?? '').includes('json'))) {
       state = 'off';
@@ -149,3 +161,6 @@ export function syncWithFile(): Promise<void> {
 export function fileSaveStatus(): { on: boolean; at?: number } {
   return { on: state === 'on', at: savedAt ?? readStore().syncedAt };
 }
+
+/** 對外網站的家庭模式，這台裝置還沒有能用的邀請連結（main.tsx 會改顯示說明畫面） */
+export const needsInvite = () => state === 'locked';

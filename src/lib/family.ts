@@ -1,0 +1,70 @@
+// 家庭代碼（對外網站的家庭模式，見 server/saves.ts）。
+// 家長在管理頁產生邀請連結 https://網站/#f=<代碼>，打開一次這台裝置就記住，之後讀寫存檔都帶著它。
+import { resetStore } from './storage';
+
+const FAMILY_KEY = 'yimm-family';
+const ADMIN_KEY = 'yimm-admin';
+const ID_RE = /^[A-Za-z0-9_-]{22}$/;
+
+const get = (k: string) => {
+  try {
+    return localStorage.getItem(k);
+  } catch {
+    return null;
+  }
+};
+const set = (k: string, v: string) => {
+  try {
+    localStorage.setItem(k, v);
+  } catch {
+    // 無痕模式：這次照樣能用，關掉就要再點一次連結
+  }
+};
+
+let memFamily: string | null = null;
+/** 這台裝置屬於哪個家庭（沒點過邀請連結是 null） */
+export function familyId(): string | null {
+  return memFamily ?? get(FAMILY_KEY);
+}
+export function adminToken(): string | null {
+  return get(ADMIN_KEY);
+}
+export const familyLink = (id: string) => `${location.origin}${location.pathname}#f=${id}`;
+export const adminLink = (token: string) => `${location.origin}${location.pathname}#admin=${token}`;
+
+/**
+ * 開啟時看網址 # 後面有沒有邀請連結或管理頁的代碼：有就記住，並從網址拿掉（免得被截圖、轉傳出去）。
+ * 回傳要不要顯示管理頁。
+ */
+export function takeCodesFromUrl(): { admin: boolean } {
+  const params = new URLSearchParams(location.hash.slice(1));
+  const f = params.get('f');
+  const admin = params.get('admin');
+  if (f && ID_RE.test(f) && f !== familyId()) {
+    // 換了家庭（或第一次加入）：原本的進度不是這一家的，清掉再從存檔讀
+    resetStore();
+    memFamily = f;
+    set(FAMILY_KEY, f);
+  }
+  if (admin) set(ADMIN_KEY, admin);
+  // 管理頁的鑰匙拿掉、留下 #admin：重新整理或加書籤還是回到管理頁
+  if (f || admin) history.replaceState(null, '', location.pathname + location.search + (admin ? '#admin' : ''));
+  return { admin: !!admin || params.has('admin') };
+}
+
+/** 讀寫存檔要帶的標頭 */
+export function familyHeaders(): Record<string, string> {
+  const id = familyId();
+  return id ? { 'X-Family': id } : {};
+}
+
+/** 這個家庭的名字（家長設定裡顯示） */
+export async function familyName(): Promise<string | null> {
+  try {
+    const res = await fetch('./__family', { headers: familyHeaders(), cache: 'no-store' });
+    if (!res.ok || !(res.headers.get('Content-Type') ?? '').includes('json')) return null;
+    return ((await res.json()) as { name?: string }).name ?? null;
+  } catch {
+    return null;
+  }
+}

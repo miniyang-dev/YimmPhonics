@@ -4,14 +4,28 @@
     {
       "name": "phonics-dev",
       "runtimeExecutable": "pnpm",
-      "runtimeArgs": ["dev"],
+      "runtimeArgs": [
+        "dev"
+      ],
       "port": 5183
     },
     {
       "name": "phonics-test",
       "runtimeExecutable": "cmd",
-      "runtimeArgs": ["/c", "set YIMM_SAVES=saves-test&&pnpm exec vite preview --port 5199 --strictPort"],
+      "runtimeArgs": [
+        "/c",
+        "set YIMM_SAVES=saves-test&&pnpm exec vite preview --port 5199 --strictPort"
+      ],
       "port": 5199
+    },
+    {
+      "name": "phonics-family-test",
+      "runtimeExecutable": "cmd",
+      "runtimeArgs": [
+        "/c",
+        "set YIMM_SAVES=saves-test-family&&set YIMM_FAMILIES=1&&pnpm exec vite preview --port 5198 --strictPort"
+      ],
+      "port": 5198
     }
   ]
 }

@@ -7,7 +7,10 @@
 # 和家裡用的開發伺服器分開：
 #   - Windows 上的 `pnpm dev`（port 5183）存檔在 D:\Projects\YimmPhonics\saves，給家裡的 iPad 用。
 #   - 這個對外網站的存檔在 WSL 的 ~/yimmphonics/saves，兩邊的進度互不相通（使用者 2026-12-07 決定）。
-#   - 網站是公開的，沒有登入保護；知道網址的人都能玩、也能改這份存檔（使用者 2026-12-07 決定）。
+#   - 家庭模式（YIMM_FAMILIES=1，使用者 2026-12-08 決定）：每個家庭一份存檔，不用登入，
+#     家長在管理頁（#admin=…）新增家庭、把邀請連結傳給對方。沒有邀請連結的人打開只會看到說明。
+#     細節見 server/saves.ts；原本那份共用存檔用 deploy/migrate-to-family.mjs 搬成一個家庭。
+#     之後人多了打算改成 LINE 登入（一個 LINE 帳號對到一個家庭代碼）。
 #
 # 第一次設定：
 #   git clone git@github.com:miniyang-dev/YimmPhonics.git ~/projects/YimmPhonics
@@ -39,6 +42,7 @@ After=network-online.target
 [Service]
 WorkingDirectory=$SRC
 Environment=YIMM_SAVES=$SAVES
+Environment=YIMM_FAMILIES=1
 Environment=PATH=$(dirname "$(command -v node)"):/usr/local/bin:/usr/bin:/bin
 ExecStart=$(command -v pnpm) exec vite preview --host 127.0.0.1 --port $PORT --strictPort
 Restart=on-failure

@@ -8,6 +8,8 @@ import { loadPhotoCredits, photoCount, type PhotoCredit } from '../lib/photos';
 import { SPECIAL_MAX, SPECIAL_ROUND, parseSpecial, resolveSpecial, type SpecialWord } from '../lib/special';
 import { loadVocab } from '../lib/vocab';
 import { fileSaveStatus } from '../lib/sync';
+import { familyId } from '../lib/family';
+import { FamilySection } from './Family';
 import { GRADES, unitGrade, type Grade } from '../lib/grades';
 import {
   AVATARS,
@@ -262,6 +264,7 @@ export function ParentSettings({
           )}
         </section>
 
+        <FamilySection />
         <Backup onRestored={onChange} />
 
         <p className="hint">
@@ -480,13 +483,20 @@ function Backup({ onRestored }: { onRestored: () => void }) {
   return (
     <section>
       <h3>備份進度</h3>
-      {fileSaveStatus().on && (
+      {fileSaveStatus().on && familyId() && (
+        <p className="hint ok" role="status">
+          ✓ 進度會自動存到網站上（每天另外留一份當天的舊檔）。瀏覽器的資料被清掉時，再點一次我家的連結就會讀回來。
+        </p>
+      )}
+      {fileSaveStatus().on && !familyId() && (
         <p className="hint ok" role="status">
           ✓ 進度會自動存到這台電腦的檔案：專案資料夾裡的 saves/progress.json（每天另外留一份當天的舊檔）。
           瀏覽器的資料被清掉時，下次開啟會自動從這個檔案讀回來。
         </p>
       )}
-      {fileSaveStatus().on ? (
+      {fileSaveStatus().on && familyId() ? (
+        <p className="hint">換到另一台裝置玩，用上面「我家的連結」就好。備份檔是給想自己多留一份的家長用的。</p>
+      ) : fileSaveStatus().on ? (
         <p className="hint">要換到另一台裝置玩，先在這裡下載備份檔，到那一台再用「從備份檔還原」把進度帶過去。</p>
       ) : (
         <p className="hint">
