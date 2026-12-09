@@ -6,6 +6,8 @@ export type SoundStat = { seen: number; correct: number };
 export type VocabMode = 'listen' | 'cards' | 'spell';
 export type Slot = 'hat' | 'item' | 'pal' | 'bg';
 export type Profile = {
+  /** 這個小朋友的資料最後一次改動的時間（毫秒）；兩台裝置合併、又沒有共同基準時，用來判斷哪邊比較新 */
+  at?: number;
   /** 發音關卡的星星：音的代號 → 星星數 */
   stars: Record<string, number>;
   /** 家長選的年級（出題範圍，見 lib/grades.ts）；沒選過是 1-2 年級 */
@@ -38,7 +40,15 @@ export type Profile = {
 export type SlipKind = 'w' | 's' | 'a';
 export type Slips = Partial<Record<SlipKind, Record<string, number>>>;
 /** 答錯紀錄留幾天 */
-const SLIP_DAYS = 14;
+export const SLIP_DAYS = 14;
+/** 每天練幾輪留幾天 */
+export const DAY_KEEP = 60;
+/** 只留最近 keep 天（key 是 YYYY-MM-DD） */
+export function keepRecent<T>(byDay: Record<string, T>, keep: number): Record<string, T> {
+  const days = Object.keys(byDay).sort();
+  if (days.length <= keep) return byDay;
+  return Object.fromEntries(days.slice(-keep).map((d) => [d, byDay[d]]));
+}
 
 /** 今日任務要各過一關的三種練習：發音、聽音選字、單字 */
 export type QuestKind = 'phonics' | 'listen' | 'cards';
@@ -46,6 +56,7 @@ export const QUEST_KINDS: QuestKind[] = ['phonics', 'listen', 'cards'];
 export type ChestReward = { coins: number } | { item: string };
 export type Store = {
   profiles: Record<string, Profile>;
+  /** 舊版把音量存在這裡（會被同步到別台）；現在音量只存在這台裝置（VOLUME_KEY），這個欄位只用來讀舊的設定 */
   volume?: number;
   restAfter?: number;
   special?: string;
@@ -63,6 +74,10 @@ export type Store = {
 export const DEFAULT_REST_AFTER = 5;
 
 const KEY = 'yimm-phonics-v1';
+/** 上次跟存檔一致時的那一份（lib/sync.ts 合併時當共同基準） */
+const BASE_KEY = KEY + '-base';
+/** 音量是這台裝置的設定，不跟著進度同步 */
+const VOLUME_KEY = 'yimm-volume';
 /** 進度被換掉（從存檔讀回來、別的分頁改了）時發出的事件，畫面收到就重畫 */
 const CHANGE_EVENT = 'yimm-store-change';
 export const AVATARS = ['🐰', '🐻', '🐱', '🐶', '🐼', '🦊', '🐯', '🐸', '🐵', '🐧', '🦁', '🐨', '🐷', '🐮', '🐹', '🦄', '🐙', '🐢', '🦖', '🐳'];
@@ -92,6 +107,16 @@ function migrateStars(stars: Record<string, number>): Record<string, number> {
   return out;
 }
 
+function normalizeDaily(d: unknown): Profile['daily'] {
+  if (!isRecord(d) || typeof d.date !== 'string' || typeof d.rounds !== 'number') return undefined;
+  return {
+    date: d.date,
+    rounds: d.rounds,
+    claimed: d.claimed === true || undefined,
+    done: Array.isArray(d.done) ? d.done.filter((k): k is QuestKind => QUEST_KINDS.includes(k as QuestKind)) : undefined,
+  };
+}
+
 /**
  * 檢查並補齊一份進度（瀏覽器裡的、存檔讀回來的、備份檔的）。
  * 不像進度的資料回傳 null；個別壞掉的小朋友資料丟掉，缺的欄位補上空的。
@@ -108,6 +133,13 @@ export function normalizeStore(x: unknown): Store | null {
       sounds: isRecord(p.sounds) ? (p.sounds as Profile['sounds']) : {},
       coins: typeof p.coins === 'number' && Number.isFinite(p.coins) ? p.coins : undefined,
       owned: Array.isArray(p.owned) ? p.owned.filter((id): id is string => typeof id === 'string') : undefined,
+      daily: normalizeDaily(p.daily),
+      wrong: isRecord(p.wrong) ? (p.wrong as Profile['wrong']) : undefined,
+      wrongSentences: isRecord(p.wrongSentences) ? (p.wrongSentences as Profile['wrongSentences']) : undefined,
+      misses: isRecord(p.misses) ? (p.misses as Profile['misses']) : undefined,
+      days: isRecord(p.days) ? (p.days as Profile['days']) : undefined,
+      slips: isRecord(p.slips) ? (p.slips as Profile['slips']) : undefined,
+      at: typeof p.at === 'number' ? p.at : undefined,
     };
   }
   return { ...(x as Partial<Store>), profiles };
@@ -177,6 +209,7 @@ export function resetStore() {
     const raw = localStorage.getItem(KEY);
     if (raw) localStorage.setItem(KEY + '-before-family', raw);
     localStorage.removeItem(KEY);
+    localStorage.removeItem(BASE_KEY);
   } catch {
     // 無痕模式：只清記憶體
   }
@@ -193,6 +226,23 @@ export function patchSyncMeta(fn: (s: Store) => void) {
   const s = load();
   fn(s);
   writeLocal(s);
+}
+/** 上次跟存檔一致時的那一份；沒有（舊版、剛換家庭）回傳 undefined */
+export function getSyncBase(): Store | undefined {
+  try {
+    const raw = localStorage.getItem(BASE_KEY);
+    return (raw && normalizeStore(JSON.parse(raw))) || undefined;
+  } catch {
+    return undefined;
+  }
+}
+/** 記下跟存檔一致的那一份（傳 JSON 文字，通常就是剛寫進或剛讀到的存檔內容） */
+export function setSyncBase(json: string) {
+  try {
+    localStorage.setItem(BASE_KEY, json);
+  } catch {
+    // 空間滿了：下次合併就退回沒有基準的做法
+  }
 }
 /** 畫面訂閱「進度被整份換掉」；回傳取消訂閱的函式 */
 export function subscribeStore(fn: () => void): () => void {
@@ -254,7 +304,7 @@ export function listProfiles(): string[] {
 export function addProfile(avatar: string) {
   const s = load();
   if (!s.profiles[avatar]) {
-    s.profiles[avatar] = { stars: {}, sounds: {} };
+    s.profiles[avatar] = { stars: {}, sounds: {}, at: Date.now() };
     save(s);
   }
 }
@@ -268,11 +318,17 @@ export function removeProfile(avatar: string) {
 export function renameProfile(from: string, to: string) {
   const s = load();
   if (!s.profiles[from] || s.profiles[to]) return;
-  s.profiles = Object.fromEntries(Object.entries(s.profiles).map(([k, v]) => [k === from ? to : k, v]));
+  s.profiles = Object.fromEntries(Object.entries(s.profiles).map(([k, v]) => [k === from ? to : k, k === from ? { ...v, at: Date.now() } : v]));
   save(s);
 }
 
 export function getVolume(): number {
+  try {
+    const v = Number(localStorage.getItem(VOLUME_KEY) ?? NaN);
+    if (Number.isFinite(v)) return Math.min(1, Math.max(0, v));
+  } catch {
+    // 讀不到就用舊的設定
+  }
   return load().volume ?? 1;
 }
 /** 一次玩幾輪就請他休息；0 表示不提醒 */
@@ -294,9 +350,11 @@ export function saveSpecialText(text: string) {
   save(s);
 }
 export function saveVolume(v: number) {
-  const s = load();
-  s.volume = v;
-  save(s);
+  try {
+    localStorage.setItem(VOLUME_KEY, String(v));
+  } catch {
+    // 無痕模式：這次照樣有效，只是下次要再調
+  }
 }
 
 /** 這個小朋友的年級（出題範圍） */
@@ -318,13 +376,16 @@ export function totalStars(avatar: string): number {
 }
 function profileStars(p: Profile): number {
   const sum = (r: Record<string, number> | undefined) => Object.values(r ?? {}).reduce((a, b) => a + b, 0);
-  return sum(p.stars) + sum(p.vocab?.listen) + sum(p.vocab?.cards) + sum(p.sentences);
+  const vocab = Object.values(p.vocab ?? {}).reduce((a, r) => a + sum(r), 0);
+  return sum(p.stars) + vocab + sum(p.sentences);
 }
 function update(avatar: string, fn: (p: Profile) => void) {
   const s = load();
-  const p = s.profiles[avatar] ?? { stars: {}, sounds: {} };
+  const p = s.profiles[avatar];
+  // 這個小朋友已經被刪掉（例如別台裝置刪的、剛同步過來）：不要再建出一個空的
+  if (!p) return;
   fn(p);
-  s.profiles[avatar] = p;
+  p.at = Date.now();
   save(s);
 }
 /** 記一次今天答錯的（在 update 裡面用） */
@@ -333,8 +394,7 @@ function addSlip(p: Profile, kind: SlipKind, key: string) {
   const t = today();
   const m = ((all[t] ??= {})[kind] ??= {});
   m[key] = (m[key] ?? 0) + 1;
-  const keep = Object.keys(all).sort().slice(-SLIP_DAYS);
-  if (keep.length < Object.keys(all).length) p.slips = Object.fromEntries(keep.map((d) => [d, all[d]]));
+  p.slips = keepRecent(all, SLIP_DAYS);
 }
 export function recordSound(avatar: string, sound: string, correct: boolean) {
   update(avatar, (p) => {
@@ -444,11 +504,22 @@ export function pruneVocabWrong(avatar: string, known: (word: string) => boolean
 
 // ---------- 每日小任務 ----------
 
-/** 裝置當地的今天（YYYY-MM-DD） */
-export function today(): string {
-  const d = new Date();
+/** 裝置當地的日期（YYYY-MM-DD） */
+export function dayKey(d: Date): string {
   const pad = (n: number) => String(n).padStart(2, '0');
   return `${d.getFullYear()}-${pad(d.getMonth() + 1)}-${pad(d.getDate())}`;
+}
+/** 裝置當地的今天（YYYY-MM-DD） */
+export function today(): string {
+  return dayKey(new Date());
+}
+/** 最近 n 天（最後一個是今天） */
+export function lastDays(n: number): Date[] {
+  return Array.from({ length: n }, (_, i) => {
+    const d = new Date();
+    d.setDate(d.getDate() - (n - 1 - i));
+    return d;
+  });
 }
 /** 今天的任務進度（換日就從 0 開始） */
 export function getDaily(avatar: string): { rounds: number; claimed: boolean; done: QuestKind[] } {
@@ -468,8 +539,7 @@ export function addRound(avatar: string, kind?: QuestKind) {
     if (kind && !p.daily.done?.includes(kind)) p.daily.done = [...(p.daily.done ?? []), kind];
     const days = (p.days ??= {});
     days[t] = (days[t] ?? 0) + 1;
-    const keep = Object.keys(days).sort().slice(-60);
-    p.days = Object.fromEntries(keep.map((d) => [d, days[d]]));
+    p.days = keepRecent(days, DAY_KEEP);
   });
 }
 /**

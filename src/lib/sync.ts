@@ -8,13 +8,25 @@
 // - 寫入失敗會一直重試（間隔慢慢拉長），改動不會被丟掉。
 import { mergeStores } from './merge';
 import { familyHeaders } from './family';
-import { normalizeStore, onSaved, patchSyncMeta, readStore, replaceStore, saveMerged, type Store } from './storage';
+import {
+  getSyncBase,
+  normalizeStore,
+  onSaved,
+  patchSyncMeta,
+  readStore,
+  replaceStore,
+  saveMerged,
+  setSyncBase,
+  type Store,
+} from './storage';
 
 const FILE_URL = './__progress';
 /** 合併連續好幾次改動（答一題會寫好幾次） */
 const DEBOUNCE_MS = 300;
 /** 讀存檔最多等多久 */
 const PULL_TIMEOUT_MS = 4000;
+/** 寫存檔最多等多久（網路半斷時不要讓後面的同步一直排隊） */
+const PUSH_TIMEOUT_MS = 15000;
 const RETRY_MIN_MS = 2000;
 const RETRY_MAX_MS = 30000;
 /** keepalive 的請求有大小上限（瀏覽器約 64KB） */
@@ -34,26 +46,33 @@ const serial = (task: () => Promise<void>) => (chain = chain.then(task, task));
 
 const isDirty = (s: Readonly<Store>) => s.updatedAt !== undefined && s.updatedAt !== s.syncedAt;
 
-function schedule(ms: number) {
+/** 等 ms 之後做 task；沒指定就是「連上了就寫、還沒連上就讀」 */
+function schedule(ms: number, task?: () => Promise<void>) {
   window.clearTimeout(timer);
-  timer = window.setTimeout(() => void serial(state === 'on' ? () => push(false) : pull), ms);
+  timer = window.setTimeout(() => void serial(task ?? (state === 'on' ? () => push(false) : pull)), ms);
 }
-function retryLater() {
+/** 失敗了：間隔慢慢拉長，再做一次同一件事 */
+function retryLater(task: () => Promise<void>) {
   retryMs = Math.min(RETRY_MAX_MS, Math.max(RETRY_MIN_MS, retryMs * 2));
-  schedule(retryMs);
+  schedule(retryMs, task);
 }
 
 /** 把目前的進度寫進存檔 */
 async function push(keepalive: boolean): Promise<void> {
   const snap = readStore();
   if (state !== 'on' || !isDirty(snap)) return;
+  // snap 就是記憶體裡那一份，之後的改動會直接改到它：送出時的時間要先記下來
+  const sentAt = snap.updatedAt;
   const body = JSON.stringify(snap);
+  const ctl = new AbortController();
+  const t = window.setTimeout(() => ctl.abort(), PUSH_TIMEOUT_MS);
   try {
     const res = await fetch(FILE_URL, {
       method: 'PUT',
       body,
       headers: { 'Content-Type': 'application/json', ...familyHeaders() },
       keepalive: keepalive && body.length < KEEPALIVE_MAX,
+      signal: ctl.signal,
     });
     if (res.status === 401 || res.status === 403) {
       state = 'locked';
@@ -72,25 +91,31 @@ async function push(keepalive: boolean): Promise<void> {
     patchSyncMeta((s) => {
       s.rev = rev;
       // 寫入的這段時間又有新的改動，就還不算一致
-      if (s.updatedAt === snap.updatedAt) s.syncedAt = snap.updatedAt;
+      if (s.updatedAt === sentAt) s.syncedAt = sentAt;
     });
+    // 存檔現在就是剛送出的這一份：下次合併以它為基準
+    setSyncBase(body);
     savedAt = Date.now();
     retryMs = 0;
     if (isDirty(readStore())) schedule(DEBOUNCE_MS);
   } catch {
-    retryLater();
+    retryLater(() => push(false));
+  } finally {
+    window.clearTimeout(t);
   }
 }
 
 /** 存檔有別的裝置的改動：這邊沒有新改動就直接換成存檔的，有就合併 */
 function mergeIn(file: Store) {
   const local = readStore();
-  const hasLocal = Object.keys(local.profiles).length > 0;
-  if (!hasLocal || !isDirty(local)) {
+  // 這邊沒有改動才直接換掉。小朋友全被刪光、還沒寫進去的也算改動，不能被存檔蓋回來
+  if (!isDirty(local)) {
     replaceStore({ ...file, syncedAt: file.updatedAt });
   } else {
-    saveMerged({ ...mergeStores(local, file), rev: file.rev, syncedAt: local.syncedAt });
+    saveMerged({ ...mergeStores(local, file, getSyncBase()), rev: file.rev, syncedAt: local.syncedAt });
   }
+  // 合併後的結果已經包含存檔的內容：之後再合併要以這份存檔為基準，不然它的改動會被算兩次
+  setSyncBase(JSON.stringify(file));
 }
 
 /** 讀存檔，跟這邊的進度對一次 */
@@ -125,15 +150,16 @@ async function pull(): Promise<void> {
       return;
     }
     if (local.rev !== undefined && local.rev === file.rev) {
-      // 存檔沒被別的裝置改過；這邊有新改動就寫進去
+      // 存檔沒被別的裝置改過，就是這邊上次同步的那一份（舊版沒存基準的，從這裡補上）；這邊有新改動就寫進去
+      setSyncBase(JSON.stringify(file));
       if (isDirty(local)) await push(false);
       return;
     }
     mergeIn(file);
     if (isDirty(readStore())) await push(false);
   } catch {
-    // 連不上（Wi-Fi 斷了、電腦睡著）：等一下再試，改動先留在瀏覽器裡
-    retryLater();
+    // 連不上（Wi-Fi 斷了、電腦睡著）：等一下再讀一次，改動先留在瀏覽器裡
+    retryLater(pull);
   }
 }
 

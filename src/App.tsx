@@ -106,6 +106,13 @@ export default function App() {
   const [, setTick] = useState(0);
   // 進度被整份換掉（另一台裝置玩過、從存檔讀回來）：重畫，星星和金幣才會是新的
   useEffect(() => subscribeStore(() => setTick((t) => t + 1)), []);
+  // 正在玩的小朋友被別台裝置刪掉或換了動物：回到選小朋友
+  useEffect(() => {
+    if (avatar && !listProfiles().includes(avatar)) {
+      setAvatar(null);
+      setScreen({ name: 'profiles' });
+    }
+  });
 
   const go = (s: Screen) => {
     starting.current++;

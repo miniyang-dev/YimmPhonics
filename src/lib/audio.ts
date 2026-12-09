@@ -5,7 +5,9 @@
 export type Clip = { file?: string; text: string; lang: 'en-US' | 'zh-TW'; rate?: number };
 
 const base = import.meta.env.BASE_URL + 'audio/';
+// 解碼過的音檔留在記憶體，下次直接播；只留最近用過的幾十個（解碼後很大，全部留著舊 iPad 會被 Safari 重新載入）
 const buffers = new Map<string, Promise<AudioBuffer | null>>();
+const MAX_BUFFERS = 60;
 let token = 0;
 let cancelCurrent: (() => void) | null = null;
 let volume = 1;
@@ -64,6 +66,11 @@ if (typeof document !== 'undefined') {
 
 function loadBuffer(file: string): Promise<AudioBuffer | null> {
   let p = buffers.get(file);
+  if (p) {
+    // 移到最後面＝最近用過
+    buffers.delete(file);
+    buffers.set(file, p);
+  }
   if (!p) {
     p = fetch(base + file)
       .then((r) => {
@@ -78,6 +85,7 @@ function loadBuffer(file: string): Promise<AudioBuffer | null> {
         return null;
       });
     buffers.set(file, p);
+    if (buffers.size > MAX_BUFFERS) buffers.delete(buffers.keys().next().value!);
   }
   return p;
 }
@@ -119,7 +127,8 @@ function speak(text: string, lang: string, rate = 0.9): Promise<void> {
     const u = new SpeechSynthesisUtterance(text);
     u.lang = lang;
     u.rate = rate;
-    u.volume = volume;
+    // 跟音檔一樣用平方曲線，同一個音量設定兩種聲音才一樣大
+    u.volume = volume * volume;
     const voice = speechSynthesis.getVoices().find((v) => v.lang.replace('_', '-').startsWith(lang));
     if (voice) u.voice = voice;
     let settled = false;

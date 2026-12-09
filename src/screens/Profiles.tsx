@@ -32,6 +32,7 @@ import {
   saveRestAfter,
   saveSpecialText,
   saveVolume,
+  subscribeStore,
   today,
   totalStars,
   type SlipKind,
@@ -45,6 +46,8 @@ const HOLD_MS = 1200;
 
 export default function Profiles({ onPick }: { onPick: (avatar: string) => void }) {
   const [kids, setKids] = useState(listProfiles);
+  // 從存檔讀回來（新裝置第一次同步比較慢）時，清單要跟著換
+  useEffect(() => subscribeStore(() => setKids(listProfiles())), []);
   const [settings, setSettings] = useState(false);
   const refresh = () => setKids(listProfiles());
 
