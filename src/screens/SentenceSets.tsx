@@ -1,10 +1,9 @@
 import { useEffect, useState } from 'react';
+import { Loading, PAGE, Pager, Stars } from '../components/ui';
 import Emoji from '../Emoji';
 import Zhuyin, { nameLayout } from '../Zhuyin';
 import { getGrade, getProfile } from '../lib/storage';
 import { loadPatterns, patternsFor, sentenceKey, wrongKey, type Pattern } from '../lib/sentences';
-
-const PAGE = 12;
 
 /** 選要練哪一個句型：只列這個年級（含更低年級）的，一頁 12 個，預設翻到還沒練過的那一頁 */
 export default function SentenceSets({
@@ -24,7 +23,7 @@ export default function SentenceSets({
   useEffect(() => {
     void loadPatterns().then(setAll);
   }, []);
-  if (!all) return <div className="screen center"><Emoji e="⏳" /></div>;
+  if (!all) return <Loading />;
 
   const patterns = patternsFor(all, getGrade(avatar));
   const profile = getProfile(avatar);
@@ -58,17 +57,7 @@ export default function SentenceSets({
           <span className="review-count">{wrongCount > 0 ? wrongCount : '✓'}</span>
         </button>
         {pages > 1 && (
-          <div className="pager">
-            <button className="round" disabled={current === 0} onClick={() => setPage(current - 1)} aria-label="上一頁">
-              ◀
-            </button>
-            <span className="pager-num">
-              {current + 1} / {pages}
-            </span>
-            <button className="round" disabled={current >= pages - 1} onClick={() => setPage(current + 1)} aria-label="下一頁">
-              ▶
-            </button>
-          </div>
+          <Pager page={current} pages={pages} onPage={setPage} />
         )}
       </header>
       <div className="sets tray themes">
@@ -88,13 +77,7 @@ export default function SentenceSets({
           >
             <span className="theme-icon emoji"><Emoji e={p.emoji} /></span>
             <Zhuyin text={p.zh} zhuyin={p.zhuyin} />
-            <span className="level-stars small">
-              {[1, 2, 3].map((n) => (
-                <span key={n} className={n <= got(p) ? 'star on' : 'star'}>
-                  ★
-                </span>
-              ))}
-            </span>
+            <Stars stars={got(p)} small />
           </button>
         ))}
       </div>

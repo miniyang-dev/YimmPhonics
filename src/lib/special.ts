@@ -1,6 +1,6 @@
 // 考前練習：家長自己指定幾個字（學校這週教的、常忘的），只用這幾個字出題。
-import type { VocabItem } from '../screens/VocabRun';
-import { shuffle, type VocabWord } from './vocab';
+import { shuffle } from './random';
+import { commonPool, type VocabItem, type VocabWord } from './vocab';
 
 /** 一輪最多考幾個字（每個字會出聽音題和看字選中文兩種，太多小朋友坐不住） */
 export const SPECIAL_ROUND = 6;
@@ -53,8 +53,7 @@ export function resolveSpecial(entries: SpecialEntry[], vocab: VocabWord[]): Spe
  */
 export function buildSpecialRound(words: SpecialWord[], vocab: VocabWord[]): { learn: VocabWord[]; items: VocabItem[] } {
   const chosen = shuffle(words).slice(0, SPECIAL_ROUND);
-  const mine = new Set(words.map((w) => w.word.toLowerCase()));
-  const common = vocab.slice(0, 600).filter((w) => !mine.has(w.word.toLowerCase()));
+  const common = commonPool(vocab, words);
   // 聽音題：從清單和常用字裡找長得像的
   const listenPool = [...words, ...common];
   // 中文題：先用清單裡其他的字，不夠再補常用字

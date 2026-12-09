@@ -1,7 +1,8 @@
-import { useEffect, useRef, useState } from 'react';
+import { useRef, useState } from 'react';
+import { useAnswerFeedback } from '../hooks/useAnswerFeedback';
 import Emoji from '../Emoji';
-import { letterClip, praiseClip, promptClip, showOf, wordClip, type Word } from '../data';
-import { chime, playSeq } from '../lib/audio';
+import { letterClip, promptClip, showOf, wordClip, type Word } from '../data';
+import { playSeq } from '../lib/audio';
 import { photoOf } from '../lib/photos';
 import { tilesOf } from '../lib/quiz';
 import Zhuyin from '../Zhuyin';
@@ -35,22 +36,11 @@ export default function Blocks({ word, tray, hint, intro, onAttempt, onDone }: P
     dragRef.current = d;
     setDragState(d);
   };
-  const [shaking, setShaking] = useState<number | null>(null);
-  const [solved, setSolved] = useState(false);
-  const firstTry = useRef(true);
   const missed = useRef(new Set<number>());
-  const alive = useRef(true);
-  const timers = useRef<number[]>([]);
-
-  useEffect(() => {
-    alive.current = true;
-    void playSeq(intro ? [promptClip('blocks'), wordClip(word)] : [wordClip(word)]);
-    const pending = timers.current;
-    return () => {
-      alive.current = false;
-      pending.forEach(clearTimeout);
-    };
-  }, [intro, word]);
+  const { shaking, solved, miss, win } = useAnswerFeedback(
+    intro ? [promptClip('blocks'), wordClip(word)] : [wordClip(word)],
+    onDone,
+  );
 
   const tryPlace = (tileId: number, slot: number) => {
     if (solved || filled[slot] || used[tileId]) return;
@@ -60,10 +50,7 @@ export default function Blocks({ word, tray, hint, intro, onAttempt, onDone }: P
       // 每一格只記第一次的對錯，避免亂試把答對率洗掉
       if (!missed.current.has(slot) && sound) onAttempt(sound, false);
       missed.current.add(slot);
-      firstTry.current = false;
-      setShaking(tileId);
-      timers.current.push(window.setTimeout(() => setShaking(null), 500));
-      if (sound) void playSeq([letterClip(sound)]);
+      miss(tileId, sound ? [letterClip(sound)] : undefined);
       return;
     }
     if (!missed.current.has(slot) && sound) onAttempt(sound, true);
@@ -71,15 +58,7 @@ export default function Blocks({ word, tray, hint, intro, onAttempt, onDone }: P
     setFilled(nextFilled);
     setUsed(used.map((u, i) => u || i === tileId));
     if (nextFilled.every(Boolean)) {
-      setSolved(true);
-      void (async () => {
-        await playSeq([...word.sounds.map(letterClip), wordClip(word)], 180);
-        if (!alive.current) return;
-        chime();
-        await playSeq([praiseClip()]);
-        if (!alive.current) return;
-        timers.current.push(window.setTimeout(() => onDone(firstTry.current), 300));
-      })();
+      win([], { clips: [...word.sounds.map(letterClip), wordClip(word)], gap: 180 });
     } else if (sound) {
       void playSeq([letterClip(sound)]);
     }

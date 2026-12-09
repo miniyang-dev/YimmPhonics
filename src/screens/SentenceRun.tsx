@@ -1,9 +1,10 @@
 import { useEffect, useMemo, useRef, useState } from 'react';
+import { useAnswerFeedback } from '../hooks/useAnswerFeedback';
+import { Dots } from '../components/ui';
 import Emoji from '../Emoji';
 import Pic from '../Pic';
 import { ZhuyinText } from '../Zhuyin';
-import { praiseClip } from '../data';
-import { chime, playSeq, type Clip } from '../lib/audio';
+import { playSeq } from '../lib/audio';
 import {
   KIND_ICON,
   answerClip,
@@ -15,7 +16,7 @@ import {
   type SentenceItem,
   type SentenceQuestion,
 } from '../lib/sentences';
-import { shuffle } from '../lib/vocab';
+import { shuffle } from '../lib/random';
 
 type Props = {
   questions: SentenceQuestion[];
@@ -51,11 +52,7 @@ export default function SentenceRun({ questions, onExit, onFinish, onWrong, onRi
         <button className="round" onClick={onExit} aria-label="離開">
           <Emoji e="🏠" />
         </button>
-        <div className="dots">
-          {questions.map((_, i) => (
-            <span key={i} className={'dot' + (i < index ? ' done' : i === index ? ' now' : '')} />
-          ))}
-        </div>
+        <Dots count={questions.length} at={index} />
         <span className="play-kind emoji" aria-hidden="true">
           <Emoji e={KIND_ICON[q.kind]} />
         </span>
@@ -66,46 +63,6 @@ export default function SentenceRun({ questions, onExit, onFinish, onWrong, onRi
       {q.kind === 'qa' && <Answer key={index} q={q} onDone={done} onMiss={() => onWrong?.(q)} />}
     </div>
   );
-}
-
-/** 每一題共用的：自動念題目、答錯晃一下、答對念鼓勵再換下一題 */
-function useQuestion(intro: Clip[], onDone: (firstTry: boolean) => void, onMiss: () => void) {
-  const [shaking, setShaking] = useState<number | null>(null);
-  const [solved, setSolved] = useState(false);
-  const firstTry = useRef(true);
-  const alive = useRef(true);
-  const timers = useRef<number[]>([]);
-  useEffect(() => {
-    alive.current = true;
-    void playSeq(intro);
-    const pending = timers.current;
-    return () => {
-      alive.current = false;
-      pending.forEach(clearTimeout);
-    };
-    // 只在題目出現時念一次
-    // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, []);
-  const miss = (i: number, replay?: Clip[]) => {
-    if (firstTry.current) onMiss();
-    firstTry.current = false;
-    setShaking(i);
-    timers.current.push(window.setTimeout(() => setShaking(null), 500));
-    if (replay) void playSeq(replay);
-  };
-  /** 答對：先播 then（例如整句再念一次），再念鼓勵 */
-  const win = (then: Clip[] = []) => {
-    setSolved(true);
-    chime();
-    void (async () => {
-      await new Promise((r) => setTimeout(r, 300));
-      if (!alive.current) return;
-      await playSeq([...then, praiseClip()]);
-      if (!alive.current) return;
-      timers.current.push(window.setTimeout(() => onDone(firstTry.current), 250));
-    })();
-  };
-  return { shaking, solved, miss, win };
 }
 
 /** quiet：現在不能聽（聽了就知道答案），不顯示喇叭，點了也沒反應 */
@@ -140,7 +97,7 @@ function ListenPick({ q, onDone, onMiss }: QProps) {
     () => shuffle([item, ...shuffle(distractors(item, pattern)).slice(0, 2)]),
     [item, pattern],
   );
-  const { shaking, solved, miss, win } = useQuestion([fullClip(item)], onDone, onMiss);
+  const { shaking, solved, miss, win } = useAnswerFeedback([fullClip(item)], onDone, onMiss);
   const replay = () => void playSeq([fullClip(item)]);
   return (
     <div className="game">
@@ -174,7 +131,7 @@ function Build({ q, onDone, onMiss }: QProps) {
     return t;
   }, [words]);
   const [placed, setPlaced] = useState<number[]>([]); // tray 的編號，照放進去的順序
-  const { shaking, solved, miss, win } = useQuestion([fullClip(item)], onDone, onMiss);
+  const { shaking, solved, miss, win } = useAnswerFeedback([fullClip(item)], onDone, onMiss);
   const replay = () => void playSeq([fullClip(item)]);
   const pick = (k: number) => {
     if (solved || placed.includes(k)) return;
@@ -220,7 +177,7 @@ function Blank({ q, onDone, onMiss }: QProps) {
   const options = useMemo(() => shuffle(blank.options), [blank]);
   // 空格在回答裡：先念問句；整句都是要填的（I ___ a pencil.）就不念，免得聽到答案
   const intro = item.q ? [questionClip(item)] : [];
-  const { shaking, solved, miss, win } = useQuestion(intro, onDone, onMiss);
+  const { shaking, solved, miss, win } = useAnswerFeedback(intro, onDone, onMiss);
   const [before, after] = blank.text.split('___');
   // 1-2 年級的小字練習：整句念出來就聽到答案了，所以答對以後才能聽（答對時本來就會念一次）
   const quiet = pattern.grade === 1 && !item.q && !solved;
@@ -254,7 +211,7 @@ function Blank({ q, onDone, onMiss }: QProps) {
 function Answer({ q, onDone, onMiss }: QProps) {
   const { item, pattern } = q;
   const options = useMemo(() => answerOptions(item, pattern), [item, pattern]);
-  const { shaking, solved, miss, win } = useQuestion([questionClip(item)], onDone, onMiss);
+  const { shaking, solved, miss, win } = useAnswerFeedback([questionClip(item)], onDone, onMiss);
   return (
     <div className="game">
       <PictureCard item={item} onClick={() => void playSeq([questionClip(item)])} showZh={false} />

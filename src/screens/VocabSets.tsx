@@ -1,17 +1,12 @@
 import Zhuyin, { nameLayout } from '../Zhuyin';
+import { Loading, PAGE, Pager, Stars } from '../components/ui';
 import Emoji from '../Emoji';
 import { useEffect, useState } from 'react';
 import { getGrade, getProfile, type VocabMode } from '../lib/storage';
 import { showAllWords, themesFor } from '../lib/grades';
+import { VOCAB_MODES } from '../lib/modes';
 import { SET_SIZE, loadVocab, packsFor, setCount, themeKey, type Theme, type VocabWord } from '../lib/vocab';
 
-const TITLE: Record<VocabMode, { icon: string; zh: string; zhuyin: string }> = {
-  listen: { icon: '👂', zh: '聽音選字', zhuyin: 'ㄊㄧㄥ ㄧㄣ ㄒㄩㄢˇ ㄗˋ' },
-  cards: { icon: '📖', zh: '單字', zhuyin: 'ㄉㄢ ㄗˋ' },
-  spell: { icon: '🔡', zh: '補字母', zhuyin: 'ㄅㄨˇ ㄗˋ ㄇㄨˇ' },
-};
-
-const PAGE = 12;
 /**
  * 「主題」是學校基本字分成的一包一包，只列這個年級看得到的；
  * 「全部」是 5000 字照常用度排的編號組，很多是國中以上的字，只有 5-6 年級才有。
@@ -43,12 +38,13 @@ export default function VocabSets({
     void Promise.all([loadVocab(), packsFor(mode)]).then(([all, themes]) => setData({ all, themes }));
   }, [mode]);
 
-  if (!data) return <div className="screen center"><Emoji e="⏳" /></div>;
+  if (!data) return <Loading />;
   const grade = getGrade(avatar);
   const all = data.all;
   // 補字母有自己的題庫，不分年級，也沒有「全部」
-  const themes = mode === 'spell' ? data.themes : themesFor(data.themes, grade);
-  const allowAll = mode !== 'spell' && showAllWords(grade);
+  const { byGrade } = VOCAB_MODES[mode];
+  const themes = byGrade ? themesFor(data.themes, grade) : data.themes;
+  const allowAll = byGrade && showAllWords(grade);
 
   const showThemes = (tab === 'themes' || !allowAll) && themes.length > 0;
   const total = showThemes ? themes.length : setCount(all.length);
@@ -70,8 +66,8 @@ export default function VocabSets({
           <Emoji e="🏠" />
         </button>
         <div className="page-title">
-          <span className="emoji"><Emoji e={TITLE[mode].icon} /></span>
-          <Zhuyin text={TITLE[mode].zh} zhuyin={TITLE[mode].zhuyin} />
+          <span className="emoji"><Emoji e={VOCAB_MODES[mode].icon} /></span>
+          <Zhuyin text={VOCAB_MODES[mode].zh} zhuyin={VOCAB_MODES[mode].zhuyin} />
         </div>
         {themes.length > 0 && allowAll && (
           <div className="seg" role="tablist" aria-label="要練哪一種">
@@ -83,17 +79,7 @@ export default function VocabSets({
             </button>
           </div>
         )}
-        <div className="pager">
-          <button className="round" disabled={current === 0} onClick={() => setPage(current - 1)} aria-label="上一頁">
-            ◀
-          </button>
-          <span className="pager-num">
-            {current + 1} / {pages}
-          </span>
-          <button className="round" disabled={current >= pages - 1} onClick={() => setPage(current + 1)} aria-label="下一頁">
-            ▶
-          </button>
-        </div>
+        <Pager page={current} pages={pages} onPage={setPage} />
       </header>
       <div className={'sets tray' + (showThemes ? ' themes' : '')}>
         {Array.from({ length: Math.min(PAGE, total - current * PAGE) }, (_, k) => {
@@ -123,13 +109,7 @@ export default function VocabSets({
                   <span className="set-word letter">{all[i * SET_SIZE].word}</span>
                 </>
               )}
-              <span className="level-stars small">
-                {[1, 2, 3].map((n) => (
-                  <span key={n} className={n <= got(i) ? 'star on' : 'star'}>
-                    ★
-                  </span>
-                ))}
-              </span>
+              <Stars stars={got(i)} small />
             </button>
           );
         })}

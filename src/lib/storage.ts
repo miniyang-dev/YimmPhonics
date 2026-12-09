@@ -186,9 +186,10 @@ if (typeof window !== 'undefined') {
 
 // ---------- 給 lib/sync.ts（電腦上的存檔）用 ----------
 
-/** 每次進度有改動就呼叫 fn */
-export function onSaved(fn: () => void) {
+/** 每次進度有改動就呼叫 fn；回傳取消的函式 */
+export function onSaved(fn: () => void): () => void {
   savedListeners.add(fn);
+  return () => savedListeners.delete(fn);
 }
 /** 目前的整份進度（唯讀，要改請用下面兩個函式） */
 export function readStore(): Readonly<Store> {

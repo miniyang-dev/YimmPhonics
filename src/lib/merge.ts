@@ -7,10 +7,10 @@
 //   - 小朋友：任何一邊刪掉（或換動物）的就不要再出現
 // 沒有基準（舊版、第一次同步）時退回兩方合併：星星、次數取大的，買過的東西取聯集，選擇以比較晚改的那邊為準。
 // 不管哪一種，星星都取大的、買過的東西都取聯集：不讓小朋友吃虧。
-import { DAY_KEEP, SLIP_DAYS, keepRecent, type Profile, type SlipKind, type Store, type VocabMode } from './storage';
+import { VOCAB_MODE_IDS } from './modes';
+import { DAY_KEEP, SLIP_DAYS, keepRecent, type Profile, type SlipKind, type Store } from './storage';
 
 type Nums = Record<string, number>;
-const VOCAB_MODES: VocabMode[] = ['listen', 'cards', 'spell'];
 const SLIP_KINDS: SlipKind[] = ['w', 's', 'a'];
 
 const union = <T>(a: T[] | undefined, b: T[] | undefined): T[] => [...new Set([...(a ?? []), ...(b ?? [])])];
@@ -91,7 +91,7 @@ function mergeSlips(mine: Profile['slips'], file: Profile['slips'], base: Profil
 function mergeProfile(mine: Profile, file: Profile, base: Profile | undefined, mineNewer: boolean): Profile {
   const has = !!base;
   const vocab: Profile['vocab'] = {};
-  for (const mode of VOCAB_MODES) {
+  for (const mode of VOCAB_MODE_IDS) {
     if (mine.vocab?.[mode] || file.vocab?.[mode]) vocab[mode] = maxOf(mine.vocab?.[mode], file.vocab?.[mode]);
   }
   const days = counts(mine.days, file.days, base?.days, has);

@@ -1,7 +1,7 @@
 // 句子練習（資料由 scripts/build-sentences.mjs 從 scripts/sentences.txt 產生）。用到時才載入。
 import type { Clip } from './audio';
 import type { Grade } from './grades';
-import { shuffle } from './vocab';
+import { shuffle } from './random';
 
 export type SentenceItem = {
   en: string;

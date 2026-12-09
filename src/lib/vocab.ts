@@ -1,4 +1,6 @@
 // 5000 個基礎單字（scripts/build-vocab.mjs 從 ECDICT 產生）。資料約 190KB，用到單字模式時才載入。
+import { shuffle } from './random';
+import type { VocabMode } from './storage';
 
 export type VocabWord = {
   word: string;
@@ -12,6 +14,19 @@ export type VocabWord = {
 
 /** 一組幾個字 */
 export const SET_SIZE = 10;
+/** 「常用字」：詞庫最前面這麼多個（詞庫照常用程度排） */
+const COMMON_WORDS = 600;
+
+/** 一題單字題：考哪個字、用哪種題型、選項從哪些字裡挑 */
+export type VocabItem = { target: VocabWord; mode: VocabMode; pool: VocabWord[] };
+
+/** 最常用的字扣掉 exclude 裡的（大小寫不分）：找相似字、湊選項用 */
+export function commonPool(all: VocabWord[], exclude: { word: string }[]): VocabWord[] {
+  const mine = new Set(exclude.map((w) => w.word.toLowerCase()));
+  return all.slice(0, COMMON_WORDS).filter((w) => !mine.has(w.word.toLowerCase()));
+}
+/** 聽音選字找相似字的範圍：學到第 set 組為止的字，再多看後面一些；至少要有常用字那麼多才找得到夠像的 */
+export const listenPool = (all: VocabWord[], set: number) => all.slice(0, Math.max(COMMON_WORDS, (set + 1) * SET_SIZE + 300));
 
 /** 主題包：學校基本字依主題分成一包一包（scripts/vocab-themes.txt），一包玩一輪 */
 export type Theme = { id: string; emoji: string; zh: string; zhuyin: string; words: VocabWord[] };
@@ -56,7 +71,7 @@ export function loadSpellPacks(): Promise<Theme[]> {
   return spellCache;
 }
 /** 這種練習用哪些主題包：補字母有自己的題庫（不分年級），其他的用單字主題包 */
-export const packsFor = (mode: 'listen' | 'cards' | 'spell') => (mode === 'spell' ? loadSpellPacks() : loadThemes());
+export const packsFor = (mode: VocabMode) => (mode === 'spell' ? loadSpellPacks() : loadThemes());
 
 export type SpellQuestion = { before: string; after: string; answer: string; options: string[] };
 const VOWELS = ['a', 'e', 'i', 'o', 'u'];
@@ -79,15 +94,6 @@ export function wordsOfSet(all: VocabWord[], set: number): VocabWord[] {
   return all.slice(set * SET_SIZE, (set + 1) * SET_SIZE);
 }
 
-export function shuffle<T>(arr: T[]): T[] {
-  const a = [...arr];
-  for (let i = a.length - 1; i > 0; i--) {
-    const j = Math.floor(Math.random() * (i + 1));
-    [a[i], a[j]] = [a[j], a[i]];
-  }
-  return a;
-}
-
 // 意思太接近、看英文選中文時兩個都算對的字：不會同時出現在選項裡
 const SYNONYMS = [
   'child kid', 'look see', 'say talk', 'no not', 'on over', 'out outside', 'learn study', 'nice great',
@@ -96,7 +102,7 @@ const SYNONYMS = [
   'market supermarket', 'boat ship', 'cup glass', 'run jog', 'motorcycle scooter', 'waiter waitress',
   'actor actress', 'loud noisy', 'course subject', 'little small', 'big large', 'happy glad', 'sad unhappy',
   'begin start', 'end finish', 'fast quick', 'gift present', 'speak talk', 'say speak', 'hear listen',
-  'country national', 'sofa couch', 'mouse rat', 'laugh smile', 'kid friend', 'beach sea', 'cousin relative',
+  'laugh smile', 'kid friend', 'beach sea', 'cousin relative',
 ].map((g) => g.split(' '));
 const synonymOf = new Map<string, Set<string>>();
 for (const g of SYNONYMS)

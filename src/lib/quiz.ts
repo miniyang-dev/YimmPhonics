@@ -1,4 +1,5 @@
 import { letters, sameSound, words, type Level, type Word } from '../data';
+import { shuffle } from './random';
 import type { SoundStat } from './storage';
 
 export type Question =
@@ -9,15 +10,6 @@ export type Question =
 export const tilesOf = (w: Word): string[] => w.spell ?? w.sounds;
 
 export const QUESTIONS_PER_LEVEL = 8;
-
-function shuffle<T>(arr: T[]): T[] {
-  const a = [...arr];
-  for (let i = a.length - 1; i > 0; i--) {
-    const j = Math.floor(Math.random() * (i + 1));
-    [a[i], a[j]] = [a[j], a[i]];
-  }
-  return a;
-}
 
 /** 答對率低的音權重高：沒看過算 0.5，全錯的權重是全對的 4 倍 */
 function weight(stat: SoundStat | undefined): number {
@@ -90,10 +82,4 @@ export function buildLevel(level: Level, stats: Record<string, SoundStat>): Ques
   });
 
   return [...bubbles, ...blocks];
-}
-
-export function starsFor(firstTry: number): number {
-  if (firstTry >= QUESTIONS_PER_LEVEL - 1) return 3;
-  if (firstTry >= QUESTIONS_PER_LEVEL - 3) return 2;
-  return 1;
 }

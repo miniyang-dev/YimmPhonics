@@ -1,18 +1,15 @@
 import { useEffect, useMemo, useRef, useState } from 'react';
+import { useAnswerFeedback } from '../hooks/useAnswerFeedback';
+import { Dots } from '../components/ui';
 import Emoji from '../Emoji';
-import { praiseClip } from '../data';
 import Zhuyin from '../Zhuyin';
-import { chime, playSeq, type Clip } from '../lib/audio';
-import type { VocabMode } from '../lib/storage';
+import { playSeq, type Clip } from '../lib/audio';
+import { VOCAB_MODES } from '../lib/modes';
 import { photoOf } from '../lib/photos';
-import { optionsFor, shuffle, similarOptions, spellOf, type VocabWord } from '../lib/vocab';
-
-const KIND_ICON: Record<VocabMode, string> = { listen: '👂', cards: '📖', spell: '🔡' };
+import { shuffle } from '../lib/random';
+import { optionsFor, similarOptions, spellOf, type VocabItem, type VocabWord } from '../lib/vocab';
 
 const say = (w: VocabWord): Clip => ({ text: w.word, lang: 'en-US', rate: 0.8 });
-
-/** 一題：考哪個字、用哪種題型、其他選項從哪些字裡挑 */
-export type VocabItem = { target: VocabWord; mode: VocabMode; pool: VocabWord[] };
 
 type Props = {
   /** 先看的學習卡（沒有就直接開始做題） */
@@ -69,13 +66,9 @@ export default function VocabRun({ learn, items, onExit, onWrong, onRight, onFin
         <button className="round" onClick={onExit} aria-label="離開">
           <Emoji e="🏠" />
         </button>
-        <div className="dots">
-          {Array.from({ length: count }, (_, i) => (
-            <span key={i} className={'dot' + (i < at ? ' done' : i === at ? ' now' : '') + (learning ? ' learn' : '')} />
-          ))}
-        </div>
+        <Dots count={count} at={at} learn={learning} />
         <span className="play-kind emoji" aria-hidden="true">
-          <Emoji e={KIND_ICON[kind]} />
+          <Emoji e={VOCAB_MODES[kind].icon} />
         </span>
       </header>
       {learning && learn ? (
@@ -149,43 +142,14 @@ function Question({
     () => (mode === 'listen' ? similarOptions(target, pool) : optionsFor(target, pool)),
     [mode, target, pool],
   );
-  const [shaking, setShaking] = useState<number | null>(null);
-  const [solved, setSolved] = useState(false);
-  const firstTry = useRef(true);
-  const alive = useRef(true);
-  const timers = useRef<number[]>([]);
-
-  useEffect(() => {
-    alive.current = true;
-    void playSeq([say(target)]);
-    const pending = timers.current;
-    return () => {
-      alive.current = false;
-      pending.forEach(clearTimeout);
-    };
-  }, [target]);
+  const { shaking, solved, miss, win } = useAnswerFeedback([say(target)], onDone, onWrong);
 
   const replay = () => void playSeq([say(target)]);
 
   const pick = (right: boolean, i: number) => {
     if (solved) return;
-    if (!right) {
-      if (firstTry.current) onWrong();
-      firstTry.current = false;
-      setShaking(i);
-      timers.current.push(window.setTimeout(() => setShaking(null), 500));
-      replay();
-      return;
-    }
-    setSolved(true);
-    chime();
-    void (async () => {
-      await new Promise((r) => setTimeout(r, 350));
-      if (!alive.current) return;
-      await playSeq([praiseClip()]);
-      if (!alive.current) return;
-      timers.current.push(window.setTimeout(() => onDone(firstTry.current), 250));
-    })();
+    if (right) win();
+    else miss(i, [say(target)]);
   };
 
   if (spell) {

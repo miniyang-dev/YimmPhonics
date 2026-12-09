@@ -1,4 +1,5 @@
 import { useEffect, useState } from 'react';
+import { useStoreVersion } from '../hooks/useStoreVersion';
 import Emoji from '../Emoji';
 import Character from '../Character';
 import Zhuyin from '../Zhuyin';
@@ -9,13 +10,12 @@ import { buyItem, getProfile, wearItem, type Slot } from '../lib/storage';
 /** 商店：用練習賺的金幣買裝飾。買過的點一下穿上，再點一下脫掉。 */
 export default function Shop({ avatar, onBack }: { avatar: string; onBack: () => void }) {
   const [slot, setSlot] = useState<Slot>('hat');
-  const [, setTick] = useState(0);
+  useStoreVersion();
   const [shaking, setShaking] = useState<string | null>(null);
   const profile = getProfile(avatar);
   const coins = profile.coins ?? 0;
   const owned = profile.owned ?? [];
   const wearing = profile.wearing ?? {};
-  const refresh = () => setTick((t) => t + 1);
   // 晃半秒就停；換點別的東西就從頭晃，離開畫面時清掉計時器
   useEffect(() => {
     if (!shaking) return;
@@ -33,7 +33,6 @@ export default function Shop({ avatar, onBack }: { avatar: string; onBack: () =>
       // 金幣不夠：晃一下
       setShaking(item.id);
     }
-    refresh();
   };
 
   return (
