@@ -3,8 +3,10 @@
 //   Admin       管理頁（#admin）：新增家庭、拿邀請連結、停用
 //   FamilySection  家長設定裡的「其他裝置」
 import { useEffect, useState } from 'react';
+import { ID_RE, INVITE_RE, type FamilyRow, type PairCode } from '../../shared/api';
 import Emoji from '../Emoji';
 import {
+  adminFetch,
   adminLogin,
   adminPasswordSet,
   adminToken,
@@ -16,7 +18,6 @@ import {
   makePairCode,
   openAdmin,
   setAdminPassword,
-  type PairCode,
 } from '../lib/family';
 
 async function copyText(text: string): Promise<boolean> {
@@ -44,7 +45,7 @@ async function shareLink(name: string, url: string): Promise<string> {
 /** 從貼上的文字找出家庭代碼：整條邀請連結，或只有代碼 */
 function codeFrom(text: string): string | null {
   const t = text.trim();
-  return /#f=([A-Za-z0-9_-]{22})/.exec(t)?.[1] ?? (/^[A-Za-z0-9_-]{22}$/.test(t) ? t : null);
+  return INVITE_RE.exec(t)?.[1] ?? (ID_RE.test(t) ? t : null);
 }
 
 export function NeedInvite() {
@@ -171,10 +172,6 @@ export function FamilySection() {
   );
 }
 
-/**
- * 家長設定最下面：網站管理者的入口。這台登入過就直接有「家庭管理」按鈕；
- * 沒有的話收起來，一般家長看到的只是一行小字。
- */
 /** 管理密碼登入框（家長設定、沒有鑰匙時的管理頁都用這個） */
 function AdminLogin({ onDone }: { onDone: () => void }) {
   const [pw, setPw] = useState('');
@@ -294,8 +291,6 @@ function PasswordSection() {
   );
 }
 
-type FamilyRow = { id: string; name: string; createdAt: string; disabled?: boolean; savedAt?: string; kids: string[] };
-
 const when = (iso?: string) => {
   if (!iso) return '還沒玩過';
   const d = new Date(iso);
@@ -310,25 +305,7 @@ export function Admin() {
   const [msg, setMsg] = useState('');
   const [pair, setPair] = useState<{ name: string; pair: PairCode } | null>(null);
 
-  const call = async (method: string, body?: object, url = './__admin/families'): Promise<Response | null> => {
-    try {
-      const res = await fetch(url, {
-        method,
-        cache: 'no-store',
-        headers: { 'X-Admin': token ?? '', ...(body ? { 'Content-Type': 'application/json' } : {}) },
-        body: body ? JSON.stringify(body) : undefined,
-      });
-      if (res.status === 403) {
-        // 鑰匙換過了（或是舊的）：清掉，改顯示密碼登入
-        localStorage.removeItem('yimm-admin');
-        location.reload();
-      } else if (!res.ok) setError(`伺服器回應 ${res.status}`);
-      else return res;
-    } catch {
-      setError('連不上伺服器');
-    }
-    return null;
-  };
+  const call = (method: string, body?: object, url = './__admin/families') => adminFetch(url, method, body, setError);
   const reload = async () => {
     const res = await call('GET');
     if (res) setRows(((await res.json()) as FamilyRow[]).sort((a, b) => b.createdAt.localeCompare(a.createdAt)));

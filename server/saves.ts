@@ -15,7 +15,7 @@
  *   <dir>/families/<代碼>/progress.json  各家庭的存檔（每天第一次寫入前另存 progress-日期.json，留最近 14 份）
  *   <dir>/admin-token                   管理頁的鑰匙（第一次啟動時產生）
  *
- * 網址：
+ * 網址（回應的格式和前端共用，見 shared/api.ts）：
  *   GET  /__progress          存檔內容（還沒有存檔是 204）
  *   PUT  /__progress          寫入，回傳 { rev }；版號對不上回 409＋目前的存檔（見 src/lib/sync.ts）
  *   GET  /__family            這個家庭的名字 { name }（家庭模式）
@@ -40,21 +40,20 @@
  */
 import { copyFileSync, existsSync, mkdirSync, readFileSync, readdirSync, renameSync, rmSync, statSync, writeFileSync } from 'node:fs';
 import type { IncomingMessage, ServerResponse } from 'node:http';
-import { randomBytes, randomInt, scryptSync, timingSafeEqual } from 'node:crypto';
+import { randomBytes, randomInt, scrypt, timingSafeEqual } from 'node:crypto';
 import { join } from 'node:path';
+import { ID_RE, type Family, type FamilyRow, type PairClaim, type PairCode } from '../shared/api.ts';
 
 const MAX_BODY = 5_000_000;
 const MAX_ADMIN_BODY = 10_000;
 /** 每個家庭留幾份每天的舊檔 */
 const KEEP_DAILY = 14;
-const ID_RE = /^[A-Za-z0-9_-]{22}$/;
 
-export type Family = { name: string; createdAt: string; disabled?: boolean };
 type Registry = Record<string, Family>;
 
-export const newFamilyId = () => randomBytes(16).toString('base64url');
+const newFamilyId = () => randomBytes(16).toString('base64url');
 
-export function writeAtomic(file: string, text: string) {
+function writeAtomic(file: string, text: string) {
   // 先寫暫存檔再改名，寫到一半當機也不會留下壞掉的存檔
   const tmp = file + '.tmp';
   writeFileSync(tmp, text);
@@ -67,7 +66,7 @@ export function writeAtomic(file: string, text: string) {
   }
 }
 
-export function readRegistry(dir: string): Registry {
+function readRegistry(dir: string): Registry {
   try {
     const r = JSON.parse(readFileSync(join(dir, 'families.json'), 'utf8')) as unknown;
     return r && typeof r === 'object' && !Array.isArray(r) ? (r as Registry) : {};
@@ -75,11 +74,14 @@ export function readRegistry(dir: string): Registry {
     return {};
   }
 }
-export function writeRegistry(dir: string, r: Registry) {
+function writeRegistry(dir: string, r: Registry) {
   mkdirSync(dir, { recursive: true });
   writeAtomic(join(dir, 'families.json'), JSON.stringify(r, null, 1));
 }
-export const familyDir = (dir: string, id: string) => join(dir, 'families', id);
+/** 用代碼查名冊。代碼格式不對、或不是名冊自己的欄位（"__proto__"、"constructor"）都當作沒有，免得改到 Object.prototype */
+const findFamily = (reg: Registry, id: unknown): Family | undefined =>
+  typeof id === 'string' && ID_RE.test(id) && Object.hasOwn(reg, id) ? reg[id] : undefined;
+const familyDir = (dir: string, id: string) => join(dir, 'families', id);
 
 const today = () => {
   const d = new Date();
@@ -89,6 +91,11 @@ const sendJson = (res: ServerResponse, status: number, body: string) => {
   res.statusCode = status;
   res.setHeader('Content-Type', 'application/json; charset=utf-8');
   res.end(body);
+};
+/** 沒有內容的錯誤回應（403、404、405…） */
+const deny = (res: ServerResponse, code: number) => {
+  res.statusCode = code;
+  res.end();
 };
 const header = (req: IncomingMessage, name: string) => {
   const v = req.headers[name];
@@ -100,8 +107,7 @@ function readBody(req: IncomingMessage, res: ServerResponse, max: number, done: 
   req.on('data', (c: Buffer) => {
     size += c.length;
     if (size > max) {
-      res.statusCode = 413;
-      res.end();
+      deny(res, 413);
       req.destroy();
       return;
     }
@@ -111,6 +117,41 @@ function readBody(req: IncomingMessage, res: ServerResponse, max: number, done: 
     if (size <= max) done(Buffer.concat(chunks).toString('utf8'));
   });
 }
+/** 讀 JSON 內容；不是 JSON 物件就當作空的 {} */
+function readJsonBody<T>(req: IncomingMessage, res: ServerResponse, done: (body: Partial<T>) => void) {
+  readBody(req, res, MAX_ADMIN_BODY, (text) => {
+    let body: Partial<T> = {};
+    try {
+      const v = JSON.parse(text) as unknown;
+      if (v && typeof v === 'object') body = v as Partial<T>;
+    } catch {
+      // 當作空的
+    }
+    done(body);
+  });
+}
+
+/**
+ * 猜錯次數的限制：每個來源、全部來源加起來，在 windowMs 內各最多幾次。
+ * 請求一進來就先記一次（還沒讀內容、還沒比對），成功了才取消：
+ * 要是等比對完才記，同時送一大堆請求時檢查的當下都還沒記到，就全部都能猜。
+ */
+function makeLimiter(windowMs: number, perSource: number, total: number) {
+  let hits: { src: string; at: number }[] = [];
+  /** 超過上限回傳 null；沒超過就先記下這次，回傳「成功了，這次不算」的函式 */
+  return (src: string): (() => void) | null => {
+    const now = Date.now();
+    hits = hits.filter((h) => now - h.at < windowMs);
+    if (hits.length >= total || hits.filter((h) => h.src === src).length >= perSource) return null;
+    const hit = { src, at: now };
+    hits.push(hit);
+    return () => {
+      hits = hits.filter((h) => h !== hit);
+    };
+  };
+}
+/** 來源：經過 Cloudflare 的是 CF-Connecting-IP，本機測試就用連線的位址 */
+const sourceOf = (req: IncomingMessage) => header(req, 'cf-connecting-ip') ?? req.socket.remoteAddress ?? '?';
 
 /** 一份存檔的讀寫（一般模式的整台存檔、家庭模式的某一家都用這個） */
 function handleProgress(req: IncomingMessage, res: ServerResponse, dir: string, keepDaily: number | null) {
@@ -130,10 +171,7 @@ function handleProgress(req: IncomingMessage, res: ServerResponse, dir: string, 
     }
     return sendJson(res, 200, readFileSync(file, 'utf8'));
   }
-  if (req.method !== 'PUT') {
-    res.statusCode = 405;
-    return res.end();
-  }
+  if (req.method !== 'PUT') return deny(res, 405);
   readBody(req, res, MAX_BODY, (text) => {
     try {
       const data = JSON.parse(text) as { profiles?: unknown; rev?: unknown };
@@ -159,8 +197,7 @@ function handleProgress(req: IncomingMessage, res: ServerResponse, dir: string, 
       writeAtomic(file, JSON.stringify(data));
       sendJson(res, 200, JSON.stringify({ rev: data.rev }));
     } catch {
-      res.statusCode = 400;
-      res.end();
+      deny(res, 400);
     }
   });
 }
@@ -179,16 +216,13 @@ function sameSecret(a: string | undefined, b: string): boolean {
   const y = Buffer.from(b);
   return x.length === y.length && timingSafeEqual(x, y);
 }
+const isAdmin = (req: IncomingMessage, dir: string) => sameSecret(header(req, 'x-admin'), adminToken(dir));
 
 /** 管理頁：列出、新增、改名／停用家庭 */
 function handleAdmin(req: IncomingMessage, res: ServerResponse, dir: string) {
-  if (!sameSecret(header(req, 'x-admin'), adminToken(dir))) {
-    res.statusCode = 403;
-    return res.end();
-  }
   if (req.method === 'GET') {
     const reg = readRegistry(dir);
-    const list = Object.entries(reg).map(([id, f]) => {
+    const list: FamilyRow[] = Object.entries(reg).map(([id, f]) => {
       const file = join(familyDir(dir, id), 'progress.json');
       let savedAt: string | undefined;
       let kids: string[] = [];
@@ -202,10 +236,7 @@ function handleAdmin(req: IncomingMessage, res: ServerResponse, dir: string) {
     });
     return sendJson(res, 200, JSON.stringify(list));
   }
-  if (req.method !== 'POST' && req.method !== 'PATCH') {
-    res.statusCode = 405;
-    return res.end();
-  }
+  if (req.method !== 'POST' && req.method !== 'PATCH') return deny(res, 405);
   readBody(req, res, MAX_ADMIN_BODY, (text) => {
     try {
       const body = JSON.parse(text) as { id?: unknown; name?: unknown; disabled?: unknown };
@@ -218,34 +249,27 @@ function handleAdmin(req: IncomingMessage, res: ServerResponse, dir: string) {
         writeRegistry(dir, reg);
         return sendJson(res, 200, JSON.stringify({ id, name }));
       }
-      const id = typeof body.id === 'string' ? body.id : '';
-      const f = reg[id];
-      if (!f) {
-        res.statusCode = 404;
-        return res.end();
-      }
+      const f = findFamily(reg, body.id);
+      if (!f) return deny(res, 404);
       if (name) f.name = name;
       if (typeof body.disabled === 'boolean') {
         if (body.disabled) f.disabled = true;
         else delete f.disabled;
       }
       writeRegistry(dir, reg);
-      sendJson(res, 200, JSON.stringify({ id, ...f }));
+      sendJson(res, 200, JSON.stringify({ id: body.id, ...f }));
     } catch {
-      res.statusCode = 400;
-      res.end();
+      deny(res, 400);
     }
   });
 }
 
 // ---------- 配對碼 ----------
 const PAIR_MS = 10 * 60 * 1000;
-const FAIL_PER_SOURCE = 8;
-const FAIL_TOTAL = 100;
 const pairs = new Map<string, { id: string; exp: number }>();
-let fails: { src: string; at: number }[] = [];
+const claimLimit = makeLimiter(PAIR_MS, 8, 100);
 
-function makePair(id: string) {
+function makePair(id: string): PairCode {
   const now = Date.now();
   for (const [c, p] of pairs) if (p.exp < now || p.id === id) pairs.delete(c); // 一家同時只有一組
   let code: string;
@@ -254,20 +278,24 @@ function makePair(id: string) {
   pairs.set(code, { id, exp: now + PAIR_MS });
   return { code, expiresAt: now + PAIR_MS };
 }
-/** 來源：經過 Cloudflare 的是 CF-Connecting-IP，本機測試就用連線的位址 */
-const sourceOf = (req: IncomingMessage) => header(req, 'cf-connecting-ip') ?? req.socket.remoteAddress ?? '?';
 
+/** 管理頁：幫某個家庭產生配對碼 */
+function handleAdminPair(req: IncomingMessage, res: ServerResponse, dir: string) {
+  if (req.method !== 'POST') return deny(res, 405);
+  readJsonBody<{ id: unknown }>(req, res, (body) => {
+    const id = typeof body.id === 'string' ? body.id : '';
+    const fam = findFamily(readRegistry(dir), id);
+    if (!fam || fam.disabled) return sendJson(res, 404, '{"error":"family"}');
+    sendJson(res, 200, JSON.stringify(makePair(id)));
+  });
+}
+
+/** 新裝置用配對碼換家庭代碼 */
 function handleClaim(req: IncomingMessage, res: ServerResponse, dir: string) {
-  if (req.method !== 'POST') {
-    res.statusCode = 405;
-    return res.end();
-  }
+  if (req.method !== 'POST') return deny(res, 405);
   const now = Date.now();
-  fails = fails.filter((f) => now - f.at < PAIR_MS);
-  const src = sourceOf(req);
-  if (fails.length >= FAIL_TOTAL || fails.filter((f) => f.src === src).length >= FAIL_PER_SOURCE) {
-    return sendJson(res, 429, '{"error":"wait"}');
-  }
+  const forgive = claimLimit(sourceOf(req));
+  if (!forgive) return sendJson(res, 429, '{"error":"wait"}');
   readBody(req, res, MAX_ADMIN_BODY, (text) => {
     let code = '';
     try {
@@ -277,23 +305,23 @@ function handleClaim(req: IncomingMessage, res: ServerResponse, dir: string) {
       // 當作猜錯
     }
     const p = pairs.get(code);
-    const fam = p && p.exp > now ? readRegistry(dir)[p.id] : undefined;
-    if (!p || !fam || fam.disabled) {
-      fails.push({ src, at: now });
-      return sendJson(res, 404, '{"error":"code"}');
-    }
+    const fam = p && p.exp > now ? findFamily(readRegistry(dir), p.id) : undefined;
+    if (!p || !fam || fam.disabled) return sendJson(res, 404, '{"error":"code"}');
     pairs.delete(code);
-    sendJson(res, 200, JSON.stringify({ id: p.id, name: fam.name }));
+    forgive();
+    const claim: PairClaim = { id: p.id, name: fam.name };
+    sendJson(res, 200, JSON.stringify(claim));
   });
 }
 
 // ---------- 管理密碼 ----------
-const LOGIN_MS = 15 * 60 * 1000;
-const LOGIN_FAIL_PER_SOURCE = 5;
-const LOGIN_FAIL_TOTAL = 30;
-let loginFails: { src: string; at: number }[] = [];
+const loginLimit = makeLimiter(15 * 60 * 1000, 5, 30);
 const passwordFile = (dir: string) => join(dir, 'admin-password.json');
-const hashPassword = (pw: string, salt: string) => scryptSync(pw.normalize('NFC'), salt, 32).toString('hex');
+/** 非同步的 scrypt：在背景執行緒算，一堆登入請求同時進來也不會卡住整台伺服器。格式跟以前的 scryptSync 一樣，舊密碼照樣對得上 */
+const hashPassword = (pw: string, salt: string) =>
+  new Promise<string>((resolve, reject) =>
+    scrypt(pw.normalize('NFC'), salt, 32, (err, key) => (err ? reject(err) : resolve(key.toString('hex')))),
+  );
 
 function readPassword(dir: string): { salt: string; hash: string } | null {
   try {
@@ -303,115 +331,89 @@ function readPassword(dir: string): { salt: string; hash: string } | null {
     return null;
   }
 }
-function readJsonBody<T>(req: IncomingMessage, res: ServerResponse, done: (body: Partial<T>) => void) {
-  readBody(req, res, MAX_ADMIN_BODY, (text) => {
-    let body: Partial<T> = {};
-    try {
-      const v = JSON.parse(text) as unknown;
-      if (v && typeof v === 'object') body = v as Partial<T>;
-    } catch {
-      // 當作空的
-    }
-    done(body);
-  });
-}
 
 /** GET 有沒有設過、POST 設定或修改（都要已經是管理者） */
 function handlePassword(req: IncomingMessage, res: ServerResponse, dir: string) {
-  if (!sameSecret(header(req, 'x-admin'), adminToken(dir))) {
-    res.statusCode = 403;
-    return res.end();
-  }
   if (req.method === 'GET') return sendJson(res, 200, JSON.stringify({ set: !!readPassword(dir) }));
-  if (req.method !== 'POST') {
-    res.statusCode = 405;
-    return res.end();
-  }
+  if (req.method !== 'POST') return deny(res, 405);
   readJsonBody<{ password: unknown }>(req, res, (body) => {
     const pw = typeof body.password === 'string' ? body.password : '';
     if ([...pw].length < 8 || pw.length > 200) return sendJson(res, 400, '{"error":"length"}');
     const salt = randomBytes(16).toString('hex');
-    mkdirSync(dir, { recursive: true });
-    writeAtomic(passwordFile(dir), JSON.stringify({ salt, hash: hashPassword(pw, salt) }));
-    sendJson(res, 200, '{"set":true}');
+    hashPassword(pw, salt)
+      .then((hash) => {
+        mkdirSync(dir, { recursive: true });
+        writeAtomic(passwordFile(dir), JSON.stringify({ salt, hash }));
+        sendJson(res, 200, '{"set":true}');
+      })
+      .catch(() => deny(res, 500));
   });
 }
 
 /** 用密碼換管理頁的鑰匙 */
 function handleLogin(req: IncomingMessage, res: ServerResponse, dir: string) {
-  if (req.method !== 'POST') {
-    res.statusCode = 405;
-    return res.end();
-  }
-  const now = Date.now();
-  loginFails = loginFails.filter((f) => now - f.at < LOGIN_MS);
-  const src = sourceOf(req);
-  if (loginFails.length >= LOGIN_FAIL_TOTAL || loginFails.filter((f) => f.src === src).length >= LOGIN_FAIL_PER_SOURCE) {
-    return sendJson(res, 429, '{"error":"wait"}');
-  }
-  readJsonBody<{ password: unknown }>(req, res, (body) => {
-    const saved = readPassword(dir);
-    const pw = typeof body.password === 'string' ? body.password : '';
-    const ok = !!saved && pw.length <= 200 && sameSecret(hashPassword(pw, saved.salt), saved.hash);
-    if (!ok) {
-      loginFails.push({ src, at: now });
-      return sendJson(res, 403, saved ? '{"error":"password"}' : '{"error":"unset"}');
+  if (req.method !== 'POST') return deny(res, 405);
+  const forgive = loginLimit(sourceOf(req));
+  if (!forgive) return sendJson(res, 429, '{"error":"wait"}');
+  readJsonBody<{ password: unknown }>(req, res, async (body) => {
+    try {
+      const saved = readPassword(dir);
+      const pw = typeof body.password === 'string' ? body.password : '';
+      const ok = !!saved && pw.length <= 200 && sameSecret(await hashPassword(pw, saved.salt), saved.hash);
+      if (!ok) return sendJson(res, 403, saved ? '{"error":"password"}' : '{"error":"unset"}');
+      forgive();
+      sendJson(res, 200, JSON.stringify({ token: adminToken(dir) }));
+    } catch {
+      deny(res, 500);
     }
-    sendJson(res, 200, JSON.stringify({ token: adminToken(dir) }));
   });
 }
+
+// ---------- 網址對照表 ----------
+type Req = IncomingMessage;
+type Res = ServerResponse;
+type Route =
+  /** 誰都能打（裡面自己限制次數） */
+  | { auth: 'none'; run: (req: Req, res: Res, dir: string) => void }
+  /** 要帶管理頁的鑰匙（X-Admin） */
+  | { auth: 'admin'; run: (req: Req, res: Res, dir: string) => void }
+  /** 要帶名冊裡、沒被停用的家庭代碼（X-Family） */
+  | { auth: 'family'; run: (req: Req, res: Res, dir: string, id: string, fam: Family) => void };
+
+const ROUTES = new Map<string, Route>([
+  ['/__progress', { auth: 'family', run: (req, res, dir, id) => handleProgress(req, res, familyDir(dir, id), KEEP_DAILY) }],
+  ['/__family', { auth: 'family', run: (_req, res, _dir, _id, fam) => sendJson(res, 200, JSON.stringify({ name: fam.name })) }],
+  [
+    '/__pair',
+    { auth: 'family', run: (req, res, _dir, id) => (req.method === 'POST' ? sendJson(res, 200, JSON.stringify(makePair(id))) : deny(res, 405)) },
+  ],
+  ['/__pair/claim', { auth: 'none', run: handleClaim }],
+  ['/__admin/login', { auth: 'none', run: handleLogin }],
+  ['/__admin/families', { auth: 'admin', run: handleAdmin }],
+  ['/__admin/password', { auth: 'admin', run: handlePassword }],
+  ['/__admin/pair', { auth: 'admin', run: handleAdminPair }],
+]);
 
 export function savesMiddleware(dir: string, families: boolean) {
   if (families) adminToken(dir);
   return (req: IncomingMessage, res: ServerResponse, next: () => void) => {
     const path = req.url?.split('?')[0] ?? '';
     // 存檔資料夾在專案裡，dev 伺服器預設會把它當靜態檔案送出去：擋掉
-    if (path.startsWith('/saves')) {
-      res.statusCode = 404;
-      return res.end();
-    }
-    const known = ['/__progress', '/__family', '/__admin/families', '/__admin/pair', '/__admin/password', '/__admin/login', '/__pair', '/__pair/claim'];
-    if (!known.includes(path)) return next();
+    if (path.startsWith('/saves')) return deny(res, 404);
+    const route = ROUTES.get(path);
+    if (!route) return next();
     res.setHeader('Cache-Control', 'no-store');
     if (!families) {
+      // 一般模式（家裡）：整台一份存檔，沒有家庭和管理頁
       if (path !== '/__progress') return next();
       return handleProgress(req, res, dir, null);
     }
-    if (path === '/__admin/families') return handleAdmin(req, res, dir);
-    if (path === '/__admin/password') return handlePassword(req, res, dir);
-    if (path === '/__admin/login') return handleLogin(req, res, dir);
-    if (path === '/__admin/pair') {
-      if (!sameSecret(header(req, 'x-admin'), adminToken(dir)) || req.method !== 'POST') {
-        res.statusCode = 403;
-        return res.end();
-      }
-      return readBody(req, res, MAX_ADMIN_BODY, (text) => {
-        let id = '';
-        try {
-          const v = (JSON.parse(text) as { id?: unknown }).id;
-          id = typeof v === 'string' ? v : '';
-        } catch {
-          // 下面回 404
-        }
-        const fam = readRegistry(dir)[id];
-        if (!fam || fam.disabled) return sendJson(res, 404, '{"error":"family"}');
-        sendJson(res, 200, JSON.stringify(makePair(id)));
-      });
-    }
-    if (path === '/__pair/claim') return handleClaim(req, res, dir);
-    // 家庭模式：要帶名冊裡、沒被停用的家庭代碼
+    if (route.auth === 'none') return route.run(req, res, dir);
+    if (route.auth === 'admin') return isAdmin(req, dir) ? route.run(req, res, dir) : deny(res, 403);
     const id = header(req, 'x-family');
     if (!id) return sendJson(res, 401, '{"error":"family"}');
-    const fam = ID_RE.test(id) ? readRegistry(dir)[id] : undefined;
+    const fam = findFamily(readRegistry(dir), id);
     if (!fam || fam.disabled) return sendJson(res, 403, '{"error":"family"}');
-    if (path === '/__family') return sendJson(res, 200, JSON.stringify({ name: fam.name }));
-    if (path === '/__pair') {
-      if (req.method !== 'POST') {
-        res.statusCode = 405;
-        return res.end();
-      }
-      return sendJson(res, 200, JSON.stringify(makePair(id)));
-    }
-    return handleProgress(req, res, familyDir(dir, id), KEEP_DAILY);
+    return route.run(req, res, dir, id, fam);
   };
 }

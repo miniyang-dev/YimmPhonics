@@ -1,0 +1,19 @@
+{
+  // 伺服器端（Node 跑的 vite.config.ts、server/、shared/）的型別檢查。
+  // 要先安裝 @types/node（pnpm add -D @types/node），再用 tsc --noEmit -p tsconfig.node.json 檢查。
+  "compilerOptions": {
+    "target": "ES2022",
+    "lib": ["ES2023"],
+    "module": "ESNext",
+    "moduleResolution": "bundler",
+    "allowImportingTsExtensions": true,
+    "strict": true,
+    "noUnusedLocals": true,
+    "noUnusedParameters": true,
+    "isolatedModules": true,
+    "skipLibCheck": true,
+    "noEmit": true,
+    "types": ["node"]
+  },
+  "include": ["vite.config.ts", "server", "shared"]
+}
